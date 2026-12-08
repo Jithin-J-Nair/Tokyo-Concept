@@ -69,9 +69,6 @@ body {
   object-fit: cover;
   pointer-events: none;
   user-select: none;
-  /* Soft edge blend between neighboring tiles */
-  -webkit-mask-image: linear-gradient(#000 92%, transparent);
-  mask-image: radial-gradient(closest-side, #000 88%, transparent 100%);
 }
 
 .map-pin {
