@@ -72,11 +72,13 @@ export function CityDecor({ night }: CityDecorProps) {
     const s = new THREE.Vector3(1, 1, 1);
 
     trees.forEach((pos, i) => {
-      p.set(pos[0], pos[1] + 2.2, pos[2]);
+      p.set(pos[0], pos[1] + 3.2, pos[2]);
+      s.set(1.4, 1.4, 1.4);
       m.compose(p, q, s);
       trunk.setMatrixAt(i, m);
 
-      p.set(pos[0], pos[1] + 5.6, pos[2]);
+      p.set(pos[0], pos[1] + 7.2, pos[2]);
+      s.set(1.6, 1.6, 1.6);
       m.compose(p, q, s);
       canopy.setMatrixAt(i, m);
     });
