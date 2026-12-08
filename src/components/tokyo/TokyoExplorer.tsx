@@ -11,6 +11,7 @@ export function TokyoExplorer() {
   const [mode, setMode] = useState<DayMode>("day");
   const [focusId, setFocusId] = useState<string | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
+  const [mapsError, setMapsError] = useState<string | null>(null);
 
   const onToggleMode = useCallback(() => {
     setMode((m) => {
@@ -47,6 +48,7 @@ export function TokyoExplorer() {
           focusId={focusId}
           resetNonce={resetNonce}
           onSelectLandmark={setFocusId}
+          onMapsStatus={setMapsError}
         />
       </Canvas>
 
@@ -56,6 +58,7 @@ export function TokyoExplorer() {
         focusId={focusId}
         onFocus={setFocusId}
         onReset={onReset}
+        mapsError={mapsError}
       />
     </div>
   );

@@ -9,6 +9,7 @@ type ExplorerUIProps = {
   focusId: string | null;
   onFocus: (id: string) => void;
   onReset: () => void;
+  mapsError: string | null;
 };
 
 export function ExplorerUI({
@@ -17,6 +18,7 @@ export function ExplorerUI({
   focusId,
   onFocus,
   onReset,
+  mapsError,
 }: ExplorerUIProps) {
   const active = LANDMARKS.find((l) => l.id === focusId) ?? null;
 
@@ -24,9 +26,9 @@ export function ExplorerUI({
     <div className="ui-layer">
       <header className="brand-block">
         <p className="brand">Small Tokyo</p>
-        <h1>Shibuya — isometric city map</h1>
+        <h1>Shibuya — Google Photorealistic 3D</h1>
         <p className="lede">
-          Drag to pan. Scroll to zoom. Real buildings from Project PLATEAU.
+          Drag to pan. Scroll to zoom. Real mesh + terrain from Google Map Tiles.
         </p>
       </header>
 
@@ -53,21 +55,31 @@ export function ExplorerUI({
       </nav>
 
       <aside className="status-panel" aria-live="polite">
-        <p className="kicker">{active ? "Landmark" : "Shibuya-ku"}</p>
-        {active ? (
+        {mapsError ? (
           <>
+            <p className="kicker">Maps key</p>
+            <p className="error">{mapsError}</p>
+            <p>
+              Publish with your bound <code>GOOGLE_MAPS_API_KEY</code> and enable{" "}
+              <strong>Map Tiles API</strong> on that Google Cloud project.
+            </p>
+          </>
+        ) : active ? (
+          <>
+            <p className="kicker">Landmark</p>
             <h2>{active.name}</h2>
             <p>{active.blurb}</p>
           </>
         ) : (
-          <p>
-            Warm-toned Shibuya model with OSM streets and trees. Still geometry —
-            not the AI-illustrated Small SF look.
-          </p>
+          <>
+            <p className="kicker">Shibuya</p>
+            <p>
+              Photorealistic 3D tiles (buildings + terrain). This is the Google
+              Earth–style mesh — not PLATEAU white boxes.
+            </p>
+          </>
         )}
-        <p className="credit">
-          出典：国土交通省 PLATEAU（渋谷区 建築物モデル）
-        </p>
+        <p className="credit">Map data © Google · Photorealistic 3D Tiles</p>
       </aside>
     </div>
   );

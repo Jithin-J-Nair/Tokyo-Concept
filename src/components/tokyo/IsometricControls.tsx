@@ -18,9 +18,10 @@ type IsometricControlsProps = {
  * screen-space error refines; true orthographic under-loads PLATEAU.
  */
 const ISO = {
-  position: [520, 480, 520] as [number, number, number],
-  target: [0, 30, 0] as [number, number, number],
-  fov: 38,
+  // High oblique view over Shibuya Crossing so photoreal mesh + terrain read clearly
+  position: [900, 780, 900] as [number, number, number],
+  target: [0, 20, 0] as [number, number, number],
+  fov: 42,
 };
 
 export function IsometricControls({ focusId, resetNonce }: IsometricControlsProps) {
@@ -114,8 +115,8 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minDistance={120}
-        maxDistance={2800}
+        minDistance={200}
+        maxDistance={4500}
         screenSpacePanning
       />
     </>
