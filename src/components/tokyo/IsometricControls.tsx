@@ -13,9 +13,10 @@ type IsometricControlsProps = {
 };
 
 const ISO = {
-  position: [55, 55, 55] as [number, number, number],
+  position: [70, 70, 70] as [number, number, number],
   target: [0, 0, 0] as [number, number, number],
-  zoom: 12,
+  // Orthographic zoom divides the frustum — keep this low so the full city fits.
+  zoom: 1.55,
 };
 
 export function IsometricControls({ focusId }: IsometricControlsProps) {
@@ -25,7 +26,7 @@ export function IsometricControls({ focusId }: IsometricControlsProps) {
   useEffect(() => {
     const aspect = size.width / Math.max(size.height, 1);
     const cam = camera as OrthographicCameraType;
-    const frustum = 28;
+    const frustum = 48;
     cam.left = -frustum * aspect;
     cam.right = frustum * aspect;
     cam.top = frustum;
@@ -58,9 +59,9 @@ export function IsometricControls({ focusId }: IsometricControlsProps) {
       onUpdate: () => ctrl.update(),
     });
     gsap.to(cam.position, {
-      x: x + 38,
-      y: 42,
-      z: z + 38,
+      x: x + 45,
+      y: 48,
+      z: z + 45,
       duration: 1.1,
       ease: "power3.inOut",
       onUpdate: () => {
@@ -69,7 +70,7 @@ export function IsometricControls({ focusId }: IsometricControlsProps) {
       },
     });
     gsap.to(cam, {
-      zoom: 18,
+      zoom: 3.2,
       duration: 1.1,
       ease: "power3.inOut",
       onUpdate: () => cam.updateProjectionMatrix(),
@@ -78,14 +79,14 @@ export function IsometricControls({ focusId }: IsometricControlsProps) {
 
   return (
     <>
-      <OrthographicCamera makeDefault position={ISO.position} zoom={ISO.zoom} near={-200} far={400} />
+      <OrthographicCamera makeDefault position={ISO.position} zoom={ISO.zoom} near={-500} far={1000} />
       <MapControls
         ref={controls}
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minZoom={6}
-        maxZoom={36}
+        minZoom={0.9}
+        maxZoom={6}
         screenSpacePanning
       />
     </>

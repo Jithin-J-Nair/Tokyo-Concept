@@ -24,7 +24,7 @@ export function LandmarkMarkers({ activeId, onSelect, night }: LandmarkMarkersPr
                 emissiveIntensity={active ? 1.4 : 0.7}
               />
             </mesh>
-            <Html center distanceFactor={28} style={{ pointerEvents: "auto" }}>
+            <Html center distanceFactor={60} zIndexRange={[20, 0]} style={{ pointerEvents: "auto" }}>
               <button
                 type="button"
                 onClick={() => onSelect(landmark.id)}

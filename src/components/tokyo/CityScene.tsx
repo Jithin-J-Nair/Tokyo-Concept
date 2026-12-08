@@ -1,7 +1,7 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import { Bvh, ContactShadows, Environment } from "@react-three/drei";
+import { Bvh, ContactShadows } from "@react-three/drei";
 import { CityModel } from "./CityModel";
 import { IsometricControls } from "./IsometricControls";
 import { LandmarkMarkers } from "./LandmarkMarkers";
@@ -50,13 +50,12 @@ export function CityScene({ mode, focusId, onHoverName, onSelectLandmark }: City
         {!night && (
           <ContactShadows
             position={[0, 0.01, 0]}
-            opacity={0.35}
+            opacity={0.28}
             scale={140}
-            blur={2.4}
-            far={40}
+            blur={2.2}
+            far={50}
           />
         )}
-        <Environment preset={night ? "night" : "city"} />
       </Suspense>
     </>
   );
