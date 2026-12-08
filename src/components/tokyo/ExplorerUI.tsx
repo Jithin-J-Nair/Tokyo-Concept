@@ -60,8 +60,10 @@ export function ExplorerUI({
             <p className="kicker">Maps key</p>
             <p className="error">{mapsError}</p>
             <p>
-              Add Cursor secret <code>MAP</code> (or <code>GOOGLE_MAPS_API_KEY</code>) and
-              enable <strong>Map Tiles API</strong> on that Google Cloud project.
+              <code>localhost</code> cannot read Cursor secrets. Confirm the{" "}
+              <strong>small-tokyo</strong> publish, then open the app from the
+              preview pill (not localhost). Also enable{" "}
+              <strong>Map Tiles API</strong> on that Google key.
             </p>
           </>
         ) : active ? (
