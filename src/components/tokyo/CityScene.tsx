@@ -2,6 +2,7 @@
 
 import { Suspense, useMemo } from "react";
 import { PlateauCity } from "./PlateauCity";
+import { CityDecor } from "./CityDecor";
 import { IsometricControls } from "./IsometricControls";
 import { LandmarkMarkers } from "./LandmarkMarkers";
 import { THEMES, type DayMode } from "@/lib/theme";
@@ -22,7 +23,7 @@ export function CityScene({
   const theme = THEMES[mode];
   const night = mode === "night";
   const fogArgs = useMemo(
-    () => [theme.fog, 1800, 5500] as [string, number, number],
+    () => [theme.fog, 1600, 4800] as [string, number, number],
     [theme.fog],
   );
 
@@ -38,15 +39,16 @@ export function CityScene({
         color={theme.sun}
       />
       <hemisphereLight
-        intensity={night ? 0.28 : 0.5}
-        color={night ? "#6e86b8" : "#f0f4f8"}
+        intensity={night ? 0.32 : 0.55}
+        color={night ? "#6e86b8" : "#f7f1e6"}
         groundColor={theme.groundHint}
       />
 
       <IsometricControls focusId={focusId} resetNonce={resetNonce} />
 
       <Suspense fallback={null}>
-        <PlateauCity />
+        <PlateauCity night={night} />
+        <CityDecor night={night} />
         <LandmarkMarkers
           activeId={focusId}
           onSelect={onSelectLandmark}
@@ -54,13 +56,9 @@ export function CityScene({
         />
       </Suspense>
 
-      {/* Ground plane so empty roads aren't a void while tiles stream in */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1, 0]} receiveShadow>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.2, 0]}>
         <planeGeometry args={[4000, 4000]} />
-        <meshStandardMaterial
-          color={night ? "#121824" : "#3a4250"}
-          roughness={1}
-        />
+        <meshStandardMaterial color={theme.ground} roughness={1} />
       </mesh>
     </>
   );

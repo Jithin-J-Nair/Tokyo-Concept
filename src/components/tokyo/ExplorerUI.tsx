@@ -61,8 +61,8 @@ export function ExplorerUI({
           </>
         ) : (
           <p>
-            A Small SF–style slice of Tokyo. Buildings stream in from Japan&apos;s
-            open PLATEAU 3D city model — start at the scramble and explore.
+            Warm-toned Shibuya model with OSM streets and trees. Still geometry —
+            not the AI-illustrated Small SF look.
           </p>
         )}
         <p className="credit">
