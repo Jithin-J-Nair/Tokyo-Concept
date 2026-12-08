@@ -60,8 +60,8 @@ export function ExplorerUI({
             <p className="kicker">Maps key</p>
             <p className="error">{mapsError}</p>
             <p>
-              Publish with your bound <code>GOOGLE_MAPS_API_KEY</code> and enable{" "}
-              <strong>Map Tiles API</strong> on that Google Cloud project.
+              Add Cursor secret <code>MAP</code> (or <code>GOOGLE_MAPS_API_KEY</code>) and
+              enable <strong>Map Tiles API</strong> on that Google Cloud project.
             </p>
           </>
         ) : active ? (

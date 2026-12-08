@@ -10,13 +10,14 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 
-  const key = process.env.GOOGLE_MAPS_API_KEY ?? "";
+  // Prefer MAP (user-named secret), fall back to GOOGLE_MAPS_API_KEY
+  const key = process.env.MAP || process.env.GOOGLE_MAPS_API_KEY || "";
   if (!key) {
     return NextResponse.json(
       {
         key: null,
         error:
-          "GOOGLE_MAPS_API_KEY is not set. Bind it in Cursor secrets and ensure Map Tiles API is enabled.",
+          "Missing Maps key. Add a Cursor secret named MAP (or GOOGLE_MAPS_API_KEY) and enable Map Tiles API.",
       },
       { status: 503 },
     );

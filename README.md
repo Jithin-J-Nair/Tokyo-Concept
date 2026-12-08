@@ -4,18 +4,18 @@ Isometric Shibuya explorer using **Google Photorealistic 3D Tiles** (real mesh +
 
 ## Requirements
 
-- `GOOGLE_MAPS_API_KEY` with **Map Tiles API** enabled
+- Cursor secret named **`MAP`** (or `GOOGLE_MAPS_API_KEY`) with **Map Tiles API** enabled
 - Key restricted by HTTP referrer for production
 
 ## Run locally
 
 ```bash
-# export GOOGLE_MAPS_API_KEY=your_key
+# export MAP=your_key   # or GOOGLE_MAPS_API_KEY
 npm install
 npm run dev
 ```
 
-The client loads the key from `/api/google-maps-key` (server reads `process.env.GOOGLE_MAPS_API_KEY`).
+The client loads the key from `/api/google-maps-key` (server reads `process.env.MAP` or `GOOGLE_MAPS_API_KEY`).
 
 ## Notes
 
