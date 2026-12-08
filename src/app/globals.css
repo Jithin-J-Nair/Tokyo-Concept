@@ -100,8 +100,7 @@ body {
 }
 
 .chip,
-.rail-item,
-.marker-pill {
+.rail-item {
   border: 1px solid var(--line);
   background: var(--paper-strong);
   color: var(--ink);
@@ -116,8 +115,7 @@ body {
 }
 
 .chip:hover,
-.rail-item:hover,
-.marker-pill:hover {
+.rail-item:hover {
   border-color: rgba(217, 119, 58, 0.55);
 }
 
@@ -141,8 +139,7 @@ body {
   font-weight: 600;
 }
 
-.rail-item.is-active,
-.marker-pill.is-active {
+.rail-item.is-active {
   background: #132033;
   color: #f8f4ec;
   border-color: #132033;
@@ -184,14 +181,6 @@ body {
 .status-panel .error {
   color: #9f1d1d;
   font-weight: 600;
-}
-
-.marker-pill {
-  white-space: nowrap;
-  padding: 0.28rem 0.55rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  transform: translateY(-0.4rem);
 }
 
 @media (min-width: 860px) {

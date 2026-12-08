@@ -10,11 +10,18 @@ import { THEMES, type DayMode } from "@/lib/theme";
 type CitySceneProps = {
   mode: DayMode;
   focusId: string | null;
+  resetNonce: number;
   onHoverName: (name: string | null) => void;
   onSelectLandmark: (id: string) => void;
 };
 
-export function CityScene({ mode, focusId, onHoverName, onSelectLandmark }: CitySceneProps) {
+export function CityScene({
+  mode,
+  focusId,
+  resetNonce,
+  onHoverName,
+  onSelectLandmark,
+}: CitySceneProps) {
   const theme = THEMES[mode];
   const night = mode === "night";
   const fogArgs = useMemo(() => [theme.fog, 90, 220] as [string, number, number], [theme.fog]);
@@ -36,7 +43,7 @@ export function CityScene({ mode, focusId, onHoverName, onSelectLandmark }: City
         groundColor={theme.groundHint}
       />
 
-      <IsometricControls focusId={focusId} />
+      <IsometricControls focusId={focusId} resetNonce={resetNonce} />
 
       <Suspense fallback={null}>
         <Bvh firstHitOnly>

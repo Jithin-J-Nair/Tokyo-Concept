@@ -1,6 +1,5 @@
 "use client";
 
-import { Html } from "@react-three/drei";
 import { LANDMARKS } from "@/lib/landmarks";
 
 type LandmarkMarkersProps = {
@@ -15,24 +14,30 @@ export function LandmarkMarkers({ activeId, onSelect, night }: LandmarkMarkersPr
       {LANDMARKS.map((landmark) => {
         const active = activeId === landmark.id;
         return (
-          <group key={landmark.id} position={landmark.position}>
+          <group
+            key={landmark.id}
+            position={landmark.position}
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(landmark.id);
+            }}
+          >
             <mesh position={[0, 0.2, 0]}>
-              <sphereGeometry args={[0.55, 16, 16]} />
+              <sphereGeometry args={[0.7, 16, 16]} />
               <meshStandardMaterial
                 color={active ? "#ffb45a" : night ? "#7eb6ff" : "#1f6feb"}
                 emissive={active ? "#ff8a2a" : night ? "#3a6db5" : "#1f6feb"}
-                emissiveIntensity={active ? 1.4 : 0.7}
+                emissiveIntensity={active ? 1.5 : 0.85}
               />
             </mesh>
-            <Html center distanceFactor={60} zIndexRange={[20, 0]} style={{ pointerEvents: "auto" }}>
-              <button
-                type="button"
-                onClick={() => onSelect(landmark.id)}
-                className={`marker-pill ${active ? "is-active" : ""}`}
-              >
-                {landmark.name}
-              </button>
-            </Html>
+            <mesh position={[0, -1.1, 0]}>
+              <cylinderGeometry args={[0.08, 0.08, 2.2, 8]} />
+              <meshStandardMaterial
+                color={active ? "#ffb45a" : night ? "#9ec4ff" : "#2f6fed"}
+                emissive={active ? "#ff8a2a" : "#1f6feb"}
+                emissiveIntensity={0.4}
+              />
+            </mesh>
           </group>
         );
       })}

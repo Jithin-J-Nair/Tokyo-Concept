@@ -11,8 +11,7 @@ export function TokyoExplorer() {
   const [mode, setMode] = useState<DayMode>("day");
   const [focusId, setFocusId] = useState<string | null>(null);
   const [hoverName, setHoverName] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [resetToken, setResetToken] = useState(0);
+  const [resetNonce, setResetNonce] = useState(0);
 
   const onToggleMode = useCallback(() => {
     setMode((m) => {
@@ -27,13 +26,12 @@ export function TokyoExplorer() {
 
   const onReset = useCallback(() => {
     setFocusId(null);
-    setResetToken((n) => n + 1);
+    setResetNonce((n) => n + 1);
   }, []);
 
   return (
     <div className="explorer-shell">
       <Canvas
-        key={resetToken}
         orthographic
         dpr={[1, 1.75]}
         gl={{
@@ -44,14 +42,12 @@ export function TokyoExplorer() {
         performance={{ min: 0.5 }}
         onCreated={({ gl }) => {
           gl.setClearColor("#b9c9d8");
-          gl.domElement.addEventListener("webglcontextlost", () => {
-            setError("WebGL context lost. Reload the page.");
-          });
         }}
       >
         <CityScene
           mode={mode}
           focusId={focusId}
+          resetNonce={resetNonce}
           onHoverName={setHoverName}
           onSelectLandmark={setFocusId}
         />
@@ -65,7 +61,7 @@ export function TokyoExplorer() {
         onReset={onReset}
         hoverName={hoverName}
         loading={false}
-        error={error}
+        error={null}
       />
     </div>
   );
