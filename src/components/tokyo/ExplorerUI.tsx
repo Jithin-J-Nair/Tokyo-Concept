@@ -28,7 +28,8 @@ export function ExplorerUI({
         <p className="brand">Small Tokyo</p>
         <h1>Shibuya — Google Photorealistic 3D</h1>
         <p className="lede">
-          Drag to pan. Scroll to zoom. Real mesh + terrain from Google Map Tiles.
+          Pan inside Tokyo only. Google photoreal mesh — Small SF illustration
+          comes next (needs an image API).
         </p>
       </header>
 
@@ -76,8 +77,8 @@ export function ExplorerUI({
           <>
             <p className="kicker">Shibuya</p>
             <p>
-              Photorealistic 3D tiles (buildings + terrain). This is the Google
-              Earth–style mesh — not PLATEAU white boxes.
+              View is locked to Tokyo (~23 wards). Photoreal Google mesh is the
+              base; the painted Small SF look needs an AI illustration pass.
             </p>
           </>
         )}

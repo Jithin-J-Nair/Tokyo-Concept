@@ -2,23 +2,20 @@
 
 import { useEffect, useRef } from "react";
 import { MapControls, PerspectiveCamera } from "@react-three/drei";
-import { useThree } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import type { PerspectiveCamera as PerspectiveCameraType } from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import { LANDMARKS, enuToLocal } from "@/lib/tokyo";
+import { clampToTokyo } from "@/lib/tokyoBounds";
 
 type IsometricControlsProps = {
   focusId: string | null;
   resetNonce: number;
 };
 
-/**
- * Fixed 45°-ish view (no orbit). Perspective is required so 3D Tiles
- * screen-space error refines; true orthographic under-loads PLATEAU.
- */
+/** Fixed oblique view — pan only inside Tokyo. */
 const ISO = {
-  // High oblique view over Shibuya Crossing so photoreal mesh + terrain read clearly
   position: [900, 780, 900] as [number, number, number],
   target: [0, 20, 0] as [number, number, number],
   fov: 42,
@@ -42,6 +39,24 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
     controls.current?.update();
     booted.current = true;
   }, [camera]);
+
+  // Soft wall: keep look-at + camera offset inside Tokyo 23-wards envelope
+  useFrame(() => {
+    const ctrl = controls.current;
+    if (!ctrl) return;
+    const cam = camera as PerspectiveCameraType;
+
+    const clamped = clampToTokyo(ctrl.target.x, ctrl.target.z);
+    if (clamped.x !== ctrl.target.x || clamped.z !== ctrl.target.z) {
+      const dx = clamped.x - ctrl.target.x;
+      const dz = clamped.z - ctrl.target.z;
+      ctrl.target.x = clamped.x;
+      ctrl.target.z = clamped.z;
+      cam.position.x += dx;
+      cam.position.z += dz;
+      ctrl.update();
+    }
+  });
 
   useEffect(() => {
     if (resetNonce === 0) return;
@@ -78,20 +93,21 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
 
     const cam = camera as PerspectiveCameraType;
     const [x, , z] = enuToLocal(landmark.east, landmark.north, 0);
+    const { x: cx, z: cz } = clampToTokyo(x, z);
     const height = Math.max(80, landmark.pinHeight * 0.45);
 
     gsap.to(ctrl.target, {
-      x,
+      x: cx,
       y: height * 0.35,
-      z,
+      z: cz,
       duration: 1.15,
       ease: "power3.inOut",
       onUpdate: () => ctrl.update(),
     });
     gsap.to(cam.position, {
-      x: x + 320,
+      x: cx + 320,
       y: height + 220,
-      z: z + 320,
+      z: cz + 320,
       duration: 1.15,
       ease: "power3.inOut",
       onUpdate: () => {
@@ -115,8 +131,8 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minDistance={200}
-        maxDistance={4500}
+        minDistance={180}
+        maxDistance={3500}
         screenSpacePanning
       />
     </>
