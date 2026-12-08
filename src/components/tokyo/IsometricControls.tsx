@@ -16,9 +16,9 @@ type IsometricControlsProps = {
 
 /** Fixed 45° isometric — Small SF viewing language, pan only inside Tokyo. */
 const ISO = {
-  position: [900, 900, 900] as [number, number, number],
+  position: [520, 520, 520] as [number, number, number],
   target: [0, 20, 0] as [number, number, number],
-  zoom: 0.42,
+  zoom: 0.9,
 };
 
 export function IsometricControls({ focusId, resetNonce }: IsometricControlsProps) {
@@ -144,8 +144,8 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minZoom={0.18}
-        maxZoom={1.6}
+        minZoom={0.35}
+        maxZoom={2.2}
         screenSpacePanning
       />
     </>

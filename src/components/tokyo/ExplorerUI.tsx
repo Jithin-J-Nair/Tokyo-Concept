@@ -125,7 +125,7 @@ export function ExplorerUI({
           <>
             <p className="kicker">Tokyo</p>
             <p>
-              Camera and tile loads stay in Tokyo.{" "}
+              Pan stays inside Tokyo.{" "}
               {arenaReady
                 ? "Arena is ready — paint any frame for the illustrated look."
                 : "Add ARENA_API_KEY to unlock Paint this view."}

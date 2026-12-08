@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Sphere, Vector3 } from "three";
 import { TilesRenderer, TilesPlugin } from "3d-tiles-renderer/r3f";
 import {
   GLTFExtensionsPlugin,
   GoogleCloudAuthPlugin,
-  LoadRegionPlugin,
   ReorientationPlugin,
-  SphereRegion,
   TileCompressionPlugin,
   TilesFadePlugin,
 } from "3d-tiles-renderer/plugins";
@@ -19,7 +16,6 @@ import {
 } from "3d-tiles-renderer";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { ORIGIN } from "@/lib/tokyo";
-import { TOKYO_LOAD_RADIUS_M } from "@/lib/tokyoBounds";
 
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath(
@@ -98,22 +94,6 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
     [apiToken],
   );
 
-  const regionArgs = useMemo(
-    () => [
-      {
-        regions: [
-          new SphereRegion({
-            // After reorientation, Shibuya is at the origin — mask loads to Tokyo only
-            sphere: new Sphere(new Vector3(0, 0, 0), TOKYO_LOAD_RADIUS_M),
-            mask: true,
-            errorTarget: 12,
-          }),
-        ],
-      },
-    ],
-    [],
-  );
-
   const gltfArgs = useMemo(() => [{ dracoLoader }], []);
 
   if (error) return null;
@@ -123,7 +103,6 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
     <TilesRenderer errorTarget={12}>
       <TilesPlugin plugin={GoogleCloudAuthPlugin} args={googleArgs} />
       <TilesPlugin plugin={ReorientationPlugin} args={reorientArgs} />
-      <TilesPlugin plugin={LoadRegionPlugin} args={regionArgs} />
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />
       <TilesPlugin plugin={TileCompressionPlugin} />
       <TilesPlugin plugin={TilesFadePlugin} />

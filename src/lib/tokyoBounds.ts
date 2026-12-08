@@ -29,9 +29,6 @@ export const TOKYO_LOCAL = {
   maxZ: Math.max(...zs),
 };
 
-/** Sphere covering the wards, centred near the map origin (Shibuya). */
-export const TOKYO_LOAD_RADIUS_M = 22_000;
-
 export function clampToTokyo(x: number, z: number): { x: number; z: number } {
   return {
     x: Math.min(TOKYO_LOCAL.maxX, Math.max(TOKYO_LOCAL.minX, x)),
