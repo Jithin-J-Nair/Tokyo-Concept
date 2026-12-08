@@ -1,26 +1,30 @@
 # Small Tokyo
 
-Isometric Tokyo explorer using **Google Photorealistic 3D Tiles**, with optional Arena image redraw inspired by [Small SF](https://smallsf.com/).
+Static **illustrated tile map** of Shibuya, inspired by [Small SF](https://smallsf.com/).
 
-## Requirements
+Not live Google 3D. Tiles are baked ahead of time, stitched, and explored with pan / zoom — the same overall architecture as Small SF (render → illustrate → stitch), for a neighborhood slice.
 
-- Cursor secret **`MAP`** (or `GOOGLE_MAPS_API_KEY`) with **Map Tiles API** enabled
-- Cursor secret **`ARENA_API_KEY`** for **Paint this view** (Arena OpenAI-compatible gateway at `https://api.arena.ai/v1`)
-- Optional: `ARENA_IMAGE_MODEL` (default `gpt-image-1`) if your Arena workspace uses another image model id
-
-## Run locally
+## How tiles are made
 
 ```bash
-# export MAP=your_key
-# export ARENA_API_KEY=your_arena_key
+npm run generate:tiles
+```
+
+`npm run generate:tiles` uses the free [Pollinations](https://github.com/pollinations/pollinations) Classic image API (no key; ≥45s between free requests). The shipped Shibuya grid was also baked with Cursor image generation for a tighter style match.
+
+**Honest limit vs Small SF:** Small SF redraws each tile from a real 3D orthographic capture (img2img) so streets line up perfectly. This bake is text→image per tile with a shared style reference, so seams are approximate — soft-blended in the viewer.
+
+## Run
+
+```bash
 npm install
+npm run generate:tiles   # once, writes public/tiles/*.jpg
 npm run dev
 ```
 
-Maps key is served from `/api/google-maps-key`. Illustration posts to `/api/illustrate`.
+No Maps / Arena secrets required for the illustrated map.
 
-## Notes
+## Map
 
-- Centered on Shibuya Crossing
-- Fixed oblique aerial view (perspective — required for Google 3D Tiles LOD); pan locked to Tokyo (~23 wards)
-- **Paint this view** captures the frame and redraws it through Arena `/v1/images/edits` (falls back to `/v1/images/generations`)
+- 4×4 tiles (~280 m each) centered on Shibuya Crossing
+- Landmark fly-to: Crossing, Shibuya Sky, Miyashita Park, Center-gai

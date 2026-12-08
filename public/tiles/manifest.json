@@ -1,0 +1,90 @@
+{
+  "cols": 4,
+  "rows": 4,
+  "sizePx": 768,
+  "meters": 280,
+  "overlapPx": 24,
+  "generator": "cursor-generate-image + pollinations bake script",
+  "tiles": [
+    {
+      "col": 0,
+      "row": 0,
+      "file": "tiles/r0_c0.jpg"
+    },
+    {
+      "col": 1,
+      "row": 0,
+      "file": "tiles/r0_c1.jpg"
+    },
+    {
+      "col": 2,
+      "row": 0,
+      "file": "tiles/r0_c2.jpg"
+    },
+    {
+      "col": 3,
+      "row": 0,
+      "file": "tiles/r0_c3.jpg"
+    },
+    {
+      "col": 0,
+      "row": 1,
+      "file": "tiles/r1_c0.jpg"
+    },
+    {
+      "col": 1,
+      "row": 1,
+      "file": "tiles/r1_c1.jpg"
+    },
+    {
+      "col": 2,
+      "row": 1,
+      "file": "tiles/r1_c2.jpg"
+    },
+    {
+      "col": 3,
+      "row": 1,
+      "file": "tiles/r1_c3.jpg"
+    },
+    {
+      "col": 0,
+      "row": 2,
+      "file": "tiles/r2_c0.jpg"
+    },
+    {
+      "col": 1,
+      "row": 2,
+      "file": "tiles/r2_c1.jpg"
+    },
+    {
+      "col": 2,
+      "row": 2,
+      "file": "tiles/r2_c2.jpg"
+    },
+    {
+      "col": 3,
+      "row": 2,
+      "file": "tiles/r2_c3.jpg"
+    },
+    {
+      "col": 0,
+      "row": 3,
+      "file": "tiles/r3_c0.jpg"
+    },
+    {
+      "col": 1,
+      "row": 3,
+      "file": "tiles/r3_c1.jpg"
+    },
+    {
+      "col": 2,
+      "row": 3,
+      "file": "tiles/r3_c2.jpg"
+    },
+    {
+      "col": 3,
+      "row": 3,
+      "file": "tiles/r3_c3.jpg"
+    }
+  ]
+}

@@ -15,9 +15,9 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Small Tokyo — isometric city explorer",
+  title: "Small Tokyo — illustrated Shibuya map",
   description:
-    "An interactive isometric Tokyo map inspired by Small SF. Pan, zoom, and visit landmarks.",
+    "A static illustrated tile map of Shibuya inspired by Small SF. Pan, zoom, and visit landmarks.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
