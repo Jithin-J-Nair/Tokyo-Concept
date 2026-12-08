@@ -1,8 +1,7 @@
 "use client";
 
 import { Suspense, useMemo } from "react";
-import { Bvh, ContactShadows } from "@react-three/drei";
-import { CityModel } from "./CityModel";
+import { PlateauCity } from "./PlateauCity";
 import { IsometricControls } from "./IsometricControls";
 import { LandmarkMarkers } from "./LandmarkMarkers";
 import { THEMES, type DayMode } from "@/lib/theme";
@@ -11,7 +10,6 @@ type CitySceneProps = {
   mode: DayMode;
   focusId: string | null;
   resetNonce: number;
-  onHoverName: (name: string | null) => void;
   onSelectLandmark: (id: string) => void;
 };
 
@@ -19,12 +17,14 @@ export function CityScene({
   mode,
   focusId,
   resetNonce,
-  onHoverName,
   onSelectLandmark,
 }: CitySceneProps) {
   const theme = THEMES[mode];
   const night = mode === "night";
-  const fogArgs = useMemo(() => [theme.fog, 90, 220] as [string, number, number], [theme.fog]);
+  const fogArgs = useMemo(
+    () => [theme.fog, 1800, 5500] as [string, number, number],
+    [theme.fog],
+  );
 
   return (
     <>
@@ -38,7 +38,7 @@ export function CityScene({
         color={theme.sun}
       />
       <hemisphereLight
-        intensity={night ? 0.25 : 0.45}
+        intensity={night ? 0.28 : 0.5}
         color={night ? "#6e86b8" : "#f0f4f8"}
         groundColor={theme.groundHint}
       />
@@ -46,24 +46,22 @@ export function CityScene({
       <IsometricControls focusId={focusId} resetNonce={resetNonce} />
 
       <Suspense fallback={null}>
-        <Bvh firstHitOnly>
-          <CityModel night={night} onHoverName={onHoverName} />
-        </Bvh>
+        <PlateauCity />
         <LandmarkMarkers
           activeId={focusId}
           onSelect={onSelectLandmark}
           night={night}
         />
-        {!night && (
-          <ContactShadows
-            position={[0, 0.01, 0]}
-            opacity={0.28}
-            scale={140}
-            blur={2.2}
-            far={50}
-          />
-        )}
       </Suspense>
+
+      {/* Ground plane so empty roads aren't a void while tiles stream in */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1, 0]} receiveShadow>
+        <planeGeometry args={[4000, 4000]} />
+        <meshStandardMaterial
+          color={night ? "#121824" : "#3a4250"}
+          roughness={1}
+        />
+      </mesh>
     </>
   );
 }

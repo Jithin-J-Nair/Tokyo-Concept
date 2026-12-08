@@ -10,7 +10,6 @@ import type { DayMode } from "@/lib/theme";
 export function TokyoExplorer() {
   const [mode, setMode] = useState<DayMode>("day");
   const [focusId, setFocusId] = useState<string | null>(null);
-  const [hoverName, setHoverName] = useState<string | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
 
   const onToggleMode = useCallback(() => {
@@ -32,8 +31,7 @@ export function TokyoExplorer() {
   return (
     <div className="explorer-shell">
       <Canvas
-        orthographic
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         gl={{
           antialias: true,
           powerPreference: "high-performance",
@@ -48,7 +46,6 @@ export function TokyoExplorer() {
           mode={mode}
           focusId={focusId}
           resetNonce={resetNonce}
-          onHoverName={setHoverName}
           onSelectLandmark={setFocusId}
         />
       </Canvas>
@@ -59,9 +56,6 @@ export function TokyoExplorer() {
         focusId={focusId}
         onFocus={setFocusId}
         onReset={onReset}
-        hoverName={hoverName}
-        loading={false}
-        error={null}
       />
     </div>
   );

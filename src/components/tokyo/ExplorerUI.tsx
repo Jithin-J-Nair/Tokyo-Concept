@@ -1,6 +1,6 @@
 "use client";
 
-import { LANDMARKS } from "@/lib/landmarks";
+import { LANDMARKS } from "@/lib/tokyo";
 import type { DayMode } from "@/lib/theme";
 
 type ExplorerUIProps = {
@@ -9,9 +9,6 @@ type ExplorerUIProps = {
   focusId: string | null;
   onFocus: (id: string) => void;
   onReset: () => void;
-  hoverName: string | null;
-  loading: boolean;
-  error: string | null;
 };
 
 export function ExplorerUI({
@@ -20,9 +17,6 @@ export function ExplorerUI({
   focusId,
   onFocus,
   onReset,
-  hoverName,
-  loading,
-  error,
 }: ExplorerUIProps) {
   const active = LANDMARKS.find((l) => l.id === focusId) ?? null;
 
@@ -30,9 +24,9 @@ export function ExplorerUI({
     <div className="ui-layer">
       <header className="brand-block">
         <p className="brand">Small Tokyo</p>
-        <h1>An illustrated live map of the city</h1>
+        <h1>Shibuya — isometric city map</h1>
         <p className="lede">
-          Drag to pan. Scroll to zoom. Tap a landmark to fly in.
+          Drag to pan. Scroll to zoom. Real buildings from Project PLATEAU.
         </p>
       </header>
 
@@ -59,21 +53,21 @@ export function ExplorerUI({
       </nav>
 
       <aside className="status-panel" aria-live="polite">
-        {loading && <p>Loading Tokyo mesh…</p>}
-        {error && <p className="error">{error}</p>}
-        {!loading && !error && (
+        <p className="kicker">{active ? "Landmark" : "Shibuya-ku"}</p>
+        {active ? (
           <>
-            <p className="kicker">{hoverName ?? "Explore the grid"}</p>
-            {active ? (
-              <>
-                <h2>{active.name}</h2>
-                <p>{active.blurb}</p>
-              </>
-            ) : (
-              <p>Hover buildings for a highlight. Landmarks sit above the skyline.</p>
-            )}
+            <h2>{active.name}</h2>
+            <p>{active.blurb}</p>
           </>
+        ) : (
+          <p>
+            A Small SF–style slice of Tokyo. Buildings stream in from Japan&apos;s
+            open PLATEAU 3D city model — start at the scramble and explore.
+          </p>
         )}
+        <p className="credit">
+          出典：国土交通省 PLATEAU（渋谷区 建築物モデル）
+        </p>
       </aside>
     </div>
   );

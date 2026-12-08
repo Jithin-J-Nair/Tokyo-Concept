@@ -183,6 +183,12 @@ body {
   font-weight: 600;
 }
 
+.status-panel .credit {
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+  color: rgba(19, 32, 51, 0.55);
+}
+
 @media (min-width: 860px) {
   .ui-layer {
     grid-template-columns: 1fr auto;
