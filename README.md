@@ -1,11 +1,11 @@
 # Small Tokyo
 
-Isometric Shibuya explorer using **Google Photorealistic 3D Tiles** (real mesh + terrain), inspired by [Small SF](https://smallsf.com/).
+Isometric Tokyo explorer using **Google Photorealistic 3D Tiles**, inspired by [Small SF](https://smallsf.com/).
 
 ## Requirements
 
 - Cursor secret named **`MAP`** (or `GOOGLE_MAPS_API_KEY`) with **Map Tiles API** enabled
-- Key restricted by HTTP referrer for production
+- Optional: `OPENAI_API_KEY` for the AI tile-illustration pass (true Small SF painted look)
 
 ## Run locally
 
@@ -20,5 +20,6 @@ The client loads the key from `/api/google-maps-key` (server reads `process.env.
 ## Notes
 
 - Centered on Shibuya Crossing
-- Day/night lighting overlays; landmarks fly-to
-- Illustrated AI redraw (true Small SF look) is a later step
+- Orthographic 45° view; pan/zoom and tile loads locked to Tokyo (~23 wards)
+- Day/night lighting; landmark fly-to
+- AI redraw of tiles needs `OPENAI_API_KEY` — without it you see the photoreal base mesh

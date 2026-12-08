@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Sphere, Vector3 } from "three";
-import { TilesRenderer, TilesPlugin, TilesAttributionOverlay } from "3d-tiles-renderer/r3f";
+import { TilesRenderer, TilesPlugin } from "3d-tiles-renderer/r3f";
 import {
   GLTFExtensionsPlugin,
   GoogleCloudAuthPlugin,
@@ -127,7 +127,6 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />
       <TilesPlugin plugin={TileCompressionPlugin} />
       <TilesPlugin plugin={TilesFadePlugin} />
-      <TilesAttributionOverlay />
     </TilesRenderer>
   );
 }

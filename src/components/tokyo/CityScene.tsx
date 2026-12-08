@@ -24,7 +24,7 @@ export function CityScene({
   const theme = THEMES[mode];
   const night = mode === "night";
   const fogArgs = useMemo(
-    () => [theme.fog, 2200, 7000] as [string, number, number],
+    () => [theme.fog, 2800, 9000] as [string, number, number],
     [theme.fog],
   );
 
@@ -33,14 +33,17 @@ export function CityScene({
       <color attach="background" args={[theme.background]} />
       <fog attach="fog" args={fogArgs} />
 
-      <ambientLight intensity={night ? 0.35 : 0.55} color={theme.ambient} />
+      <ambientLight
+        intensity={theme.ambientIntensity}
+        color={theme.ambient}
+      />
       <directionalLight
         position={theme.sunPosition}
-        intensity={night ? 0.35 : 0.85}
+        intensity={theme.sunIntensity}
         color={theme.sun}
       />
       <hemisphereLight
-        intensity={night ? 0.25 : 0.4}
+        intensity={night ? 0.3 : 0.5}
         color={night ? "#6e86b8" : "#f7f1e6"}
         groundColor={theme.groundHint}
       />

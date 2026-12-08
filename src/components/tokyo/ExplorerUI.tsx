@@ -26,10 +26,10 @@ export function ExplorerUI({
     <div className="ui-layer">
       <header className="brand-block">
         <p className="brand">Small Tokyo</p>
-        <h1>Shibuya — Google Photorealistic 3D</h1>
+        <h1>Tokyo — locked isometric map</h1>
         <p className="lede">
-          Pan inside Tokyo only. Google photoreal mesh — Small SF illustration
-          comes next (needs an image API).
+          Pan stays inside Tokyo. Orthographic view like Small SF; the painted
+          tile look needs an image API key (OPENAI_API_KEY).
         </p>
       </header>
 
@@ -75,10 +75,11 @@ export function ExplorerUI({
           </>
         ) : (
           <>
-            <p className="kicker">Shibuya</p>
+            <p className="kicker">Tokyo</p>
             <p>
-              View is locked to Tokyo (~23 wards). Photoreal Google mesh is the
-              base; the painted Small SF look needs an AI illustration pass.
+              Camera and tile loads are clamped to Tokyo. Base mesh is Google
+              Photorealistic 3D; AI redraw (true Small SF style) starts once an
+              image API secret is bound.
             </p>
           </>
         )}

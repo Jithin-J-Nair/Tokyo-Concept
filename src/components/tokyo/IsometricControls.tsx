@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MapControls, PerspectiveCamera } from "@react-three/drei";
+import { MapControls, OrthographicCamera } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
-import type { PerspectiveCamera as PerspectiveCameraType } from "three";
+import type { OrthographicCamera as OrthographicCameraType } from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
 import { LANDMARKS, enuToLocal } from "@/lib/tokyo";
 import { clampToTokyo } from "@/lib/tokyoBounds";
@@ -14,11 +14,11 @@ type IsometricControlsProps = {
   resetNonce: number;
 };
 
-/** Fixed oblique view — pan only inside Tokyo. */
+/** Fixed 45° isometric — Small SF viewing language, pan only inside Tokyo. */
 const ISO = {
-  position: [900, 780, 900] as [number, number, number],
+  position: [900, 900, 900] as [number, number, number],
   target: [0, 20, 0] as [number, number, number],
-  fov: 42,
+  zoom: 0.42,
 };
 
 export function IsometricControls({ focusId, resetNonce }: IsometricControlsProps) {
@@ -28,10 +28,10 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
 
   useEffect(() => {
     if (booted.current) return;
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
     cam.position.set(...ISO.position);
-    cam.fov = ISO.fov;
-    cam.near = 1;
+    cam.zoom = ISO.zoom;
+    cam.near = -8000;
     cam.far = 20000;
     cam.lookAt(...ISO.target);
     cam.updateProjectionMatrix();
@@ -44,7 +44,7 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
   useFrame(() => {
     const ctrl = controls.current;
     if (!ctrl) return;
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
 
     const clamped = clampToTokyo(ctrl.target.x, ctrl.target.z);
     if (clamped.x !== ctrl.target.x || clamped.z !== ctrl.target.z) {
@@ -62,7 +62,7 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
     if (resetNonce === 0) return;
     const ctrl = controls.current;
     if (!ctrl) return;
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
 
     gsap.to(ctrl.target, {
       x: ISO.target[0],
@@ -83,6 +83,12 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         ctrl.update();
       },
     });
+    gsap.to(cam, {
+      zoom: ISO.zoom,
+      duration: 1,
+      ease: "power3.inOut",
+      onUpdate: () => cam.updateProjectionMatrix(),
+    });
   }, [resetNonce, camera]);
 
   useEffect(() => {
@@ -91,10 +97,11 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
     const ctrl = controls.current;
     if (!landmark || !ctrl) return;
 
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
     const [x, , z] = enuToLocal(landmark.east, landmark.north, 0);
     const { x: cx, z: cz } = clampToTokyo(x, z);
     const height = Math.max(80, landmark.pinHeight * 0.45);
+    const offset = 420;
 
     gsap.to(ctrl.target, {
       x: cx,
@@ -105,9 +112,9 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
       onUpdate: () => ctrl.update(),
     });
     gsap.to(cam.position, {
-      x: cx + 320,
-      y: height + 220,
-      z: cz + 320,
+      x: cx + offset,
+      y: offset,
+      z: cz + offset,
       duration: 1.15,
       ease: "power3.inOut",
       onUpdate: () => {
@@ -115,15 +122,21 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         ctrl.update();
       },
     });
+    gsap.to(cam, {
+      zoom: 0.85,
+      duration: 1.15,
+      ease: "power3.inOut",
+      onUpdate: () => cam.updateProjectionMatrix(),
+    });
   }, [focusId, camera]);
 
   return (
     <>
-      <PerspectiveCamera
+      <OrthographicCamera
         makeDefault
         position={ISO.position}
-        fov={ISO.fov}
-        near={1}
+        zoom={ISO.zoom}
+        near={-8000}
         far={20000}
       />
       <MapControls
@@ -131,8 +144,8 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minDistance={180}
-        maxDistance={3500}
+        minZoom={0.18}
+        maxZoom={1.6}
         screenSpacePanning
       />
     </>

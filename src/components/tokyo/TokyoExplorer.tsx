@@ -40,7 +40,7 @@ export function TokyoExplorer() {
         }}
         performance={{ min: 0.5 }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#b9c9d8");
+          gl.setClearColor("#c5d4e0");
         }}
       >
         <CityScene
