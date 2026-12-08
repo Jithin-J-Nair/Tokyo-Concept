@@ -123,6 +123,31 @@ body {
   background: rgba(248, 244, 236, 0.55);
 }
 
+.chip-accent {
+  background: #132033;
+  color: #f8f4ec;
+  border-color: #132033;
+}
+
+.chip-accent:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paint-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #c5d4e0;
+}
+
+.paint-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .landmark-rail {
   display: flex;
   flex-direction: column;

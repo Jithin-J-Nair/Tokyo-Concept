@@ -1,25 +1,26 @@
 # Small Tokyo
 
-Isometric Tokyo explorer using **Google Photorealistic 3D Tiles**, inspired by [Small SF](https://smallsf.com/).
+Isometric Tokyo explorer using **Google Photorealistic 3D Tiles**, with optional Arena image redraw inspired by [Small SF](https://smallsf.com/).
 
 ## Requirements
 
-- Cursor secret named **`MAP`** (or `GOOGLE_MAPS_API_KEY`) with **Map Tiles API** enabled
-- Optional: `OPENAI_API_KEY` for the AI tile-illustration pass (true Small SF painted look)
+- Cursor secret **`MAP`** (or `GOOGLE_MAPS_API_KEY`) with **Map Tiles API** enabled
+- Cursor secret **`ARENA_API_KEY`** for **Paint this view** (Arena OpenAI-compatible gateway at `https://api.arena.ai/v1`)
+- Optional: `ARENA_IMAGE_MODEL` (default `gpt-image-1`) if your Arena workspace uses another image model id
 
 ## Run locally
 
 ```bash
-# export MAP=your_key   # or GOOGLE_MAPS_API_KEY
+# export MAP=your_key
+# export ARENA_API_KEY=your_arena_key
 npm install
 npm run dev
 ```
 
-The client loads the key from `/api/google-maps-key` (server reads `process.env.MAP` or `GOOGLE_MAPS_API_KEY`).
+Maps key is served from `/api/google-maps-key`. Illustration posts to `/api/illustrate`.
 
 ## Notes
 
 - Centered on Shibuya Crossing
 - Orthographic 45° view; pan/zoom and tile loads locked to Tokyo (~23 wards)
-- Day/night lighting; landmark fly-to
-- AI redraw of tiles needs `OPENAI_API_KEY` — without it you see the photoreal base mesh
+- **Paint this view** captures the frame and redraws it through Arena `/v1/images/edits` (falls back to `/v1/images/generations`)

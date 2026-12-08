@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import gsap from "gsap";
 import { CityScene } from "./CityScene";
 import { ExplorerUI } from "./ExplorerUI";
+import { captureMapFrame } from "@/lib/captureCanvas";
 import type { DayMode } from "@/lib/theme";
 
 export function TokyoExplorer() {
@@ -12,6 +13,25 @@ export function TokyoExplorer() {
   const [focusId, setFocusId] = useState<string | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
   const [mapsError, setMapsError] = useState<string | null>(null);
+  const [arenaReady, setArenaReady] = useState(false);
+  const [paintBusy, setPaintBusy] = useState(false);
+  const [paintError, setPaintError] = useState<string | null>(null);
+  const [paintedUrl, setPaintedUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/illustrate")
+      .then(async (res) => {
+        const data = await res.json();
+        if (!cancelled) setArenaReady(Boolean(data.ready));
+      })
+      .catch(() => {
+        if (!cancelled) setArenaReady(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const onToggleMode = useCallback(() => {
     setMode((m) => {
@@ -29,6 +49,32 @@ export function TokyoExplorer() {
     setResetNonce((n) => n + 1);
   }, []);
 
+  const onPaint = useCallback(async () => {
+    setPaintError(null);
+    setPaintBusy(true);
+    try {
+      const canvas = document.querySelector(
+        ".explorer-shell canvas",
+      ) as HTMLCanvasElement | null;
+      if (!canvas) throw new Error("Map canvas not found.");
+      const image = captureMapFrame(canvas);
+      const res = await fetch("/api/illustrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.image) {
+        throw new Error(data.error || "Illustration failed");
+      }
+      setPaintedUrl(data.image as string);
+    } catch (err) {
+      setPaintError(err instanceof Error ? err.message : "Illustration failed");
+    } finally {
+      setPaintBusy(false);
+    }
+  }, []);
+
   return (
     <div className="explorer-shell">
       <Canvas
@@ -37,6 +83,7 @@ export function TokyoExplorer() {
           antialias: true,
           powerPreference: "high-performance",
           stencil: false,
+          preserveDrawingBuffer: true,
         }}
         performance={{ min: 0.5 }}
         onCreated={({ gl }) => {
@@ -52,6 +99,13 @@ export function TokyoExplorer() {
         />
       </Canvas>
 
+      {paintedUrl ? (
+        <div className="paint-overlay" role="img" aria-label="Illustrated Tokyo view">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={paintedUrl} alt="Arena illustrated Tokyo view" />
+        </div>
+      ) : null}
+
       <ExplorerUI
         mode={mode}
         onToggleMode={onToggleMode}
@@ -59,6 +113,15 @@ export function TokyoExplorer() {
         onFocus={setFocusId}
         onReset={onReset}
         mapsError={mapsError}
+        arenaReady={arenaReady}
+        paintBusy={paintBusy}
+        paintError={paintError}
+        painted={Boolean(paintedUrl)}
+        onPaint={onPaint}
+        onClearPaint={() => {
+          setPaintedUrl(null);
+          setPaintError(null);
+        }}
       />
     </div>
   );
