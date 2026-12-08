@@ -22,5 +22,5 @@ Maps key is served from `/api/google-maps-key`. Illustration posts to `/api/illu
 ## Notes
 
 - Centered on Shibuya Crossing
-- Orthographic 45° view; pan locked to Tokyo (~23 wards)
+- Fixed oblique aerial view (perspective — required for Google 3D Tiles LOD); pan locked to Tokyo (~23 wards)
 - **Paint this view** captures the frame and redraws it through Arena `/v1/images/edits` (falls back to `/v1/images/generations`)

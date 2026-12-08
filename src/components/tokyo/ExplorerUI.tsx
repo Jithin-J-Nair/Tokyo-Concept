@@ -38,7 +38,7 @@ export function ExplorerUI({
     <div className="ui-layer">
       <header className="brand-block">
         <p className="brand">Small Tokyo</p>
-        <h1>Tokyo — locked isometric map</h1>
+        <h1>Tokyo — locked aerial map</h1>
         <p className="lede">
           Pan stays inside Tokyo. Paint this view sends the frame through Arena
           for a Small SF–style illustration.
