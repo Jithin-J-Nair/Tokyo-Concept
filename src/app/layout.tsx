@@ -15,9 +15,9 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Small Tokyo — illustrated Shibuya map",
+  title: "Small Tokyo — Google Photorealistic Shibuya",
   description:
-    "A static illustrated tile map of Shibuya inspired by Small SF. Pan, zoom, and visit landmarks.",
+    "Interactive Shibuya on Google Photorealistic 3D Tiles, inspired by Small SF.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

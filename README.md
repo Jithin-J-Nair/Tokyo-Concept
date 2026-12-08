@@ -1,30 +1,30 @@
 # Small Tokyo
 
-Static **illustrated tile map** of Shibuya, inspired by [Small SF](https://smallsf.com/).
+Shibuya on **Google Photorealistic 3D Tiles** (real buildings, roads, terrain), with optional **illustration of that exact frame** — the Small SF idea: reality first, then paint.
 
-Not live Google 3D. Tiles are baked ahead of time, stitched, and explored with pan / zoom — the same overall architecture as Small SF (render → illustrate → stitch), for a neighborhood slice.
+## What you explore
 
-## How tiles are made
+1. **Live Google mesh** — actual Shibuya geometry (not invented AI buildings).
+2. **Paint this view** — captures the current Google frame and sends it to Arena `/v1/images/edits` so the illustration keeps the same layout.
 
-```bash
-npm run generate:tiles
-```
+That is different from generating random city tiles from a text prompt (which invents buildings and cannot stitch).
 
-`npm run generate:tiles` uses the free [Pollinations](https://github.com/pollinations/pollinations) Classic image API (no key; ≥45s between free requests). The shipped Shibuya grid was also baked with Cursor image generation for a tighter style match.
+## Secrets
 
-**Honest limit vs Small SF:** Small SF redraws each tile from a real 3D orthographic capture (img2img) so streets line up perfectly. This bake is text→image per tile with a shared style reference, so seams are approximate — soft-blended in the viewer.
+- `MAP` or `GOOGLE_MAPS_API_KEY` — Map Tiles API (required for the 3D city)
+- `ARENA_API_KEY` — for Paint (image edit). Optional model override: `ARENA_IMAGE_MODEL`
 
 ## Run
 
 ```bash
 npm install
-npm run generate:tiles   # once, writes public/tiles/*.jpg
 npm run dev
 ```
 
-No Maps / Arena secrets required for the illustrated map.
+## Offline tile bake (optional)
 
-## Map
+```bash
+npm run bake:tiles   # Google orthographic captures → public/tiles/ (needs MAP + dev server)
+```
 
-- 4×4 tiles (~280 m each) centered on Shibuya Crossing
-- Landmark fly-to: Crossing, Shibuya Sky, Miyashita Park, Center-gai
+Use those captures as img2img inputs later for a stitched static map. Never replace them with text-only image generations.

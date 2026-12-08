@@ -1,5 +1,5 @@
-import { MapExplorer } from "@/components/map/MapExplorer";
+import { TokyoExplorer } from "@/components/tokyo/TokyoExplorer";
 
 export default function Home() {
-  return <MapExplorer />;
+  return <TokyoExplorer />;
 }

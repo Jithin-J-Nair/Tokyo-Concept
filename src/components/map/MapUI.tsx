@@ -15,10 +15,10 @@ export function MapUI({ focusId, onFocus, onReset }: MapUIProps) {
     <div className="ui-layer">
       <header className="brand-block">
         <p className="brand">Small Tokyo</p>
-        <h1>Shibuya — illustrated tile map</h1>
+        <h1>Shibuya — baked tile map</h1>
         <p className="lede">
-          Static baked tiles (not live 3D), stitched like Small SF. Drag to pan,
-          scroll to zoom.
+          Continuous orthographic captures of real Shibuya buildings (PLATEAU),
+          cropped into a grid — not live 3D. Drag to pan, scroll to zoom.
         </p>
       </header>
 
@@ -52,14 +52,13 @@ export function MapUI({ focusId, onFocus, onReset }: MapUIProps) {
           <>
             <p className="kicker">Shibuya slice</p>
             <p>
-              4×4 illustrated tiles around the scramble, generated with free
-              Pollinations (Flux). Not photoreal Google mesh — a painted map you
-              explore offline.
+              4×4 tiles from one continuous PLATEAU bake around the scramble —
+              streets connect because they share the same 3D model.
             </p>
           </>
         )}
         <p className="credit">
-          Illustrations via pollinations.ai · Inspired by Small SF
+          Building data: Project PLATEAU · Inspired by Small SF
         </p>
       </aside>
     </div>

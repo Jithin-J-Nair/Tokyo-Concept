@@ -25,7 +25,7 @@ export const GRID_ORIGIN = {
 export type TileCoord = { col: number; row: number };
 
 export function tilePath(col: number, row: number) {
-  return `/tiles/r${row}_c${col}.jpg`;
+  return `/tiles/r${row}_c${col}.png`;
 }
 
 export function tileWorldRect(col: number, row: number) {

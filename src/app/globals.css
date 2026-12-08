@@ -7,7 +7,6 @@
   --line: rgba(19, 32, 51, 0.14);
   --accent: #d9773a;
   --accent-deep: #9a4b1c;
-  --map-sky: #c5d4e0;
 }
 
 @theme inline {
@@ -37,55 +36,10 @@ body {
   width: 100%;
   height: 100dvh;
   min-height: 100vh;
-  background: var(--map-sky);
 }
 
-.map-viewport {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+.explorer-shell canvas {
   touch-action: none;
-  cursor: grab;
-  background:
-    radial-gradient(ellipse at 30% 20%, #d7e3ec 0%, transparent 55%),
-    linear-gradient(165deg, #b9c9d8, #cfd9e2 45%, #aebcc8);
-}
-
-.map-viewport:active {
-  cursor: grabbing;
-}
-
-.map-world {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-origin: 0 0;
-  will-change: transform;
-}
-
-.map-tile {
-  position: absolute;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-}
-
-.map-pin {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
-  margin-top: -6px;
-  border-radius: 50%;
-  background: #1f6feb;
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85);
-  pointer-events: none;
-}
-
-.map-pin.is-active {
-  background: #d9773a;
-  box-shadow: 0 0 0 4px rgba(255, 244, 230, 0.95);
 }
 
 .ui-layer {
@@ -127,7 +81,6 @@ body {
   font-family: var(--font-sans), sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
 }
 
 .lede {
@@ -166,6 +119,31 @@ body {
 
 .chip-ghost {
   background: rgba(248, 244, 236, 0.55);
+}
+
+.chip-accent {
+  background: #132033;
+  color: #f8f4ec;
+  border-color: #132033;
+}
+
+.chip-accent:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.paint-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #c5d4e0;
+}
+
+.paint-overlay img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .landmark-rail {
@@ -223,6 +201,11 @@ body {
   color: rgba(19, 32, 51, 0.78);
 }
 
+.status-panel .error {
+  color: #9f1d1d;
+  font-weight: 600;
+}
+
 .status-panel .credit {
   margin-top: 0.65rem;
   font-size: 0.72rem;
@@ -267,7 +250,6 @@ body {
     flex-direction: row;
     width: 100%;
     overflow-x: auto;
-    padding-bottom: 0.15rem;
   }
 
   .rail-item {
