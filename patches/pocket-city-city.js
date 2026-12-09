@@ -394,6 +394,44 @@ for(const lm of LANDMARK_LIST){try{const out=lm.build();for(const m of [].concat
 /* ccw(ring): the same outline running counter-clockwise. OSM outlines run either way; faces you build yourself from a ring
    ([a, b, b-up, a-up] for each edge a→b) face outward only on a counter-clockwise ring, so always pass rings through ccw. */
 function ccw(r){const a=r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1]},0);return a<0?r.slice().reverse():r}
+
+/* Elevated bridge / pedestrian decks (OSM bridge=yes) — pillars + deck slab */
+for(const d of SCENE.decks||[]){
+  const ring=ccw(d.ring),z=d.z||5.5,th=.45,col=d.kind==='foot'?(PAL.walk||'#a8aeb4'):(PAL.road||'#5c5c64');
+  const xs=ring.map(p=>p[0]),ys=ring.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  models.push(obj(ring,z+th+.2,()=>{
+    let s=walls(ring,z,z+th,{st:{facade:'plain',floor:9,shop:'none'},body:mix(col,'#3a3e42',.25)})()+shape(atZ(ring,z+th),col,.55);
+    const span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+    const n=Math.max(2,Math.round(span/10));
+    for(let i=0;i<n;i++){
+      const t=(i+.5)/n;const px=Math.min(...xs)+(Math.max(...xs)-Math.min(...xs))*t,py=cy+(i%2?1.2:-1.2);
+      if(!inside([px,py],ring)&&Math.hypot(px-cx,py-cy)>span*.6)continue;
+      s+=stick([px,py,0],[px,py,z],.18,'#6a7076');
+    }
+    return s;
+  }));
+}
+
+/* Parked / queued cars along car routes — street life vs empty Google contrast */
+const CARCOLS=['#c8ccd0','#2a2e34','#d4dce4','#5a6470','#b8483b','#1f5c9e','#e8e4dc'];
+for(const r of SCENE.routes||[]){
+  if(r.kind!=='car')continue;
+  const L=measuredLane({p:r.p,junctions:[]});
+  for(let s=18,i=0;s<L.len-12;s+=22+((i*7)%9),i++){
+    const {p,d}=tAt(L,s);const ang=Math.atan2(d[1],d[0]);
+    const ca=Math.cos(ang),sa=Math.sin(ang),len=4.3,w=1.75;
+    const at=(u,v)=>[p[0]+u*ca-v*sa,p[1]+u*sa+v*ca];
+    const fp=[at(-len/2,-w/2),at(len/2,-w/2),at(len/2,w/2),at(-len/2,w/2)];
+    if(SCENE.buildings.some(b=>inside(p,b.ring)))continue;
+    const col=CARCOLS[(i+Math.round(p[0]))%CARCOLS.length];
+    models.push(obj(fp,1.55,()=>{
+      let g=walls(fp,0,1.15,{st:{facade:'plain',floor:4,shop:'none'},body:col})()+shape(atZ(fp,1.15),mix(col,'#1a1e24',.35),.4);
+      const cab=[at(-.4,-w/2+.15),at(1.5,-w/2+.15),at(1.5,w/2-.15),at(-.4,w/2-.15)];
+      g+=walls(cab,1.15,1.55,{st:{facade:'plain',floor:4,shop:'none'},body:'#374b69'})()+shape(atZ(cab,1.55),'#2d415f',.3);
+      return g;
+    }));
+  }
+}
 /* lightPool(x, y, r, colour, strength): light on the ground from a lamp, a fire or a tree, fading softly to its edge
    (stacked thin rings, brightest at the centre). Use a light colour (see LIT) so night does not dim it. */
 function lightPool(x,y,r,col='#ffcf7a',a=.5,z=.03){let s='';const n=9;
@@ -549,6 +587,24 @@ for(const fu of SCENE.furniture||[]){
       let g=stick([x,y,0],[x,y,h],.06,'#3a3e42');
       const box=(z,c)=>shape([[x-.16,y-.12,z],[x+.16,y-.12,z],[x+.16,y+.12,z+.28],[x-.16,y+.12,z+.28]],c,.3);
       g+=box(h-.95,lit?'#2ee66a':'#1a5c32')+box(h-.62,lit?'#ffd24a':'#6a5a18')+box(h-.29,lit?'#ff4d4d':'#6a2020');
+      // pedestrian signal arm
+      g+=stick([x,y,h-.5],[x+.55,y,h-.5],.04,'#3a3e42')+shape([[x+.4,y-.1,h-.65],[x+.7,y-.1,h-.65],[x+.7,y+.1,h-.35],[x+.4,y+.1,h-.35]],lit?'#ffd24a':'#5a5a20',.25);
+      return g;
+    }));
+  }
+  else if(fu.k==='bollard'){
+    const x=fu.x,y=fu.y;
+    streetFurniture.push(obj(rect(x,y,.35,.35),1.05,()=>stick([x,y,0],[x,y,.95],.09,'#c9a227')+ball([x,y,1.0],.11,soft('#e8d48a'),.35)));
+  }
+  else if(fu.k==='subway_entrance'){
+    const x=fu.x,y=fu.y;
+    const fp=rect(x,y,3.2,2.4);
+    streetFurniture.push(obj(fp,3.4,()=>{
+      let g=walls(fp,0,2.6,{st:{facade:'plain',floor:3,shop:'none'},body:'#3a4550'})();
+      g+=shape(atZ(fp,2.6),'#2a323c',.4);
+      // stair mouth cut + green Tokyo Metro tip
+      g+=shape([[x-1.1,y-.2,.05],[x+1.1,y-.2,.05],[x+.9,y+.9,1.4],[x-.9,y+.9,1.4]],'#1a1e24',.35);
+      g+=shape([[x-1.2,y-1.05,2.7],[x+1.2,y-1.05,2.7],[x+1.2,y-.85,3.15],[x-1.2,y-.85,3.15]],'#1f8a4c',.3);
       return g;
     }));
   }
@@ -657,6 +713,8 @@ function cityGround(){
   for(const p of SCENE.paths)g+=surface(p,PAVE);
   for(const p of SCENE.roads)g+=surface(p,ROAD);
   for(const p of SCENE.quay||[])g+=surface(p,SEASON.snow?'#f4f1ea':PAL.quay);   // stone coping along the water's edge
+  // rail platforms (slightly raised grey decks)
+  for(const pl of SCENE.platforms||[]){const z=pl.z||.35;g+=shape(atZ(pl.ring,z),PAL.platform||'#aeb6bc',.55)}
   if(SEASON.night)for(const [x,y] of LAMP_AT)g+=lightPool(x,y,3.4,'#ffcf7a',.55);
   if(SEASON.night&&SEASON.decor&&SEASON.decor.litTrees){const re=new RegExp(SEASON.decor.litTrees,'i');for(const tr of TREES)if(re.test(tr.species))g+=lightPool(tr.x,tr.y,tr.ext*1.3+1,'#fff3c4',.5)}
   g+='<pavementink/>';
@@ -664,6 +722,10 @@ function cityGround(){
   for(const lane of CENTER)for(let s=3;s<lane.len-2;s+=7.4){const {p,d}=tAt(lane,s);paint+=stripeAt(p,d,2.9,.15)}
   for(const lane of CROSSING)for(let s=.4;s<lane.len;s+=1.1){const {p,d}=tAt(lane,s);paint+=stripeAt(p,d,.46,2.4)}
   if(paint)g+=fill(paint,SEASON.snow?'#f7f3ea':PAL.marking);
+  // tactile / tenji paving (yellow guidance strips)
+  let tenji='';
+  for(const t of SCENE.tactile||[]){const L=measuredLane({p:t.p,junctions:[]});for(let s=.15;s<L.len;s+=.55){const {p,d}=tAt(L,s);tenji+=stripeAt(p,d,.42,.55)}}
+  if(tenji)g+=fill(tenji,PAL.tactile||'#e8c84a');
   for(const r of SCENE.rails||[]){
     const subway=r.kind==='subway', offPair=subway?[-.55,.55]:[-.72,.72], col=subway?(PAL.subway||'#5a6a7a'):PAL.rail, sw=subway?.09:.12;
     for(const off of offPair){const L=measuredLane({p:r.p,junctions:[]}),pts=[];for(let s=0;s<=L.len;s+=1){const {p,d}=tAt(L,s);pts.push([p[0]-d[1]*off,p[1]+d[0]*off,.02])}

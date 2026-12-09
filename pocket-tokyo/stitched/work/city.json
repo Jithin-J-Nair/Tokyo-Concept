@@ -46,7 +46,9 @@
       ],
       "frame": "#3a4550",
       "bay": 3.0,
-      "balcony": "some"
+      "balcony": "some",
+      "rooftop": true,
+      "parapet": 0.55
     },
     "rules": [
       {
@@ -189,7 +191,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 18,
+      "levels": 32.5,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -201,7 +203,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w55895868": {
       "wall": [
@@ -210,7 +213,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8,
+      "levels": 10.5,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -221,7 +224,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w55896465": {
       "wall": [
@@ -230,7 +234,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -247,7 +251,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -258,7 +262,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w60739633": {
       "wall": [
@@ -267,7 +272,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.3,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -284,7 +289,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -295,7 +300,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w87250190": {
       "wall": [
@@ -321,7 +327,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 11.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -332,7 +338,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w116710254": {
       "wall": [
@@ -341,7 +348,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 8.9,
       "bay": 2.5,
       "glass": [
         "#a5afb9",
@@ -359,7 +366,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 11.5,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -370,7 +377,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w116806276": {
       "wall": [
@@ -379,7 +387,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -396,7 +404,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 12.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -407,7 +415,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w116806280": {
       "wall": [
@@ -416,7 +425,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -434,7 +443,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7,
+      "levels": 10.7,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -445,7 +454,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105789": {
       "wall": [
@@ -454,7 +464,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -471,7 +481,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 11.3,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -482,7 +492,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105791": {
       "wall": [
@@ -491,7 +502,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.2,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -508,7 +519,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.6,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -525,7 +536,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -536,7 +547,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105796": {
       "wall": [
@@ -545,7 +557,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 10.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -556,7 +568,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105797": {
       "wall": [
@@ -565,7 +578,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -582,7 +595,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 7.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -599,7 +612,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.9,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -610,7 +623,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105802": {
       "wall": [
@@ -619,7 +633,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 8.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -636,7 +650,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -653,7 +667,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11,
+      "levels": 14.8,
       "balcony": false,
       "bay": 2.05,
       "glass": [
@@ -665,7 +679,8 @@
       ],
       "frame": "#2a323c",
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w120105805": {
       "wall": [
@@ -681,7 +696,8 @@
         "#8a7a64",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.6
     },
     "w120105807": {
       "wall": [
@@ -690,7 +706,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 10.4,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -701,7 +717,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105810": {
       "wall": [
@@ -710,7 +727,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 13.0,
+      "levels": 13.1,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -721,7 +738,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120105814": {
       "wall": [
@@ -730,7 +748,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 10.6,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -741,7 +759,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w120904111": {
       "wall": [
@@ -750,7 +769,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.1,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -761,7 +780,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w123592007": {
       "wall": [
@@ -777,7 +797,8 @@
         "#697387",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.1
     },
     "w123592018": {
       "wall": [
@@ -803,7 +824,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.8,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -820,7 +841,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 11.4,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -831,7 +852,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w129061815": {
       "wall": [
@@ -847,7 +869,8 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.8
     },
     "w129061816": {
       "wall": [
@@ -863,7 +886,8 @@
         "#697387",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.3
     },
     "w129061818": {
       "wall": [
@@ -879,7 +903,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.5
     },
     "w129061819": {
       "wall": [
@@ -895,7 +920,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.7
     },
     "w129061821": {
       "wall": [
@@ -911,7 +937,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.6
     },
     "w129061822": {
       "wall": [
@@ -927,7 +954,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w129061823": {
       "wall": [
@@ -943,7 +971,8 @@
         "#5a6a7e",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w129061825": {
       "wall": [
@@ -952,7 +981,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -976,7 +1005,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.3
     },
     "w129061828": {
       "wall": [
@@ -992,7 +1022,9 @@
         "#8a7a64",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 11.3,
+      "rooftop": true
     },
     "w129061829": {
       "wall": [
@@ -1008,7 +1040,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.6
     },
     "w129061831": {
       "wall": [
@@ -1024,7 +1057,9 @@
         "#697387",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.0,
+      "rooftop": true
     },
     "w135746739": {
       "wall": [
@@ -1057,7 +1092,8 @@
         "#737d91",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.8
     },
     "w136396890": {
       "wall": [
@@ -1066,7 +1102,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 5.7,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1083,7 +1119,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.9,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1100,7 +1136,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1117,7 +1153,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4,
+      "levels": 3.6,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -1141,7 +1177,8 @@
         "#556987",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.8
     },
     "w136396899": {
       "wall": [
@@ -1157,7 +1194,8 @@
         "#556987",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136396900": {
       "wall": [
@@ -1173,7 +1211,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.8
     },
     "w136396901": {
       "wall": [
@@ -1182,7 +1221,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1199,7 +1238,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8,
+      "levels": 8.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -1216,7 +1255,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 8.6,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -1240,7 +1279,8 @@
         "#737d91",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.0
     },
     "w136396913": {
       "wall": [
@@ -1256,7 +1296,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.4
     },
     "w136396915": {
       "wall": [
@@ -1265,7 +1306,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -1282,7 +1323,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1299,7 +1340,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -1310,7 +1351,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136396922": {
       "wall": [
@@ -1319,7 +1361,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4,
+      "levels": 3.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -1336,7 +1378,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.1,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1360,7 +1402,8 @@
         "#a5afb9",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136396926": {
       "wall": [
@@ -1376,7 +1419,8 @@
         "#737d91",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w136396928": {
       "wall": [
@@ -1392,7 +1436,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.8
     },
     "w136396929": {
       "wall": [
@@ -1408,7 +1453,8 @@
         "#a5afb9",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.7
     },
     "w136396933.0": {
       "wall": [
@@ -1424,7 +1470,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.7
     },
     "w136396934": {
       "wall": [
@@ -1440,7 +1487,8 @@
         "#738090",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.0
     },
     "w136396936": {
       "wall": [
@@ -1456,7 +1504,8 @@
         "#8a96a4",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w136396937": {
       "wall": [
@@ -1465,7 +1514,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 11.6,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -1476,7 +1525,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136396938": {
       "wall": [
@@ -1485,7 +1535,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 15.0,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -1497,7 +1547,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w136396939": {
       "wall": [
@@ -1513,7 +1564,8 @@
         "#7a6a54",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.5
     },
     "w136396941": {
       "wall": [
@@ -1522,7 +1574,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 8.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -1530,7 +1582,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w136396942": {
       "wall": [
@@ -1539,7 +1592,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.1,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -1563,7 +1616,8 @@
         "#737d91",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136397653": {
       "wall": [
@@ -1572,7 +1626,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -1583,7 +1637,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136397660": {
       "wall": [
@@ -1592,7 +1647,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1609,7 +1664,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 14.2,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -1621,7 +1676,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w136397700": {
       "wall": [
@@ -1630,7 +1686,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 14.2,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -1642,7 +1698,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w136397704": {
       "wall": [
@@ -1651,7 +1708,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 7.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -1669,7 +1726,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.1,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -1693,7 +1750,9 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 11.2,
+      "rooftop": true
     },
     "w136397966": {
       "wall": [
@@ -1709,7 +1768,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.6
     },
     "w136397967": {
       "wall": [
@@ -1725,7 +1785,8 @@
         "#556987",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.9
     },
     "w136397968": {
       "wall": [
@@ -1741,7 +1802,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.1
     },
     "w136397970": {
       "wall": [
@@ -1757,7 +1819,9 @@
         "#737d91",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 12.1,
+      "rooftop": true
     },
     "w136397971": {
       "wall": [
@@ -1773,7 +1837,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136397972": {
       "wall": [
@@ -1789,7 +1854,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.8
     },
     "w136397973": {
       "wall": [
@@ -1805,7 +1871,8 @@
         "#2d415f",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.0
     },
     "w136397974": {
       "wall": [
@@ -1821,7 +1888,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.4
     },
     "w136397975": {
       "wall": [
@@ -1837,7 +1905,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.5
     },
     "w136397976": {
       "wall": [
@@ -1853,7 +1922,8 @@
         "#7a6a54",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.0
     },
     "w136397977": {
       "wall": [
@@ -1869,7 +1939,8 @@
         "#737d91",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.5
     },
     "w136397978": {
       "wall": [
@@ -1885,7 +1956,8 @@
         "#a5afb9",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.1
     },
     "w136397979": {
       "wall": [
@@ -1901,7 +1973,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.7
     },
     "w136397980": {
       "wall": [
@@ -1917,7 +1990,8 @@
         "#374b69",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.3
     },
     "w136397981": {
       "wall": [
@@ -1933,7 +2007,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w136397982": {
       "wall": [
@@ -1949,7 +2024,8 @@
         "#7a6a54",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.6
     },
     "w136397983": {
       "wall": [
@@ -1965,7 +2041,8 @@
         "#8a7a64",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136397984": {
       "wall": [
@@ -1981,7 +2058,8 @@
         "#737d91",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w136397985": {
       "wall": [
@@ -1997,7 +2075,8 @@
         "#415573",
         "#4b5f7d"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.9
     },
     "w136397986": {
       "wall": [
@@ -2013,7 +2092,8 @@
         "#5a4e42",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.4
     },
     "w136397987": {
       "wall": [
@@ -2029,7 +2109,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.0
     },
     "w136397988": {
       "wall": [
@@ -2045,7 +2126,8 @@
         "#737d91",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.3
     },
     "w136397989": {
       "wall": [
@@ -2061,7 +2143,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w136397990": {
       "wall": [
@@ -2077,7 +2160,8 @@
         "#415573",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.7
     },
     "w136397991": {
       "wall": [
@@ -2093,7 +2177,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.2
     },
     "w136397992": {
       "wall": [
@@ -2109,7 +2194,8 @@
         "#697387",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.6
     },
     "w136397993": {
       "wall": [
@@ -2125,7 +2211,8 @@
         "#8a7a64",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.5
     },
     "w136397994": {
       "wall": [
@@ -2141,7 +2228,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.1
     },
     "w136397995": {
       "wall": [
@@ -2157,7 +2245,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.9
     },
     "w136397996": {
       "wall": [
@@ -2173,7 +2262,8 @@
         "#697387",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.6
     },
     "w136397997": {
       "wall": [
@@ -2189,7 +2279,8 @@
         "#8a96a4",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.8
     },
     "w136397998": {
       "wall": [
@@ -2205,7 +2296,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.4
     },
     "w136397999": {
       "wall": [
@@ -2221,7 +2313,9 @@
         "#8a7a64",
         "#7a6a54"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.4,
+      "rooftop": true
     },
     "w136398000": {
       "wall": [
@@ -2237,7 +2331,8 @@
         "#a5afb9",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.9
     },
     "w136398001": {
       "wall": [
@@ -2253,7 +2348,8 @@
         "#2d415f",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136398002": {
       "wall": [
@@ -2269,7 +2365,8 @@
         "#374b69",
         "#2d415f"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.2
     },
     "w136398003": {
       "wall": [
@@ -2285,7 +2382,9 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.5,
+      "rooftop": true
     },
     "w136398534": {
       "wall": [
@@ -2294,7 +2393,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.5,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -2305,7 +2404,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136398535": {
       "wall": [
@@ -2314,7 +2414,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 11.9,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -2325,7 +2425,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136398537": {
       "wall": [
@@ -2334,7 +2435,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -2358,7 +2459,8 @@
         "#556987",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.5
     },
     "w136398539": {
       "wall": [
@@ -2374,7 +2476,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.5
     },
     "w136398541": {
       "wall": [
@@ -2390,7 +2493,8 @@
         "#5a6a7e",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.3
     },
     "w136398543": {
       "wall": [
@@ -2406,7 +2510,8 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w136398544": {
       "wall": [
@@ -2415,7 +2520,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.0,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -2439,7 +2544,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.0
     },
     "w136398548": {
       "wall": [
@@ -2455,7 +2561,8 @@
         "#8a7a64",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.2
     },
     "w136398549": {
       "wall": [
@@ -2471,7 +2578,8 @@
         "#556987",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136587665": {
       "wall": [
@@ -2480,7 +2588,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -2491,7 +2599,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587666": {
       "wall": [
@@ -2528,7 +2637,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587667.1": {
       "wall": [
@@ -2548,7 +2658,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587668": {
       "wall": [
@@ -2564,7 +2675,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.0
     },
     "w136587670": {
       "wall": [
@@ -2580,7 +2692,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.8
     },
     "w136587671": {
       "wall": [
@@ -2596,7 +2709,8 @@
         "#737d91",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587673": {
       "wall": [
@@ -2612,7 +2726,8 @@
         "#7a6a54",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.9
     },
     "w136587674": {
       "wall": [
@@ -2621,7 +2736,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -2655,7 +2770,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -2672,7 +2787,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.2,
       "glass": [
         "#374b69",
         "#4b5f7d",
@@ -2689,7 +2804,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -2706,7 +2821,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 11.1,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -2717,7 +2832,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587687": {
       "wall": [
@@ -2733,7 +2849,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.7
     },
     "w136587688": {
       "wall": [
@@ -2749,7 +2866,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587695": {
       "wall": [
@@ -2765,7 +2883,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.3
     },
     "w136587702": {
       "wall": [
@@ -2774,7 +2893,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 2.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -2798,7 +2917,8 @@
         "#556987",
         "#415573"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.6
     },
     "w136587707": {
       "wall": [
@@ -2814,7 +2934,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.0
     },
     "w136587709": {
       "wall": [
@@ -2830,7 +2951,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.4
     },
     "w136587710": {
       "wall": [
@@ -2839,7 +2961,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.5,
       "glass": [
         "#415573",
         "#556987",
@@ -2863,7 +2985,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.5
     },
     "w136587714": {
       "wall": [
@@ -2879,7 +3002,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w136587715": {
       "wall": [
@@ -2888,7 +3012,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.3,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -2916,7 +3040,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587717": {
       "wall": [
@@ -2932,7 +3057,8 @@
         "#a5afb9",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.1
     },
     "w136587718": {
       "wall": [
@@ -2948,7 +3074,8 @@
         "#5a6a7e",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w136587719": {
       "wall": [
@@ -2957,7 +3084,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -2974,7 +3101,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -2999,7 +3126,8 @@
         "#5a4e42",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.6
     },
     "w136587723": {
       "wall": [
@@ -3015,7 +3143,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.8
     },
     "w136587724": {
       "wall": [
@@ -3024,7 +3153,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4,
+      "levels": 4.0,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -3058,7 +3187,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.6,
       "glass": [
         "#697387",
         "#8a96a4",
@@ -3082,7 +3211,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.7
     },
     "w136587729": {
       "wall": [
@@ -3091,7 +3221,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -3102,7 +3232,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587731": {
       "wall": [
@@ -3111,7 +3242,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.6,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -3135,7 +3266,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.5
     },
     "w136587734": {
       "wall": [
@@ -3151,7 +3283,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.9
     },
     "w136587735": {
       "wall": [
@@ -3177,7 +3310,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -3218,7 +3351,8 @@
         "#5a4e42",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.3
     },
     "w136587742": {
       "wall": [
@@ -3238,7 +3372,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587743": {
       "wall": [
@@ -3288,7 +3423,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.4
     },
     "w136587747": {
       "wall": [
@@ -3297,7 +3433,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.1,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -3314,7 +3450,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.0,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -3331,7 +3467,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.2,
       "glass": [
         "#697387",
         "#8a96a4",
@@ -3348,7 +3484,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -3372,7 +3508,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.8
     },
     "w136587752": {
       "wall": [
@@ -3388,7 +3525,8 @@
         "#5a6a7e",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.0
     },
     "w136587753": {
       "wall": [
@@ -3404,7 +3542,8 @@
         "#697387",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.5
     },
     "w136587757": {
       "wall": [
@@ -3420,7 +3559,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.0
     },
     "w136587761": {
       "wall": [
@@ -3436,7 +3576,8 @@
         "#374b69",
         "#4b5f7d"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.4
     },
     "w136587766": {
       "wall": [
@@ -3452,7 +3593,8 @@
         "#738090",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.4
     },
     "w136587768": {
       "wall": [
@@ -3468,7 +3610,8 @@
         "#5a4e42",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.6
     },
     "w136587769": {
       "wall": [
@@ -3484,7 +3627,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587770": {
       "wall": [
@@ -3493,7 +3637,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -3517,7 +3661,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587775": {
       "wall": [
@@ -3526,7 +3671,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.7,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -3567,7 +3712,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.7
     },
     "w136587780": {
       "wall": [
@@ -3583,7 +3729,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.1
     },
     "w136587781": {
       "wall": [
@@ -3599,7 +3746,8 @@
         "#737d91",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587785": {
       "wall": [
@@ -3615,7 +3763,8 @@
         "#5a6a7e",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.3
     },
     "w136587786": {
       "wall": [
@@ -3624,7 +3773,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.7,
       "glass": [
         "#697387",
         "#8a96a4",
@@ -3675,7 +3824,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.0,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -3692,7 +3841,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.3,
       "glass": [
         "#697387",
         "#737d91",
@@ -3709,7 +3858,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.2,
       "glass": [
         "#697387",
         "#697387",
@@ -3733,7 +3882,8 @@
         "#7a6a54",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.4
     },
     "w136587806": {
       "wall": [
@@ -3749,7 +3899,8 @@
         "#a5afb9",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136587807": {
       "wall": [
@@ -3758,7 +3909,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 8.2,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -3783,7 +3934,8 @@
         "#8a7a64",
         "#7a6a54"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.4
     },
     "w136587811": {
       "wall": [
@@ -3799,7 +3951,8 @@
         "#697387",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.2
     },
     "w136587815": {
       "wall": [
@@ -3808,7 +3961,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 1.0,
+      "levels": 12.8,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -3819,7 +3972,8 @@
       "frame": "#3a4550",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587817": {
       "wall": [
@@ -3852,7 +4006,8 @@
         "#8a96a4",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.9
     },
     "w136587821": {
       "wall": [
@@ -3868,7 +4023,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.3
     },
     "w136587824": {
       "wall": [
@@ -3877,7 +4033,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.2,
       "glass": [
         "#8a96a4",
         "#8a96a4",
@@ -3901,7 +4057,8 @@
         "#556987",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.9
     },
     "w136587829": {
       "wall": [
@@ -3910,7 +4067,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12.0,
+      "levels": 10.4,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -3921,7 +4078,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587831": {
       "wall": [
@@ -3937,7 +4095,8 @@
         "#a5afb9",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.7
     },
     "w136587832": {
       "wall": [
@@ -3946,7 +4105,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.1,
       "glass": [
         "#738090",
         "#697387",
@@ -3963,7 +4122,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.6,
       "glass": [
         "#4b5f7d",
         "#2d415f",
@@ -3980,7 +4139,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 14.0,
+      "levels": 15.4,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -3992,7 +4151,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w136587835": {
       "wall": [
@@ -4008,7 +4168,8 @@
         "#4b5f7d",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.4
     },
     "w136587836": {
       "wall": [
@@ -4034,7 +4195,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 8.3,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -4058,7 +4219,8 @@
         "#697387",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.5
     },
     "w136587840": {
       "wall": [
@@ -4067,7 +4229,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -4091,7 +4253,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.8
     },
     "w136587842": {
       "wall": [
@@ -4100,7 +4263,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 12.7,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -4111,7 +4274,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136587847": {
       "wall": [
@@ -4127,7 +4291,8 @@
         "#8a96a4",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.9
     },
     "w136608985": {
       "wall": [
@@ -4136,7 +4301,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.5,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4160,7 +4325,8 @@
         "#556987"
       ],
       "frame": "#3a4550",
-      "balcony": "some"
+      "balcony": "some",
+      "levels": 4.9
     },
     "w136608987": {
       "wall": [
@@ -4186,7 +4352,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 6.7,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -4203,7 +4369,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -4220,7 +4386,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 13.0,
+      "levels": 1.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4230,7 +4396,8 @@
       ],
       "frame": "#2a323c",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136608993": {
       "wall": [
@@ -4246,7 +4413,8 @@
         "#5a6a7e",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.2
     },
     "w136608994": {
       "wall": [
@@ -4255,7 +4423,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 7.1,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4272,7 +4440,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 2.2,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -4289,7 +4457,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 2.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4306,7 +4474,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -4330,7 +4498,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.0
     },
     "w136608999": {
       "wall": [
@@ -4346,7 +4515,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.6
     },
     "w136609000": {
       "wall": [
@@ -4355,7 +4525,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.3,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -4372,7 +4542,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4396,7 +4566,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.3
     },
     "w136609005": {
       "wall": [
@@ -4405,7 +4576,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 8.1,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4422,7 +4593,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12,
+      "levels": 12.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -4433,7 +4604,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136609007": {
       "wall": [
@@ -4442,7 +4614,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.5,
       "glass": [
         "#a5afb9",
         "#a5afb9",
@@ -4466,7 +4638,8 @@
         "#415573",
         "#2d415f"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.2
     },
     "w136609010": {
       "wall": [
@@ -4492,7 +4665,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -4509,7 +4682,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 2.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4526,7 +4699,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.4,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -4550,7 +4723,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.5
     },
     "w136609016": {
       "wall": [
@@ -4566,7 +4740,8 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.4
     },
     "w136609017": {
       "wall": [
@@ -4582,7 +4757,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.2
     },
     "w136609019": {
       "wall": [
@@ -4598,7 +4774,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.1
     },
     "w136609020": {
       "wall": [
@@ -4607,7 +4784,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4624,7 +4801,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.2,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -4641,7 +4818,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -4686,7 +4863,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136609031": {
       "wall": [
@@ -4695,7 +4873,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.3,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -4706,7 +4884,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136609032": {
       "wall": [
@@ -4715,7 +4894,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -4732,7 +4911,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4750,7 +4929,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.6,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -4767,7 +4946,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 8.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4784,7 +4963,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 6.3,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -4801,7 +4980,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.6,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -4818,7 +4997,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4835,7 +5014,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 4.8,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -4852,7 +5031,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.1,
       "glass": [
         "#738090",
         "#738090",
@@ -4869,7 +5048,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4886,7 +5065,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5,
+      "levels": 5.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4903,7 +5082,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -4920,7 +5099,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 7.5,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -4954,7 +5133,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -4971,7 +5150,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5005,7 +5184,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 2.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5022,7 +5201,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.3,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5039,7 +5218,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5056,7 +5235,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.3,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5073,7 +5252,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.7,
       "glass": [
         "#8a96a4",
         "#8a96a4",
@@ -5090,7 +5269,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5108,7 +5287,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.4,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5125,7 +5304,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.3,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5142,7 +5321,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5159,7 +5338,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5193,7 +5372,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.2,
       "glass": [
         "#8a96a4",
         "#8a96a4",
@@ -5210,7 +5389,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5227,7 +5406,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.1,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -5244,7 +5423,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5261,7 +5440,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5278,7 +5457,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.4,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -5295,7 +5474,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5312,7 +5491,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5329,7 +5508,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5346,7 +5525,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.0,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -5363,7 +5542,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.5,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -5380,7 +5559,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 3.8,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -5397,7 +5576,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 6.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5414,7 +5593,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 10.2,
       "balcony": true,
       "bay": 2.2,
       "glass": [
@@ -5425,7 +5604,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136677030": {
       "wall": [
@@ -5434,7 +5614,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -5442,7 +5622,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w136677054": {
       "wall": [
@@ -5458,7 +5639,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.0
     },
     "w136677060": {
       "wall": [
@@ -5467,7 +5649,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5484,7 +5666,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8,
+      "levels": 7.5,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -5501,7 +5683,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.9,
       "glass": [
         "#697387",
         "#5a6a7e",
@@ -5518,7 +5700,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.1,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5535,7 +5717,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 6.0,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -5559,7 +5741,8 @@
         "#556987",
         "#415573"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.8
     },
     "w136677089": {
       "wall": [
@@ -5568,7 +5751,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.6,
       "glass": [
         "#a5afb9",
         "#a5afb9",
@@ -5626,7 +5809,8 @@
         "#5a4e42",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.2
     },
     "w136690943": {
       "wall": [
@@ -5635,7 +5819,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.7,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -5652,7 +5836,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 8.1,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -5669,7 +5853,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 6.2,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -5686,7 +5870,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5703,7 +5887,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5727,7 +5911,8 @@
         "#a5afb9",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136690949": {
       "wall": [
@@ -5736,7 +5921,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5760,7 +5945,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.2
     },
     "w136690954": {
       "wall": [
@@ -5769,7 +5955,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -5786,7 +5972,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.4,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -5803,7 +5989,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.5,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -5844,7 +6030,8 @@
         "#737d91",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.1
     },
     "w136690965": {
       "wall": [
@@ -5853,7 +6040,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.1,
       "glass": [
         "#738090",
         "#697387",
@@ -5870,7 +6057,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 7.5,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5888,7 +6075,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.8,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -5905,7 +6092,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.3,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5922,7 +6109,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.2,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -5956,7 +6143,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 13.3,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -5967,7 +6154,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136691341": {
       "wall": [
@@ -5976,7 +6164,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -5993,7 +6181,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 8.2,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6017,7 +6205,8 @@
         "#5a4e42",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.1
     },
     "w136691344": {
       "wall": [
@@ -6026,7 +6215,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6043,7 +6232,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 8.6,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6084,7 +6273,8 @@
         "#2d415f",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136691350": {
       "wall": [
@@ -6093,7 +6283,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6110,7 +6300,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.6,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6127,7 +6317,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.8,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -6151,7 +6341,8 @@
         "#738090",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.3
     },
     "w136691355": {
       "wall": [
@@ -6160,7 +6351,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.2,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -6177,7 +6368,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.1,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6194,7 +6385,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6211,7 +6402,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6228,7 +6419,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.2,
       "glass": [
         "#697387",
         "#697387",
@@ -6245,7 +6436,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6262,7 +6453,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6279,7 +6470,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -6296,7 +6487,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.2,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -6313,7 +6504,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.7,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6330,7 +6521,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.5,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6347,7 +6538,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 8.3,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6364,7 +6555,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -6398,7 +6589,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.4,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -6409,7 +6600,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136691373": {
       "wall": [
@@ -6418,7 +6610,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -6435,7 +6627,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 1.0,
+      "levels": 1.2,
       "glass": [
         "#738090",
         "#a5afb9",
@@ -6476,7 +6668,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.0
     },
     "w136691377": {
       "wall": [
@@ -6485,7 +6678,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -6496,7 +6689,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136691378": {
       "wall": [
@@ -6522,7 +6716,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 7.2,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -6539,7 +6733,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.2,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -6556,7 +6750,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -6574,7 +6768,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -6591,7 +6785,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.8,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -6608,7 +6802,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6625,7 +6819,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 6.1,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6642,7 +6836,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8,
+      "levels": 14.3,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -6654,7 +6848,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w136691387": {
       "wall": [
@@ -6663,7 +6858,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 10.1,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -6674,7 +6869,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136691388": {
       "wall": [
@@ -6683,7 +6879,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.3,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6700,7 +6896,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.6,
       "bay": 2.8,
       "glass": [
         "#556987",
@@ -6717,7 +6913,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.0,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -6728,7 +6924,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136692135": {
       "wall": [
@@ -6737,7 +6934,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 5.3,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6754,7 +6951,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6771,7 +6968,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 10.7,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -6782,7 +6979,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136692139": {
       "wall": [
@@ -6791,7 +6989,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.5,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6808,7 +7006,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -6832,7 +7030,8 @@
         "#8a96a4",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.8
     },
     "w136692143": {
       "wall": [
@@ -6841,7 +7040,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 8.8,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -6858,7 +7057,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.4,
       "glass": [
         "#a5afb9",
         "#738090",
@@ -6882,7 +7081,8 @@
         "#8a96a4",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.2
     },
     "w136692146": {
       "wall": [
@@ -6891,7 +7091,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6915,7 +7115,8 @@
         "#4b5f7d",
         "#374b69"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.1
     },
     "w136692149": {
       "wall": [
@@ -6931,7 +7132,8 @@
         "#697387",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.0
     },
     "w136692150": {
       "wall": [
@@ -6940,7 +7142,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6957,7 +7159,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -6974,7 +7176,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.3,
       "glass": [
         "#556987",
         "#556987",
@@ -6991,7 +7193,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -7008,7 +7210,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 9.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7016,7 +7218,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w136692156": {
       "wall": [
@@ -7025,7 +7228,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 6.4,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7042,7 +7245,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 4.0,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7059,7 +7262,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 2.1,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7083,7 +7286,8 @@
         "#5a6a7e",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.8
     },
     "w136692161": {
       "wall": [
@@ -7092,7 +7296,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 12.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7103,7 +7307,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136692162": {
       "wall": [
@@ -7112,7 +7317,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 1.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7129,7 +7334,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.2,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7154,7 +7359,8 @@
         "#8a96a4",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.6
     },
     "w136692166": {
       "wall": [
@@ -7163,7 +7369,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.0,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -7187,7 +7393,8 @@
         "#7a6a54",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 3.0
     },
     "w136692168": {
       "wall": [
@@ -7196,7 +7403,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 8.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7214,7 +7421,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.2,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -7238,7 +7445,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 2.9
     },
     "w136692172": {
       "wall": [
@@ -7247,7 +7455,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 5.4,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -7264,7 +7472,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7275,7 +7483,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136692174": {
       "wall": [
@@ -7291,7 +7500,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.4
     },
     "w136692176": {
       "wall": [
@@ -7300,7 +7510,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7317,7 +7527,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 10.5,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7328,7 +7538,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136713210": {
       "wall": [
@@ -7337,7 +7548,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7348,7 +7559,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136713212": {
       "wall": [
@@ -7357,7 +7569,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12.0,
+      "levels": 11.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7368,7 +7580,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136713213": {
       "wall": [
@@ -7377,7 +7590,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.9,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -7401,7 +7614,8 @@
         "#7a6a54",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.2
     },
     "w136713215": {
       "wall": [
@@ -7410,7 +7624,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7434,7 +7648,8 @@
         "#8a7a64",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.6
     },
     "w136713217": {
       "wall": [
@@ -7443,7 +7658,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.1,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7460,7 +7675,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 11.7,
       "balcony": true,
       "bay": 2.2,
       "glass": [
@@ -7471,7 +7686,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136729999": {
       "wall": [
@@ -7480,7 +7696,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8,
+      "levels": 8.4,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -7497,7 +7713,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 2.1,
       "glass": [
         "#a5afb9",
         "#8a96a4",
@@ -7514,7 +7730,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.6,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -7548,7 +7764,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.1,
       "glass": [
         "#738090",
         "#8a96a4",
@@ -7565,7 +7781,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -7582,7 +7798,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 4.9,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7599,7 +7815,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7616,7 +7832,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 6.5,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7640,7 +7856,8 @@
         "#737d91",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.0
     },
     "w136730012": {
       "wall": [
@@ -7649,7 +7866,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 7.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7667,7 +7884,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 5.9,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -7684,7 +7901,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.9,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -7718,7 +7935,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7735,7 +7952,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -7759,7 +7976,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.4
     },
     "w136730028": {
       "wall": [
@@ -7768,7 +7986,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7785,7 +8003,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 5.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7802,7 +8020,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7820,7 +8038,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7830,7 +8048,8 @@
       ],
       "frame": "#2a323c",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136730033": {
       "wall": [
@@ -7846,7 +8065,8 @@
         "#697387",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.5
     },
     "w136730034": {
       "wall": [
@@ -7855,7 +8075,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7872,7 +8092,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -7883,7 +8103,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136730036": {
       "wall": [
@@ -7892,7 +8113,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.7,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -7909,7 +8130,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.3,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -7927,7 +8148,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.1,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7944,7 +8165,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -7961,7 +8182,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.9,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -7985,7 +8206,8 @@
         "#6a5a48",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.4
     },
     "w136730042": {
       "wall": [
@@ -8011,7 +8233,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.7,
       "glass": [
         "#697387",
         "#697387",
@@ -8035,7 +8257,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.7
     },
     "w136730046": {
       "wall": [
@@ -8044,7 +8267,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 12.4,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -8055,7 +8278,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136730047": {
       "wall": [
@@ -8064,7 +8288,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 6.5,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -8088,7 +8312,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.6
     },
     "w136730049": {
       "wall": [
@@ -8097,7 +8322,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.8,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -8108,7 +8333,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w136730050": {
       "wall": [
@@ -8134,7 +8360,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.7,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -8158,7 +8384,8 @@
         "#8a7a64",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.4
     },
     "w138384845": {
       "wall": [
@@ -8167,7 +8394,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -8184,7 +8411,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -8201,7 +8428,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 2.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -8218,7 +8445,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 7.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8236,7 +8463,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -8260,7 +8487,8 @@
         "#697387",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.9
     },
     "w138389297": {
       "wall": [
@@ -8286,7 +8514,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 1.0,
+      "levels": 1.2,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -8303,7 +8531,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 8.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8338,7 +8566,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.1,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8356,7 +8584,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.2,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -8373,7 +8601,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -8397,7 +8625,8 @@
         "#6a5a48",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.0
     },
     "w138389309": {
       "wall": [
@@ -8406,7 +8635,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.6,
       "glass": [
         "#697387",
         "#5a6a7e",
@@ -8423,7 +8652,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.6,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -8434,7 +8663,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138389319": {
       "wall": [
@@ -8443,7 +8673,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.1,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -8460,7 +8690,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.4,
       "glass": [
         "#556987",
         "#737d91",
@@ -8477,7 +8707,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.0,
       "glass": [
         "#8a7a64",
         "#5a4e42",
@@ -8494,7 +8724,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 8.2,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8502,7 +8732,8 @@
         "#a5afb9",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w138391439": {
       "wall": [
@@ -8511,7 +8742,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.0,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8536,7 +8767,8 @@
         "#737d91",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 5.7
     },
     "w138391460": {
       "wall": [
@@ -8552,7 +8784,8 @@
         "#697387",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.1
     },
     "w138391472": {
       "wall": [
@@ -8561,7 +8794,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 7.5,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -8578,7 +8811,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.6,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -8595,7 +8828,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.5,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -8612,7 +8845,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 12.7,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -8623,7 +8856,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138567264": {
       "wall": [
@@ -8639,7 +8873,8 @@
         "#6a5a48",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.1
     },
     "w138567266": {
       "wall": [
@@ -8655,7 +8890,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.4
     },
     "w138567272": {
       "wall": [
@@ -8671,7 +8907,8 @@
         "#7a6a54",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.1
     },
     "w138567275": {
       "wall": [
@@ -8687,7 +8924,9 @@
         "#697387",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.6,
+      "rooftop": true
     },
     "w138567276": {
       "wall": [
@@ -8703,7 +8942,8 @@
         "#415573",
         "#415573"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.8
     },
     "w138567285": {
       "wall": [
@@ -8719,7 +8959,8 @@
         "#697387",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.8
     },
     "w138567286": {
       "wall": [
@@ -8735,7 +8976,8 @@
         "#8a7a64",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.1
     },
     "w138567290": {
       "wall": [
@@ -8744,7 +8986,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.1,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -8755,7 +8997,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138567301": {
       "wall": [
@@ -8771,7 +9014,8 @@
         "#697387",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.1
     },
     "w138567303": {
       "wall": [
@@ -8787,7 +9031,8 @@
         "#2d415f",
         "#374b69"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.1
     },
     "w138567307": {
       "wall": [
@@ -8796,7 +9041,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.9,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -8807,7 +9052,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138567308": {
       "wall": [
@@ -8816,7 +9062,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 10.0,
       "balcony": true,
       "bay": 2.2,
       "glass": [
@@ -8827,7 +9073,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138567309": {
       "wall": [
@@ -8860,7 +9107,9 @@
         "#697387",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.0,
+      "rooftop": true
     },
     "w138567312": {
       "wall": [
@@ -8876,7 +9125,8 @@
         "#8a7a64",
         "#7a6a54"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.7
     },
     "w138567313": {
       "wall": [
@@ -8892,7 +9142,8 @@
         "#374b69",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.1
     },
     "w138567314": {
       "wall": [
@@ -8901,7 +9152,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 9.8,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -8919,7 +9170,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 10.6,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -8930,7 +9181,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138567322": {
       "wall": [
@@ -8946,7 +9198,8 @@
         "#7a6a54",
         "#5a4e42"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.8
     },
     "w138567323": {
       "wall": [
@@ -8962,7 +9215,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.9
     },
     "w138567327": {
       "wall": [
@@ -8988,7 +9242,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 13.5,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -8999,7 +9253,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138594024": {
       "wall": [
@@ -9025,7 +9280,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 9.5,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -9033,7 +9288,8 @@
         "#738090",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w138594088": {
       "wall": [
@@ -9049,7 +9305,8 @@
         "#415573",
         "#2d415f"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.8
     },
     "w138594092": {
       "wall": [
@@ -9075,7 +9332,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.4,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -9092,7 +9349,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 5.6,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -9109,7 +9366,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.4,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9120,7 +9377,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138670863": {
       "wall": [
@@ -9129,7 +9387,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12.0,
+      "levels": 11.0,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9140,7 +9398,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138670864": {
       "wall": [
@@ -9149,7 +9408,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.0,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -9173,7 +9432,8 @@
         "#7a6a54",
         "#7a6a54"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 1.8
     },
     "w138670866": {
       "wall": [
@@ -9182,7 +9442,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.2,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -9199,7 +9459,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.7,
       "glass": [
         "#a5afb9",
         "#8a96a4",
@@ -9216,7 +9476,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.9,
       "glass": [
         "#a5afb9",
         "#a5afb9",
@@ -9233,7 +9493,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.5,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9244,7 +9504,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138670880": {
       "wall": [
@@ -9253,7 +9514,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 14.1,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -9265,7 +9526,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w138670882": {
       "wall": [
@@ -9274,7 +9536,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.6,
       "glass": [
         "#697387",
         "#697387",
@@ -9291,7 +9553,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.6,
       "glass": [
         "#a5afb9",
         "#738090",
@@ -9319,7 +9581,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138670891": {
       "wall": [
@@ -9328,7 +9591,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.8,
       "glass": [
         "#556987",
         "#556987",
@@ -9345,7 +9608,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.3,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9356,7 +9619,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w138670896": {
       "wall": [
@@ -9365,7 +9629,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.4,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -9383,7 +9647,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 1.6,
       "glass": [
         "#556987",
         "#737d91",
@@ -9400,7 +9664,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.5,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -9417,7 +9681,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 8.5,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -9441,7 +9705,8 @@
         "#697387",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.8
     },
     "w138911053": {
       "wall": [
@@ -9457,7 +9722,8 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.0
     },
     "w142438894": {
       "wall": [
@@ -9500,7 +9766,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 9.6,
       "bay": 2.5,
       "glass": [
         "#a5afb9",
@@ -9517,7 +9783,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.7,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -9534,7 +9800,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 11.4,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9545,7 +9811,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w148780864": {
       "wall": [
@@ -9561,7 +9828,8 @@
         "#738090",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.9
     },
     "w154429944": {
       "wall": [
@@ -9577,7 +9845,8 @@
         "#4b5f7d",
         "#4b5f7d"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.5
     },
     "w154431360": {
       "wall": [
@@ -9586,7 +9855,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 7.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -9603,7 +9872,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 1.0,
+      "levels": 1.2,
       "glass": [
         "#738090",
         "#738090",
@@ -9637,7 +9906,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 6.3,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -9654,7 +9923,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 11.9,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9665,7 +9934,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w155749493": {
       "wall": [
@@ -9681,7 +9951,8 @@
         "#4b5f7d",
         "#374b69"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.7
     },
     "w155749494": {
       "wall": [
@@ -9697,7 +9968,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.7
     },
     "w155749495": {
       "wall": [
@@ -9740,7 +10012,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 9.7,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -9825,7 +10097,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.5,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -9849,7 +10121,8 @@
         "#697387",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.1
     },
     "w198521346": {
       "wall": [
@@ -9858,7 +10131,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 7.5,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -9866,7 +10139,8 @@
         "#5a6a7e",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w327328276": {
       "wall": [
@@ -9875,7 +10149,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 10.7,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -9886,7 +10160,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w355250632": {
       "wall": [
@@ -9912,7 +10187,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 5.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -9936,7 +10211,8 @@
         "#a5afb9",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.1
     },
     "w355252206": {
       "wall": [
@@ -9952,7 +10228,8 @@
         "#556987",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.0
     },
     "w355252207": {
       "wall": [
@@ -9961,7 +10238,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.1,
       "glass": [
         "#8a96a4",
         "#8a96a4",
@@ -9978,7 +10255,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -9995,7 +10272,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 20,
+      "levels": 31.2,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -10007,7 +10284,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w521569271": {
       "wall": [
@@ -10028,7 +10306,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w521569274": {
       "wall": [
@@ -10049,7 +10328,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w548299162": {
       "wall": [
@@ -10082,7 +10362,8 @@
         "#697387",
         "#8a96a4"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.9
     },
     "w605959622": {
       "wall": [
@@ -10091,7 +10372,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -10102,7 +10383,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w607516260": {
       "wall": [
@@ -10111,7 +10393,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 9.1,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -10119,7 +10401,8 @@
         "#697387",
         "#556987"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w607516261": {
       "wall": [
@@ -10128,7 +10411,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.9,
       "glass": [
         "#a5afb9",
         "#8a96a4",
@@ -10145,7 +10428,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 9.0,
+      "levels": 11.6,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -10156,7 +10439,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w608274974": {
       "wall": [
@@ -10172,7 +10456,8 @@
         "#7a6a54",
         "#8a7a64"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.3
     },
     "w608438264": {
       "wall": [
@@ -10198,7 +10483,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 47,
+      "levels": 71.8,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -10210,7 +10495,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w623977152": {
       "wall": [
@@ -10219,7 +10505,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 13.9,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -10230,7 +10516,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w627697957": {
       "wall": [
@@ -10246,7 +10533,8 @@
         "#6a5a48",
         "#6a5a48"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 7.8
     },
     "w627697963": {
       "wall": [
@@ -10255,7 +10543,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 2.2,
       "glass": [
         "#697387",
         "#697387",
@@ -10279,7 +10567,8 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.0
     },
     "w627697971": {
       "wall": [
@@ -10305,7 +10594,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.2,
       "glass": [
         "#8a7a64",
         "#5a4e42",
@@ -10322,7 +10611,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 7.0,
+      "levels": 9.4,
       "balcony": true,
       "bay": 2.8,
       "glass": [
@@ -10339,7 +10628,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 7.6,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -10373,7 +10662,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 3.2,
       "glass": [
         "#a5afb9",
         "#738090",
@@ -10390,7 +10679,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.1,
       "glass": [
         "#8a96a4",
         "#738090",
@@ -10407,7 +10696,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.3,
       "glass": [
         "#697387",
         "#556987",
@@ -10424,7 +10713,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 5.9,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -10441,7 +10730,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.6,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -10458,7 +10747,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 8.0,
+      "levels": 3.3,
       "balcony": "some",
       "bay": 2.6,
       "glass": [
@@ -10475,7 +10764,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.6,
       "glass": [
         "#8a96a4",
         "#738090",
@@ -10492,7 +10781,7 @@
       ],
       "facade": "office",
       "flatRoof": "#34343c",
-      "levels": 10.0,
+      "levels": 0.9,
       "balcony": "some",
       "bay": 2.5,
       "glass": [
@@ -10500,7 +10789,8 @@
         "#a5afb9",
         "#738090"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "rooftop": true
     },
     "w859008488": {
       "wall": [
@@ -10509,7 +10799,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 2.3,
       "glass": [
         "#697387",
         "#697387",
@@ -10526,7 +10816,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -10550,7 +10840,8 @@
         "#4b5f7d",
         "#2d415f"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 4.7
     },
     "w904734439": {
       "wall": [
@@ -10566,7 +10857,9 @@
         "#556987",
         "#697387"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 10.1,
+      "rooftop": true
     },
     "w1074513113": {
       "wall": [
@@ -10599,7 +10892,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 8.3
     },
     "w1126025809": {
       "wall": [
@@ -10619,7 +10913,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1126025810": {
       "wall": [
@@ -10690,7 +10985,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1188274045": {
       "wall": [
@@ -10699,7 +10995,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.8,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -10716,7 +11012,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 39.0,
+      "levels": 56.2,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -10728,7 +11024,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w1233446447": {
       "wall": [
@@ -10737,7 +11034,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.2,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -10754,7 +11051,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.9,
       "bay": 3.0,
       "glass": [
         "#a5afb9",
@@ -10771,7 +11068,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.4,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -10788,7 +11085,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.3,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -10805,7 +11102,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 2.7,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -10822,7 +11119,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 28.0,
+      "levels": 37.1,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -10834,7 +11131,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w1251343320": {
       "wall": [
@@ -10843,7 +11141,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 3.6,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -10860,7 +11158,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 32,
+      "levels": 31.6,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -10872,7 +11170,8 @@
       "frame": "#2a323c",
       "mullion": 0.07,
       "spandrel": 0.26,
-      "balcony": false
+      "balcony": false,
+      "rooftop": true
     },
     "w1284862499": {
       "wall": [
@@ -10881,7 +11180,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12,
+      "levels": 11.9,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -10892,7 +11191,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1284862500": {
       "wall": [
@@ -10901,7 +11201,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3,
+      "levels": 2.8,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -10918,7 +11218,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7,
+      "levels": 7.5,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -10935,7 +11235,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 10,
+      "levels": 10.2,
       "balcony": "some",
       "bay": 2.2,
       "glass": [
@@ -10946,7 +11246,8 @@
       ],
       "frame": "#3a4550",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1333090435": {
       "wall": [
@@ -10955,7 +11256,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2.0,
+      "levels": 4.2,
       "glass": [
         "#4b5f7d",
         "#374b69",
@@ -10979,7 +11280,8 @@
         "#8a96a4",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 6.5
     },
     "w1333090438": {
       "wall": [
@@ -10988,7 +11290,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 6.0,
+      "levels": 5.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -11005,7 +11307,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 2.1,
       "glass": [
         "#8a96a4",
         "#8a96a4",
@@ -11039,7 +11341,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.2,
       "glass": [
         "#a5afb9",
         "#a5afb9",
@@ -11056,7 +11358,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.2,
       "glass": [
         "#8a7a64",
         "#8a7a64",
@@ -11073,7 +11375,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.3,
       "glass": [
         "#374b69",
         "#415573",
@@ -11090,7 +11392,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 3,
+      "levels": 3.1,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -11107,7 +11409,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.1,
       "glass": [
         "#697387",
         "#738090",
@@ -11124,7 +11426,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 7,
+      "levels": 7.3,
       "balcony": "some",
       "bay": 2.8,
       "glass": [
@@ -11148,7 +11450,9 @@
         "#4b5f7d",
         "#415573"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 27.6,
+      "rooftop": true
     },
     "w1350895892": {
       "wall": [
@@ -11164,7 +11468,9 @@
         "#556987",
         "#737d91"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 25.4,
+      "rooftop": true
     },
     "w1391515604": {
       "wall": [
@@ -11180,7 +11486,8 @@
         "#556987",
         "#415573"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.5
     },
     "w1391515605": {
       "wall": [
@@ -11196,7 +11503,8 @@
         "#738090",
         "#a5afb9"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.2
     },
     "w1391515611": {
       "wall": [
@@ -11246,7 +11554,8 @@
         "#697387",
         "#5a6a7e"
       ],
-      "frame": "#3a4550"
+      "frame": "#3a4550",
+      "levels": 9.6
     },
     "w1484731870": {
       "wall": [
@@ -11255,7 +11564,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 3.8,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -11272,7 +11581,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.2,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -11289,7 +11598,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 5.0,
+      "levels": 5.3,
       "balcony": true,
       "bay": 3.0,
       "glass": [
@@ -11306,7 +11615,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.3,
       "bay": 3.0,
       "glass": [
         "#556987",
@@ -11323,7 +11632,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 12.0,
+      "levels": 11.0,
       "bay": 2.2,
       "glass": [
         "#556987",
@@ -11334,7 +11643,8 @@
       "frame": "#3a4550",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1528064873": {
       "wall": [
@@ -11343,7 +11653,7 @@
       ],
       "facade": "apartment",
       "flatRoof": "#34343c",
-      "levels": 2,
+      "levels": 1.4,
       "glass": [
         "#556987",
         "#556987",
@@ -11360,7 +11670,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 13.0,
+      "levels": 9.8,
       "bay": 2.15,
       "glass": [
         "#2d4a54",
@@ -11370,7 +11680,8 @@
       "frame": "#2a323c",
       "balcony": "some",
       "mullion": 0.07,
-      "spandrel": 0.24
+      "spandrel": 0.24,
+      "rooftop": true
     },
     "w1528064875": {
       "wall": [
@@ -11379,7 +11690,7 @@
       ],
       "facade": "glass",
       "flatRoof": "#34343c",
-      "levels": 11.0,
+      "levels": 14.1,
       "bay": 2.05,
       "glass": [
         "#374b69",
@@ -11391,7 +11702,8 @@
       "frame": "#2a323c",
       "balcony": false,
       "mullion": 0.07,
-      "spandrel": 0.26
+      "spandrel": 0.26,
+      "rooftop": true
     },
     "w1528064876": {
       "wall": [
@@ -11400,7 +11712,7 @@
       ],
       "facade": "modern",
       "flatRoof": "#34343c",
-      "levels": 4.0,
+      "levels": 4.8,
       "balcony": "some",
       "bay": 3.0,
       "glass": [
@@ -11434,7 +11746,7 @@
       ],
       "facade": "painted",
       "flatRoof": "#34343c",
-      "levels": 3.0,
+      "levels": 4.1,
       "balcony": false,
       "bay": 3.0,
       "glass": [
@@ -11457,7 +11769,9 @@
     "paving": "#949ca4",
     "water": "#7aafb8",
     "rail": "#6a6e74",
-    "subway": "#5a6a7a"
+    "subway": "#5a6a7a",
+    "tactile": "#e8c84a",
+    "platform": "#aeb6bc"
   },
   "paving": {
     "style": "tiles",
@@ -11817,6 +12131,10 @@
     }
   ],
   "notes": [
+    {
+      "title": "Full fidelity pass",
+      "text": "Heights filled for unknown buildings; elevated bridge decks; rail platforms; subway mouths; tactile strips; scramble diagonals; street/park trees; bollards/vending; rooftop plant; cafe spam cut. Illustrated Pocket City — not photogrammetry mesh."
+    },
     {
       "title": "Google color pass",
       "text": "Terrain and building colours sampled from Google Photorealistic bake tiles (r6–r8 / c5–c6): cool grey streets, dark steel-blue curtain glass with mullions/spandrels, silver/cream/charcoal walls instead of uniform beige.",
