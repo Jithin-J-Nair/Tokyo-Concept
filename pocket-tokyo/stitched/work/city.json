@@ -1,6 +1,6 @@
 {
   "name": "Pocket Tokyo",
-  "title": "Pocket Tokyo — Shibuya",
+  "title": "Pocket Tokyo — Shibuya (expanded)",
   "region": "Tokyo",
   "place": "Scramble and four sides, one map",
   "timezone": "Asia/Tokyo",
@@ -1374,24 +1374,6 @@
       "balcony": false,
       "rooftop": false
     },
-    "w136396933.0": {
-      "wall": [
-        "#d4c4a8",
-        "#e0d2b8"
-      ],
-      "facade": "modern",
-      "glass": [
-        "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
-      ],
-      "frame": "#5a6570",
-      "flatRoof": "#8a8680",
-      "bay": 3.2,
-      "levels": 3.7,
-      "balcony": false,
-      "rooftop": false
-    },
     "w136396934": {
       "wall": [
         "#d2cbbd",
@@ -2561,42 +2543,6 @@
       "levels": 4.0,
       "balcony": false,
       "rooftop": false
-    },
-    "w136587667.0": {
-      "wall": [
-        "#a8a69f",
-        "#d4d2cc"
-      ],
-      "facade": "modern",
-      "glass": [
-        "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
-      ],
-      "frame": "#5a6570",
-      "flatRoof": "#8a8680",
-      "bay": 2.8,
-      "levels": 13.0,
-      "balcony": "some",
-      "rooftop": true
-    },
-    "w136587667.1": {
-      "wall": [
-        "#b8b6b0",
-        "#b8b6b0"
-      ],
-      "facade": "modern",
-      "glass": [
-        "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
-      ],
-      "frame": "#5a6570",
-      "flatRoof": "#8a8680",
-      "bay": 2.8,
-      "levels": 13.0,
-      "balcony": "some",
-      "rooftop": true
     },
     "w136587668": {
       "wall": [
@@ -12009,7 +11955,9 @@
     "rail": "#6a6e74",
     "subway": "#5a6a7a",
     "tactile": "#e8c84a",
-    "platform": "#aeb6bc"
+    "platform": "#aeb6bc",
+    "asphalt": "#5e5c5a",
+    "ink": "#2a2622"
   },
   "paving": {
     "style": "tiles",
@@ -12087,7 +12035,27 @@
         "height": 8.5,
         "evergreen": true
       }
-    ]
+    ],
+    "Street tree": {
+      "winter": "evergreen",
+      "colour": "#3d6b45",
+      "trunk": "#5a4030"
+    },
+    "Park tree": {
+      "winter": "evergreen",
+      "colour": "#3d6b45",
+      "trunk": "#5a4030"
+    },
+    "Woodland": {
+      "winter": "evergreen",
+      "colour": "#3d6b45",
+      "trunk": "#5a4030"
+    },
+    "Bank tree": {
+      "winter": "evergreen",
+      "colour": "#3d6b45",
+      "trunk": "#5a4030"
+    }
   },
   "people": {
     "clothes": [
@@ -12332,11 +12300,11 @@
     },
     {
       "id": "bird",
-      "label": "Whole map",
+      "label": "Whole map (2.4 km)",
       "camera": {
         "yaw": -40,
-        "pitch": 58,
-        "zoom": 0.72,
+        "pitch": 62,
+        "zoom": 0.18,
         "x": 0,
         "y": 0,
         "z": 80
@@ -12375,7 +12343,7 @@
     {
       "name": "Buildings",
       "source": "OpenStreetMap",
-      "count": "662",
+      "count": "2800",
       "icon": "buildings",
       "camera": {
         "yaw": -40,
@@ -12402,6 +12370,10 @@
     }
   ],
   "notes": [
+    {
+      "title": "Expand + rulebook",
+      "text": "Plot expanded to 2440.0 m (4 tiles each side @ 230 m). Roads differenced from buildings; glass/cafe/bollard/marking caps; evergreen trees. See RULEBOOK.md."
+    },
     {
       "title": "Illustration cleanup",
       "text": "Crosswalk spam removed; façades back to warm concrete/cream with soft glass only on towers; leafy street trees; quieter road paint — still illustrated Pocket City informed by Google Photorealistic colours.",
