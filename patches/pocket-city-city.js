@@ -423,7 +423,8 @@ for(const r of SCENE.routes||[]){
     const at=(u,v)=>[p[0]+u*ca-v*sa,p[1]+u*sa+v*ca];
     const fp=[at(-len/2,-w/2),at(len/2,-w/2),at(len/2,w/2),at(-len/2,w/2)];
     if(SCENE.buildings.some(b=>inside(p,b.ring)))continue;
-    const col=CARCOLS[(i+Math.round(p[0]))%CARCOLS.length];
+    // plot coords are signed; JS % stays negative → must abs before indexing
+    const col=CARCOLS[Math.abs(i+Math.round(p[0]*10))%CARCOLS.length];
     models.push(obj(fp,1.55,()=>{
       let g=walls(fp,0,1.15,{st:{facade:'plain',floor:4,shop:'none'},body:col})()+shape(atZ(fp,1.15),mix(col,'#1a1e24',.35),.4);
       const cab=[at(-.4,-w/2+.15),at(1.5,-w/2+.15),at(1.5,w/2-.15),at(-.4,w/2-.15)];

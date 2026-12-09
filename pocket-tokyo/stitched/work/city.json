@@ -48,7 +48,12 @@
       "bay": 3.0,
       "balcony": "some",
       "rooftop": true,
-      "parapet": 0.6
+      "parapet": 0.6,
+      "roofColour": [
+        "#6a6662",
+        "#5a5854",
+        "#86898d"
+      ]
     },
     "rules": [
       {
