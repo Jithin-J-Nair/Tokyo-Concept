@@ -10,31 +10,75 @@
     "default": {
       "facade": "modern",
       "wall": [
-        "#e8e2d6",
-        "#d9d3c6",
-        "#cfc8ba",
-        "#ebe6da",
-        "#ddd6c8",
-        "#b8b2a6"
+        "#d8cfc0",
+        "#cfc4b2",
+        "#e0d5c4",
+        "#c4b8a6",
+        "#ebe2d2",
+        "#bbae9c",
+        "#c5c4be",
+        "#b5b4ae",
+        "#d0cfc8"
       ],
       "trim": "#f4efe3",
       "roof": "flat",
-      "flatRoof": "#9a9590",
-      "eaves": 0.2,
+      "flatRoof": "#8a8680",
+      "eaves": 0.15,
       "levels": 7,
       "floor": 3.2,
       "shop": "poi",
       "awning": "some",
       "awnings": [
-        "#2a2c34",
+        "#1a1c22",
         "#bc002d",
         "#f4efe3",
-        "#3d4a5e"
+        "#1f5c9e",
+        "#2d6b4f",
+        "#e8b84a"
       ],
       "maxSpan": 22,
-      "rectFill": 0.55
+      "rectFill": 0.55,
+      "glass": [
+        "#9eb8c8",
+        "#7a9bb0",
+        "#b0c8d4"
+      ],
+      "frame": "#5a6068"
     },
     "rules": [
+      {
+        "if": {
+          "minLevels": 18
+        },
+        "set": {
+          "facade": "glass",
+          "wall": [
+            "#7a9bb0",
+            "#6d8fa8",
+            "#8aa7b8",
+            "#5f7f96",
+            "#9bb4c4"
+          ],
+          "shop": "none",
+          "flatRoof": "#4a5560",
+          "floor": 3.8
+        }
+      },
+      {
+        "if": {
+          "minLevels": 10
+        },
+        "set": {
+          "facade": "glass",
+          "wall": [
+            "#8fa8b6",
+            "#a0b6c2",
+            "#7d96a6",
+            "#b0c2cc"
+          ],
+          "flatRoof": "#5a6570"
+        }
+      },
       {
         "if": {
           "use": [
@@ -46,13 +90,13 @@
         "set": {
           "facade": "glass",
           "wall": [
-            "#c5cdd6",
-            "#b8c2cc",
-            "#aeb8c2"
+            "#8fa8b6",
+            "#a8bcc8",
+            "#c5d0d8"
           ],
           "levels": 8,
           "shop": "poi",
-          "flatRoof": "#8a9098"
+          "flatRoof": "#6a7580"
         }
       },
       {
@@ -61,13 +105,92 @@
             "convenience",
             "pharmacy",
             "chemist",
-            "shoes"
+            "shoes",
+            "fast_food",
+            "cafe"
           ]
         },
         "set": {
+          "facade": "modern",
+          "wall": [
+            "#e8dfd0",
+            "#f0e8dc",
+            "#d4c8b8"
+          ],
           "levels": 3,
           "floor": 3.4,
           "shop": "poi"
+        }
+      },
+      {
+        "if": {
+          "use": [
+            "love_hotel",
+            "karaoke_box",
+            "bar"
+          ]
+        },
+        "set": {
+          "facade": "painted",
+          "wall": [
+            "#e8d4c8",
+            "#dcc8bc",
+            "#c4a090",
+            "#b888a0"
+          ],
+          "shop": "poi"
+        }
+      },
+      {
+        "if": {
+          "type": [
+            "office",
+            "commercial"
+          ]
+        },
+        "set": {
+          "facade": "glass",
+          "wall": [
+            "#8fa8b6",
+            "#a0b6c2",
+            "#7d96a6",
+            "#b0c2cc"
+          ],
+          "shop": "none"
+        }
+      },
+      {
+        "if": {
+          "type": [
+            "apartments",
+            "residential"
+          ]
+        },
+        "set": {
+          "facade": "apartment",
+          "wall": [
+            "#ece6da",
+            "#f2ebe0",
+            "#e4dccf",
+            "#d6cebf"
+          ],
+          "shop": "none"
+        }
+      },
+      {
+        "if": {
+          "type": [
+            "church"
+          ]
+        },
+        "set": {
+          "facade": "civic",
+          "wall": [
+            "#ece6da"
+          ],
+          "shop": "none",
+          "roof": "gabled",
+          "pitch": 22
         }
       },
       {
@@ -76,114 +199,5735 @@
         },
         "set": {
           "levels": 2,
-          "shop": "none",
-          "roof": "flat"
-        }
-      },
-      {
-        "if": {
-          "type": [
-            "office"
-          ]
-        },
-        "set": {
-          "facade": "glass",
+          "shop": "poi",
+          "facade": "modern",
           "wall": [
-            "#b0bac4"
-          ],
-          "levels": 8,
-          "shop": "none"
+            "#e2d6c4",
+            "#d0c4b0",
+            "#c8a090"
+          ]
         }
       }
     ]
   },
   "buildings": {
+    "w55588118": {
+      "wall": [
+        "#8aa0b0"
+      ],
+      "facade": "glass",
+      "flatRoof": "#55606a",
+      "levels": 18
+    },
     "w55895868": {
-      "levels": 8,
-      "floor": 4.2,
       "wall": [
-        "#c8ccd2"
+        "#cfd4da"
       ],
-      "shop": "none",
-      "flatRoof": "#8e949c"
+      "facade": "glass",
+      "flatRoof": "#8e949c",
+      "levels": 8
     },
-    "w136691386": {
-      "levels": 8,
-      "floor": 5.7,
+    "w55896465": {
       "wall": [
-        "#9aa7b4"
+        "#d0cfc8",
+        "#e2e0d8"
       ],
-      "shop": "poi",
-      "flatRoof": "#6f7882"
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
     },
-    "w451564412": {
-      "levels": 20,
+    "w60739620": {
       "wall": [
-        "#b8c0c8"
+        "#c5c4be",
+        "#b5b4ae"
       ],
-      "shop": "none",
-      "flatRoof": "#6f7882"
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w60739633": {
+      "wall": [
+        "#cfd4da",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 8.0
+    },
+    "w60739635": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w87250190": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w114755219": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w116710254": {
+      "wall": [
+        "#7d96a6",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 4.0
+    },
+    "w116710255": {
+      "wall": [
+        "#a0b6c2",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 7.0
+    },
+    "w116806276": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5
+    },
+    "w116806279": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w116806280": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
     },
     "w116806281": {
-      "levels": 8,
       "wall": [
-        "#c45c4a"
+        "#c24a3c"
       ],
-      "shop": "poi",
-      "flatRoof": "#6f7882"
+      "facade": "modern",
+      "flatRoof": "#4a3030",
+      "levels": 7
+    },
+    "w120105789": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w120105790": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w120105791": {
+      "wall": [
+        "#dce0e4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w120105793": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w120105794": {
+      "wall": [
+        "#cfd4da",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w120105796": {
+      "wall": [
+        "#dce0e4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 10.0
+    },
+    "w120105797": {
+      "wall": [
+        "#e0d5c4",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w120105798": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w120105799": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w120105802": {
+      "wall": [
+        "#e8eaec",
+        "#dce0e4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w120105803": {
+      "wall": [
+        "#e8eaec",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
     },
     "w120105804": {
-      "levels": 12,
       "wall": [
-        "#d6d0c4"
+        "#d6cfc2"
       ],
-      "shop": "poi",
-      "flatRoof": "#6f7882"
+      "facade": "modern",
+      "flatRoof": "#7a7570",
+      "levels": 11
     },
-    "w55588118": {
-      "levels": 24,
+    "w120105805": {
       "wall": [
-        "#aeb8c2"
+        "#c5c4be",
+        "#d0cfc8"
       ],
-      "shop": "none",
-      "flatRoof": "#6f7882"
+      "facade": "modern",
+      "flatRoof": "#7a7874"
     },
-    "w617560918": {
-      "levels": 47,
+    "w120105807": {
       "wall": [
-        "#c5cdd6"
+        "#b5b4ae",
+        "#b5b4ae"
       ],
-      "shop": "none",
-      "flatRoof": "#5a6168"
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 11.0
+    },
+    "w120105810": {
+      "wall": [
+        "#b0c2cc",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 13.0
+    },
+    "w120105814": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w120904111": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w123592007": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w123592018": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w129061808": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 7.0
+    },
+    "w129061813": {
+      "wall": [
+        "#8fa8b6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 8.0
+    },
+    "w129061815": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061816": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061818": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061819": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061821": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061822": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061823": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061825": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w129061827": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w129061828": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w129061829": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w129061831": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w135746739": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136396888": {
+      "wall": [
+        "#d8cfc0",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136396890": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136396894": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136396895": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136396896": {
+      "wall": [
+        "#b88878",
+        "#b88878"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 4
+    },
+    "w136396898": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396899": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136396900": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396901": {
+      "wall": [
+        "#e0d5c4",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 7.0
+    },
+    "w136396902": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8
+    },
+    "w136396903": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136396912": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396913": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396915": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136396916": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136396917": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136396922": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4
+    },
+    "w136396923": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136396924": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396926": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396928": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396929": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396933.0": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396934": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396936": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136396937": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136396938": {
+      "wall": [
+        "#a0b6c2",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 11.0
+    },
+    "w136396939": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136396941": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 11.0
+    },
+    "w136396942": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136396943": {
+      "wall": [
+        "#f2ebe0",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136397653": {
+      "wall": [
+        "#f0f2f4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w136397660": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136397699": {
+      "wall": [
+        "#8fa8b6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 9.0
+    },
+    "w136397700": {
+      "wall": [
+        "#a0b6c2",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 11.0
+    },
+    "w136397704": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136397709": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136397965": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397966": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397967": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397968": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397970": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397971": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397972": {
+      "wall": [
+        "#ebe2d2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397973": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397974": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397975": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397976": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397977": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397978": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397979": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397980": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397981": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397982": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397983": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397984": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397985": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397986": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397987": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397988": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397989": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397990": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397991": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397992": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397993": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397994": {
+      "wall": [
+        "#f2ebe0",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136397995": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397996": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136397997": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136397998": {
+      "wall": [
+        "#e4dccf",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136397999": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398000": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398001": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398002": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136398003": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398534": {
+      "wall": [
+        "#a0b6c2",
+        "#b0c2cc"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 9.0
+    },
+    "w136398535": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136398537": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136398538": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136398539": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398541": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398543": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398544": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136398547": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398548": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136398549": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587665": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136587666": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136587667.0": {
+      "wall": [
+        "#b0c2cc",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 13.0
+    },
+    "w136587667.1": {
+      "wall": [
+        "#a0b6c2",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 13.0
+    },
+    "w136587668": {
+      "wall": [
+        "#ece6da",
+        "#f2ebe0"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136587670": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587671": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587673": {
+      "wall": [
+        "#d6cebf",
+        "#f2ebe0"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136587674": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136587675": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136587679": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w136587681": {
+      "wall": [
+        "#d8cfc0",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587683": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136587685": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136587687": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587688": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587695": {
+      "wall": [
+        "#d8cfc0",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587702": {
+      "wall": [
+        "#d8cfc0",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136587704": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587707": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587709": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587710": {
+      "wall": [
+        "#ebe2d2",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587713": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587714": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587715": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587716": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136587717": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587718": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587719": {
+      "wall": [
+        "#cfc4b2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136587721": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136587722": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587723": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587724": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4
+    },
+    "w136587725": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136587726": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587728": {
+      "wall": [
+        "#bbae9c",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587729": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136587731": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136587733": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587734": {
+      "wall": [
+        "#cfc4b2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587735": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136587737": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136587738": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136587740": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587742": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136587743": {
+      "wall": [
+        "#b88878",
+        "#c49a88"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w136587745": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136587746": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587747": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136587748": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587749": {
+      "wall": [
+        "#d2aa98",
+        "#d2aa98"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w136587750": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136587751": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587752": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587753": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587757": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587761": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587766": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587768": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587769": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587770": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136587774": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587775": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w136587777": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587778": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587780": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587781": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587785": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587786": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587789": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136587790": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136587794": {
+      "wall": [
+        "#cfc4b2",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136587799": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587803": {
+      "wall": [
+        "#cfc4b2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587804": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587806": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587807": {
+      "wall": [
+        "#e8eaec",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 6.0
+    },
+    "w136587810": {
+      "wall": [
+        "#d6cebf",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590"
+    },
+    "w136587811": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587815": {
+      "wall": [
+        "#7d96a6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 1.0
+    },
+    "w136587817": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136587820": {
+      "wall": [
+        "#ebe2d2",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587821": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587824": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587825": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587829": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 12.0
+    },
+    "w136587831": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136587832": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136587833": {
+      "wall": [
+        "#a87868",
+        "#a87868"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w136587834": {
+      "wall": [
+        "#b0c2cc",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 14.0
+    },
+    "w136587835": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587836": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136587837": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136587839": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587840": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136587841": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136587842": {
+      "wall": [
+        "#a0b6c2",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 10.0
+    },
+    "w136587847": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136608985": {
+      "wall": [
+        "#e8eaec",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w136608986": {
+      "wall": [
+        "#7d96a6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580"
+    },
+    "w136608987": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136608989": {
+      "wall": [
+        "#bbae9c",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
     },
     "w136608990": {
-      "levels": 3,
       "wall": [
-        "#e8dcc8"
+        "#e8d8c4"
       ],
-      "shop": "poi",
-      "flatRoof": "#8a8680"
+      "facade": "painted",
+      "flatRoof": "#8a8070",
+      "levels": 3
+    },
+    "w136608992": {
+      "wall": [
+        "#bbae9c",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 13.0
+    },
+    "w136608993": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136608994": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 8.0
+    },
+    "w136608995": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w136608996": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136608997": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136608998": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136608999": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136609000": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136609002": {
+      "wall": [
+        "#d2aa98",
+        "#d2aa98"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 4.0
+    },
+    "w136609003": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136609005": {
+      "wall": [
+        "#dce0e4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w136609006": {
+      "wall": [
+        "#ece6da",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 12
+    },
+    "w136609007": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136609008": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136609010": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136609011": {
+      "wall": [
+        "#e0d5c4",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136609012": {
+      "wall": [
+        "#c4b8a6",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136609013": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136609015": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136609016": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136609017": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136609019": {
+      "wall": [
+        "#e0d5c4",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136609020": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136609021": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136609024": {
+      "wall": [
+        "#a87868",
+        "#d2aa98"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w136609026": {
+      "wall": [
+        "#c4b8a6",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136609028": {
+      "wall": [
+        "#f0f2f4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 10.0
+    },
+    "w136609031": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136609032": {
+      "wall": [
+        "#e4dccf",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 6.0
+    },
+    "w136609033": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136609035": {
+      "wall": [
+        "#f2ebe0",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 6.0
+    },
+    "w136667860": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136667861": {
+      "wall": [
+        "#ece6da",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 5.0
+    },
+    "w136667862": {
+      "wall": [
+        "#ece6da",
+        "#f2ebe0"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 5.0
+    },
+    "w136667863": {
+      "wall": [
+        "#ece6da",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 4.0
+    },
+    "w136667864": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136667867": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136667869": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136667870": {
+      "wall": [
+        "#e4dccf",
+        "#e4dccf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 5
+    },
+    "w136667871": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667873": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 8.0
+    },
+    "w136667874": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136667878": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136667879": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667880": {
+      "wall": [
+        "#d2aa98",
+        "#a87868"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w136667881": {
+      "wall": [
+        "#ece6da",
+        "#f2ebe0"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 4.0
+    },
+    "w136667882": {
+      "wall": [
+        "#f2ebe0",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 3.0
+    },
+    "w136667883": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667885": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667886": {
+      "wall": [
+        "#c49a88",
+        "#d2aa98"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w136667887": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136667888": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136667890": {
+      "wall": [
+        "#ece6da",
+        "#f2ebe0"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 4.0
+    },
+    "w136667892": {
+      "wall": [
+        "#d8cfc0",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667893": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136667894": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136667896": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136667899": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667900": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136667901": {
+      "wall": [
+        "#d6cebf",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 4.0
+    },
+    "w136667902": {
+      "wall": [
+        "#d8cfc0",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667903": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136667904": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136667905": {
+      "wall": [
+        "#bbae9c",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w136667908": {
+      "wall": [
+        "#ece6da",
+        "#d6cebf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 5.0
+    },
+    "w136667910": {
+      "wall": [
+        "#ece6da",
+        "#ece6da"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 4.0
+    },
+    "w136667911": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136667912": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136677020": {
+      "wall": [
+        "#ece6da",
+        "#e4dccf"
+      ],
+      "facade": "apartment",
+      "flatRoof": "#9a9590",
+      "levels": 5.0
+    },
+    "w136677024": {
+      "wall": [
+        "#e8eaec",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 6.0
+    },
+    "w136677030": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136677054": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136677060": {
+      "wall": [
+        "#e0d5c4",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w136677061": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8
+    },
+    "w136677063": {
+      "wall": [
+        "#c4b8a6",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136677066": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136677070": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136677085": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136677089": {
+      "wall": [
+        "#b88878",
+        "#c49a88"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w136677092": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136677106": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136677112": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136690943": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136690944": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136690945": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136690946": {
+      "wall": [
+        "#dce0e4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 8.0
+    },
+    "w136690947": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136690948": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136690949": {
+      "wall": [
+        "#cfc4b2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136690950": {
+      "wall": [
+        "#cfc4b2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136690954": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136690959": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136690961": {
+      "wall": [
+        "#d8cfc0",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136690963": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136690964": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136690965": {
+      "wall": [
+        "#e0d5c4",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136690966": {
+      "wall": [
+        "#bbae9c",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136690967": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136690968": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136690969": {
+      "wall": [
+        "#d8cfc0",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136690970": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136691340": {
+      "wall": [
+        "#7d96a6",
+        "#b0c2cc"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 9.0
+    },
+    "w136691341": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136691342": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136691343": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136691344": {
+      "wall": [
+        "#d8cfc0",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w136691346": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136691347": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136691349": {
+      "wall": [
+        "#e0d5c4",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136691350": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136691352": {
+      "wall": [
+        "#c49a88",
+        "#b88878"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w136691353": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136691354": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136691355": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136691356": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136691358": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136691359": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136691360": {
+      "wall": [
+        "#bbae9c",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136691361": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136691362": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136691364": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136691365": {
+      "wall": [
+        "#ebe2d2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136691366": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136691368": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136691369": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136691370": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136691371": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136691372": {
+      "wall": [
+        "#dce0e4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 8.0
+    },
+    "w136691373": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136691374": {
+      "wall": [
+        "#a87868",
+        "#a87868"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 1.0
+    },
+    "w136691375": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136691376": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136691377": {
+      "wall": [
+        "#f0f2f4",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w136691378": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136691379": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w136691380": {
+      "wall": [
+        "#ebe2d2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136691381": {
+      "wall": [
+        "#f0f2f4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 7.0
+    },
+    "w136691382": {
+      "wall": [
+        "#e8eaec",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 8.0
+    },
+    "w136691383": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136691384": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136691385": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136691386": {
+      "wall": [
+        "#6a8496"
+      ],
+      "facade": "glass",
+      "flatRoof": "#3a4550",
+      "levels": 8
+    },
+    "w136691387": {
+      "wall": [
+        "#dce0e4",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 6.0
+    },
+    "w136691388": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136691389": {
+      "wall": [
+        "#8fa8b6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 7.0
+    },
+    "w136692134": {
+      "wall": [
+        "#8fa8b6",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 9.0
+    },
+    "w136692135": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136692137": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136692138": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136692139": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136692140": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136692142": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136692143": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136692144": {
+      "wall": [
+        "#d8cfc0",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136692145": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136692146": {
+      "wall": [
+        "#c49a88",
+        "#b88878"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w136692147": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136692149": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136692150": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136692151": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136692153": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136692154": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136692155": {
+      "wall": [
+        "#e8eaec",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 11.0
+    },
+    "w136692156": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136692157": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 8.0
+    },
+    "w136692158": {
+      "wall": [
+        "#d8cfc0",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136692159": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136692161": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w136692162": {
+      "wall": [
+        "#c4b8a6",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136692164": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136692165": {
+      "wall": [
+        "#bbae9c",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136692166": {
+      "wall": [
+        "#ebe2d2",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136692167": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136692168": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136692169": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136692171": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136692172": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w136692173": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136692174": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136692176": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136713209": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136713210": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136713212": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 12.0
+    },
+    "w136713213": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136713214": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136713215": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136713216": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136713217": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136713219": {
+      "wall": [
+        "#cfd4da",
+        "#f0f2f4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 6.0
+    },
+    "w136729999": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8
+    },
+    "w136730001": {
+      "wall": [
+        "#e0d5c4",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w136730002": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136730003": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730004": {
+      "wall": [
+        "#a87868",
+        "#c49a88"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w136730005": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730006": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136730007": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136730008": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w136730010": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136730012": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136730020": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136730023": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136730024": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136730025": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730026": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w136730027": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136730028": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136730030": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136730031": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w136730032": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 12.0
+    },
+    "w136730033": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136730034": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w136730035": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730036": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 7.0
+    },
+    "w136730037": {
+      "wall": [
+        "#f0f2f4",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 7.0
+    },
+    "w136730038": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136730039": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w136730040": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730041": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w136730042": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w136730043": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w136730045": {
+      "wall": [
+        "#a8a79f",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136730046": {
+      "wall": [
+        "#b0c2cc",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 8.0
+    },
+    "w136730047": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136730048": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w136730049": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w136730050": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w136730051": {
+      "wall": [
+        "#bbae9c",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w137083600": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138384845": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w138384849": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w138384851": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w138385453": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138385454": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w138385455": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138389297": {
+      "wall": [
+        "#e0d5c4",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 7.0
+    },
+    "w138389298": {
+      "wall": [
+        "#d2aa98",
+        "#b88878"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 1.0
+    },
+    "w138389300": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w138389301": {
+      "wall": [
+        "#ebe2d2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138389303": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138389304": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138389305": {
+      "wall": [
+        "#c4b8a6",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w138389307": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138389309": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138389312": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138389319": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w138389321": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138389322": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138389323": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w138391439": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138391446": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138391460": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138391472": {
+      "wall": [
+        "#bbae9c",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w138557614": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138557627": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138557628": {
+      "wall": [
+        "#7d96a6",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 8.0
+    },
+    "w138567264": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567266": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567272": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567275": {
+      "wall": [
+        "#c5c4be",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567276": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567285": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567286": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567290": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138567301": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567303": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567307": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138567308": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138567309": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w138567310": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567312": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138567313": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567314": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w138567316": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138567322": {
+      "wall": [
+        "#cfc4b2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567323": {
+      "wall": [
+        "#e0d5c4",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138567327": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w138589860": {
+      "wall": [
+        "#a0b6c2",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 11.0
+    },
+    "w138594024": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w138594076": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w138594088": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138594092": {
+      "wall": [
+        "#d8cfc0",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w138594106": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w138594119": {
+      "wall": [
+        "#e0d5c4",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w138594132": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138670863": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 12.0
+    },
+    "w138670864": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w138670865": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w138670866": {
+      "wall": [
+        "#d8cfc0",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w138670868": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670870": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670877": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w138670880": {
+      "wall": [
+        "#a0b6c2",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 10.0
+    },
+    "w138670882": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670888": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670889": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 11.0
+    },
+    "w138670891": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670895": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w138670896": {
+      "wall": [
+        "#a8a79f",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138670898": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w138670903": {
+      "wall": [
+        "#e8eaec",
+        "#cfd4da"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 8.0
+    },
+    "w138670904": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w138910699": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w138911053": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w142438894": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w142438895": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w148780539": {
+      "wall": [
+        "#8fa8b6",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 8.0
+    },
+    "w148780541": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w148780542": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w148780864": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w154429944": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w154431360": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 6.0
+    },
+    "w155538676": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w155749490": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w155749491": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w155749492": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10.0
+    },
+    "w155749493": {
+      "wall": [
+        "#c5c4be",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w155749494": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w155749495": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w155786802": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w155797253": {
+      "wall": [
+        "#e2e0d8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w155807209": {
+      "wall": [
+        "#c49a88",
+        "#a87868"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 1.0
+    },
+    "w155807210": {
+      "wall": [
+        "#cfc4b2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w155807211": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w155807215": {
+      "wall": [
+        "#c4b8a6",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 1.0
+    },
+    "w155807221": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w157077427": {
+      "wall": [
+        "#ebe2d2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w198521346": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 10.0
+    },
+    "w327328276": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 9.0
+    },
+    "w355250632": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w355250634": {
+      "wall": [
+        "#b5b4ae",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w355252205": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w355252206": {
+      "wall": [
+        "#c4b8a6",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w355252207": {
+      "wall": [
+        "#bbae9c",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w404906398": {
+      "wall": [
+        "#c4b8a6",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w451564412": {
+      "wall": [
+        "#d8dde2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a747e",
+      "levels": 20
+    },
+    "w521569271": {
+      "wall": [
+        "#6d8fa8",
+        "#7a9bb0"
+      ],
+      "facade": "glass",
+      "flatRoof": "#5a6570",
+      "levels": 24.0
+    },
+    "w521569274": {
+      "wall": [
+        "#9bb4c4",
+        "#5f7f96"
+      ],
+      "facade": "glass",
+      "flatRoof": "#5a6570",
+      "levels": 21.0
+    },
+    "w548299162": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w551944268": {
+      "wall": [
+        "#bbae9c",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w605959622": {
+      "wall": [
+        "#b5b4ae",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w607516260": {
+      "wall": [
+        "#e2e0d8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 11.0
+    },
+    "w607516261": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w607516262": {
+      "wall": [
+        "#dce0e4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w608274974": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w608438264": {
+      "wall": [
+        "#ebe2d2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w617560918": {
+      "wall": [
+        "#9eb4c4"
+      ],
+      "facade": "glass",
+      "flatRoof": "#4a5560",
+      "levels": 47
+    },
+    "w623977152": {
+      "wall": [
+        "#a0b6c2",
+        "#b0c2cc"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 7.0
+    },
+    "w627697957": {
+      "wall": [
+        "#a8a79f",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w627697963": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w627697965": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w627697971": {
+      "wall": [
+        "#c49a88",
+        "#c49a88"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 2.0
+    },
+    "w665967923": {
+      "wall": [
+        "#d2aa98",
+        "#c49a88"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 2
+    },
+    "w671085515": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7.0
+    },
+    "w743327014": {
+      "wall": [
+        "#d0cfc8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 8.0
+    },
+    "w749184350": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w751241770": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w751241771": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w760664437": {
+      "wall": [
+        "#b5b4ae",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 2.0
+    },
+    "w810356690": {
+      "wall": [
+        "#e2e0d8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w822787043": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w844691964": {
+      "wall": [
+        "#bbae9c",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 8.0
+    },
+    "w858994286": {
+      "wall": [
+        "#c4b8a6",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w858994297": {
+      "wall": [
+        "#ebe2d2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 10.0
+    },
+    "w859008488": {
+      "wall": [
+        "#cfc4b2",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w860116447": {
+      "wall": [
+        "#d8cfc0",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w904652318": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w904734439": {
+      "wall": [
+        "#b5b4ae",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w1074513113": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w1074513124": {
+      "wall": [
+        "#c4b8a6",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w1126025809": {
+      "wall": [
+        "#f0f2f4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 12.0
+    },
+    "w1126025810": {
+      "wall": [
+        "#bbae9c",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w1126025811": {
+      "wall": [
+        "#c4b8a6",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w1126025812": {
+      "wall": [
+        "#d0cfc8",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w1126072432": {
+      "wall": [
+        "#cfd4da",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 10.0
+    },
+    "w1188274045": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w1200029947": {
+      "wall": [
+        "#9bb4c4",
+        "#9bb4c4"
+      ],
+      "facade": "glass",
+      "flatRoof": "#5a6570",
+      "levels": 39.0
+    },
+    "w1233446447": {
+      "wall": [
+        "#c49a88",
+        "#c49a88"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 3.0
+    },
+    "w1233446448": {
+      "wall": [
+        "#8fa8b6",
+        "#b0c2cc"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 2.0
+    },
+    "w1240452483": {
+      "wall": [
+        "#a8a79f",
+        "#c5c4be"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w1240452484": {
+      "wall": [
+        "#d0cfc8",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
+    },
+    "w1240452485": {
+      "wall": [
+        "#bbae9c",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w1246201081": {
+      "wall": [
+        "#7a9bb0",
+        "#9bb4c4"
+      ],
+      "facade": "glass",
+      "flatRoof": "#5a6570",
+      "levels": 28.0
+    },
+    "w1251343320": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 4.0
+    },
+    "w1284862498": {
+      "wall": [
+        "#7a9bb0",
+        "#6d8fa8"
+      ],
+      "facade": "glass",
+      "flatRoof": "#5a6570",
+      "levels": 32
+    },
+    "w1284862499": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 12
+    },
+    "w1284862500": {
+      "wall": [
+        "#d2aa98",
+        "#c49a88"
+      ],
+      "facade": "painted",
+      "flatRoof": "#7a6a60",
+      "levels": 3
+    },
+    "w1284862501": {
+      "wall": [
+        "#ebe2d2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 7
+    },
+    "w1284862502": {
+      "wall": [
+        "#d0cfc8",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 10
+    },
+    "w1333090435": {
+      "wall": [
+        "#a8a79f",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 2.0
+    },
+    "w1333090437": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w1333090438": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 6.0
+    },
+    "w1333090439": {
+      "wall": [
+        "#c4b8a6",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w1333090440": {
+      "wall": [
+        "#ebe2d2",
+        "#c4b8a6"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w1333409426": {
+      "wall": [
+        "#d8cfc0",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w1333409427": {
+      "wall": [
+        "#cfc4b2",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w1333409442": {
+      "wall": [
+        "#a87868",
+        "#d2aa98"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a6a60",
+      "levels": 2
+    },
+    "w1333409445": {
+      "wall": [
+        "#bbae9c",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3
+    },
+    "w1335178869": {
+      "wall": [
+        "#cfc4b2",
+        "#ebe2d2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w1350895889": {
+      "wall": [
+        "#d0cfc8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 7
+    },
+    "w1350895891": {
+      "wall": [
+        "#e2e0d8",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w1350895892": {
+      "wall": [
+        "#b5b4ae",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w1391515604": {
+      "wall": [
+        "#c5c4be",
+        "#a8a79f"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w1391515605": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580"
+    },
+    "w1391515611": {
+      "wall": [
+        "#c5c4be",
+        "#d0cfc8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 5.0
+    },
+    "w1419376020": {
+      "wall": [
+        "#dce0e4",
+        "#e8eaec"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a9098",
+      "levels": 9.0
+    },
+    "w1425574412": {
+      "wall": [
+        "#c5c4be",
+        "#b5b4ae"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874"
+    },
+    "w1484731870": {
+      "wall": [
+        "#bbae9c",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 3.0
+    },
+    "w1528064869": {
+      "wall": [
+        "#e0d5c4",
+        "#bbae9c"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w1528064870": {
+      "wall": [
+        "#d8cfc0",
+        "#d8cfc0"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 5.0
+    },
+    "w1528064871": {
+      "wall": [
+        "#8fa8b6",
+        "#b0c2cc"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 4.0
+    },
+    "w1528064872": {
+      "wall": [
+        "#8fa8b6",
+        "#8fa8b6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 12.0
+    },
+    "w1528064873": {
+      "wall": [
+        "#e0d5c4",
+        "#e0d5c4"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2
+    },
+    "w1528064874": {
+      "wall": [
+        "#b0c2cc",
+        "#a0b6c2"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 13.0
+    },
+    "w1528064875": {
+      "wall": [
+        "#a0b6c2",
+        "#7d96a6"
+      ],
+      "facade": "glass",
+      "flatRoof": "#6a7580",
+      "levels": 11.0
+    },
+    "w1528064876": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 4.0
+    },
+    "w1528064904": {
+      "wall": [
+        "#cfc4b2",
+        "#cfc4b2"
+      ],
+      "facade": "modern",
+      "flatRoof": "#8a8580",
+      "levels": 2.0
+    },
+    "w1528064905": {
+      "wall": [
+        "#e2e0d8",
+        "#e2e0d8"
+      ],
+      "facade": "modern",
+      "flatRoof": "#7a7874",
+      "levels": 3.0
     }
   },
   "palette": {
-    "ground": "#ebe3d2",
-    "road": "#a8a29e",
-    "pavement": "#e2d8c4",
-    "walk": "#ddd3bf",
-    "grass": "#b5d07e",
-    "slab": "#d6c7ad",
-    "marking": "#f5efe3",
-    "kerb": "#d4caba",
-    "paving": "#c9bda8",
-    "water": "#8cbcc0"
+    "ground": "#e5dcc8",
+    "road": "#6e6a68",
+    "pavement": "#d9d0bc",
+    "walk": "#cfc6b4",
+    "grass": "#8fbc6e",
+    "slab": "#cfc4ae",
+    "marking": "#f2ebe0",
+    "kerb": "#c4bba8",
+    "paving": "#bdb3a0",
+    "water": "#7aafb8"
   },
   "paving": {
     "style": "slabs",
     "size": 0.65
   },
   "lamp": {
-    "colour": "#3a3e42",
-    "height": 5.2,
+    "colour": "#2e3236",
+    "height": 5.4,
     "head": "#f6ebd0"
   },
   "shops": {
@@ -191,26 +5935,33 @@
       "カフェ",
       "ラーメン",
       "カラオケ",
-      "ドラッグストア",
-      "書店"
+      "薬局",
+      "書店",
+      "居酒屋",
+      "コンビニ"
     ],
     "font": "'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif",
     "fascias": [
-      "#2a2c34",
+      "#1a1c22",
       "#bc002d",
-      "#3d4a5e",
-      "#1a5c4a",
-      "#5c3d2e"
+      "#1f5c9e",
+      "#2d6b4f",
+      "#e8b84a",
+      "#5c3d2e",
+      "#c45c4a",
+      "#2a4a6f"
     ]
   },
   "trees": {
     "default": {
       "style": 3,
       "colours": [
+        "#6fa05a",
         "#8fb871",
-        "#a8c775"
+        "#a8c775",
+        "#5e8f4a"
       ],
-      "height": 7,
+      "height": 8,
       "autumn": "#e37840",
       "blossom": "#f6c6ce"
     }
@@ -528,6 +6279,16 @@
     }
   ],
   "notes": [
+    {
+      "title": "Google colour pass",
+      "text": "Wall, glass and street colours were retuned from Google Photorealistic captures of this Shibuya block (bake tiles r7–r8 / c5–c6): cool blue glass towers, warm concrete mid-rises, charcoal panels, cream hotels, and darker asphalt — illustrated, not photoreal.",
+      "links": [
+        {
+          "label": "Google Map Tiles API",
+          "url": "https://developers.google.com/maps/documentation/tile"
+        }
+      ]
+    },
     {
       "title": "One continuous map",
       "text": "This 600 m square stitches the scramble with Parco (north), MAGNET (east), Fukuras (south) and Dōgenzaka (west) into a single Pocket City — pan and zoom like a Small SF tile mosaic, drawn live from OpenStreetMap.",
