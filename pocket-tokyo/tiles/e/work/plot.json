@@ -1,0 +1,24 @@
+{
+ "lat": 35.6600182,
+ "lon": 139.7016674,
+ "rotation": 6.0,
+ "size": 200.0,
+ "asked": {
+  "lat": 35.6600182,
+  "lon": 139.7016674
+ },
+ "moved_m": 0.0,
+ "famous_inside": [
+  "MAGNET SHIBUYA",
+  "渋谷東映プラザ"
+ ],
+ "famous_cut": [
+  "MIYASHITA PARK",
+  "way/810356690",
+  "宮下公園",
+  "渋谷"
+ ],
+ "keep_missing": [],
+ "place": "",
+ "osm_base": "2026-12-09T09:06:35Z"
+}

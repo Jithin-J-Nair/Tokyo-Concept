@@ -2,17 +2,16 @@
 
 Google Photorealistic 3D explorer for Shibuya, a **Small SF–style bake pipeline**, and a **Pocket City** diorama of the scramble (first expandable tile toward all of Tokyo).
 
-## Pocket City — Shibuya (~200 m)
+## Pocket City — Shibuya tiles (~200 m)
 
-Interactive isometric diorama from OpenStreetMap: streets, shops, traffic, seasons, plus hand-built **Shibuya 109** and **Q-FRONT**.
+Interactive isometric dioramas from OpenStreetMap. First tile is the scramble (**109**, **Q-FRONT**); four neighbors abut it on a locked 6° grid (N Parco · E MAGNET · S Fukuras · W Dōgenzaka).
 
 ```bash
-# open the built page
-python3 -m http.server 3847 --bind 127.0.0.1 -d pocket-city-shibuya
-# then visit http://127.0.0.1:3847/
+python3 -m http.server 3847 --bind 127.0.0.1 -d pocket-tokyo
+# open http://127.0.0.1:3847/ then pick a tile
 ```
 
-Sources live under `pocket-city-shibuya/work/` (`scene.json`, `city.json`, `landmarks.js`). Rebuild with the Pocket City skill’s `build.py`. Later tiles can extend this square across Tokyo.
+Sources: `pocket-tokyo/grid.json`, `pocket-tokyo/tiles/{c,n,e,s,w}/work/`. Centre sources also under `pocket-city-shibuya/`.
 
 ## Live 3D app
 

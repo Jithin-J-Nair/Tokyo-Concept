@@ -1,0 +1,393 @@
+{
+  "name": "Shibuya West",
+  "title": "Dōgenzaka West, Tokyo",
+  "region": "Tokyo",
+  "place": "West along Dōgenzaka",
+  "timezone": "Asia/Tokyo",
+  "level": 3.2,
+  "flag": "<svg aria-hidden='true' viewBox='0 0 30 20'><rect width='30' height='20' fill='#fbf7ee'/><circle cx='15' cy='10' r='5.2' fill='#bc002d'/></svg>",
+  "styles": {
+    "default": {
+      "facade": "modern",
+      "wall": [
+        "#e8e2d6",
+        "#d9d3c6",
+        "#cfc8ba",
+        "#ebe6da",
+        "#ddd6c8",
+        "#b8b2a6"
+      ],
+      "trim": "#f4efe3",
+      "roof": "flat",
+      "flatRoof": "#9a9590",
+      "eaves": 0.2,
+      "levels": 7,
+      "floor": 3.2,
+      "shop": "poi",
+      "awning": "some",
+      "awnings": [
+        "#2a2c34",
+        "#bc002d",
+        "#f4efe3",
+        "#3d4a5e"
+      ],
+      "maxSpan": 22,
+      "rectFill": 0.55
+    },
+    "rules": [
+      {
+        "if": {
+          "use": [
+            "mall",
+            "retail",
+            "electronics"
+          ]
+        },
+        "set": {
+          "facade": "glass",
+          "wall": [
+            "#c5cdd6",
+            "#b8c2cc",
+            "#aeb8c2"
+          ],
+          "levels": 8,
+          "shop": "poi",
+          "flatRoof": "#8a9098"
+        }
+      },
+      {
+        "if": {
+          "use": [
+            "convenience",
+            "pharmacy",
+            "chemist",
+            "shoes"
+          ]
+        },
+        "set": {
+          "levels": 3,
+          "floor": 3.4,
+          "shop": "poi"
+        }
+      },
+      {
+        "if": {
+          "maxArea": 40
+        },
+        "set": {
+          "levels": 2,
+          "shop": "none",
+          "roof": "flat"
+        }
+      },
+      {
+        "if": {
+          "type": [
+            "office"
+          ]
+        },
+        "set": {
+          "facade": "glass",
+          "wall": [
+            "#b0bac4"
+          ],
+          "levels": 8,
+          "shop": "none"
+        }
+      }
+    ]
+  },
+  "buildings": {
+    "w136608990": {
+      "wall": [
+        "#e8dcc8"
+      ],
+      "shop": "none",
+      "flatRoof": "#6f7882"
+    }
+  },
+  "palette": {
+    "ground": "#ebe3d2",
+    "road": "#a8a29e",
+    "pavement": "#e2d8c4",
+    "walk": "#ddd3bf",
+    "grass": "#b5d07e",
+    "slab": "#d6c7ad",
+    "marking": "#f5efe3",
+    "kerb": "#d4caba",
+    "paving": "#c9bda8",
+    "water": "#8cbcc0"
+  },
+  "paving": {
+    "style": "slabs",
+    "size": 0.65
+  },
+  "lamp": {
+    "colour": "#3a3e42",
+    "height": 5.2,
+    "head": "#f6ebd0"
+  },
+  "shops": {
+    "signs": [
+      "カフェ",
+      "ラーメン",
+      "カラオケ",
+      "ドラッグストア",
+      "書店"
+    ],
+    "font": "'Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif",
+    "fascias": [
+      "#2a2c34",
+      "#bc002d",
+      "#3d4a5e",
+      "#1a5c4a",
+      "#5c3d2e"
+    ]
+  },
+  "trees": {
+    "default": {
+      "style": 3,
+      "colours": [
+        "#8fb871",
+        "#a8c775"
+      ],
+      "height": 7,
+      "autumn": "#e37840",
+      "blossom": "#f6c6ce"
+    }
+  },
+  "people": {
+    "clothes": [
+      "#2a2c34",
+      "#f2ecdf",
+      "#bc002d",
+      "#4a6a8a",
+      "#e0bb73",
+      "#6d5a7c",
+      "#788b9c"
+    ],
+    "umbrellas": [
+      "#2a2c34",
+      "#f2ecdf",
+      "#bc002d",
+      "#e0bb73"
+    ]
+  },
+  "vehicles": {
+    "kinds": [
+      "small",
+      "hatch",
+      "sedan",
+      "mpv",
+      "taxi"
+    ],
+    "colours": [
+      "#f2f2ee",
+      "#2e3139",
+      "#99a3ae",
+      "#c8b59a",
+      "#e8e4d8"
+    ],
+    "plate": "#f5f3e5",
+    "taxi": {
+      "share": 0.35,
+      "colours": [
+        "#2a2c34",
+        "#e9e5d7",
+        "#568560"
+      ],
+      "kind": "sedan",
+      "sign": "#faeaa2"
+    }
+  },
+  "seasons": [
+    {
+      "id": "spring",
+      "label": "Spring",
+      "leaves": "blossom",
+      "wx": "fluff",
+      "crowd": 1.4,
+      "note": {
+        "text": "Tokyo’s sakura usually reach full bloom around late March to early April in central wards.",
+        "source": "Japan Meteorological Agency · cherry blossom forecasts",
+        "url": "https://www.data.jma.go.jp/sakura/data/"
+      }
+    },
+    {
+      "id": "summer",
+      "label": "Summer",
+      "leaves": "summer",
+      "wet": true,
+      "umbrellas": true,
+      "wx": "rain",
+      "crowd": 1.1,
+      "note": {
+        "text": "Tokyo’s rainy season (tsuyu) typically runs from early June into mid-July, with humid heat afterward.",
+        "source": "Japan Meteorological Agency",
+        "url": "https://www.jma.go.jp/jma/en/Activities/climate.html"
+      }
+    },
+    {
+      "id": "autumn",
+      "label": "Autumn",
+      "leaves": "autumn",
+      "crowd": 1.2,
+      "note": {
+        "text": "From November, Tokyo’s deciduous trees turn red and gold; clear dry days are common.",
+        "source": "Tokyo Metropolitan Government tourism",
+        "url": "https://www.gotokyo.org/en/story/guide/autumn-in-tokyo/index.html"
+      }
+    },
+    {
+      "id": "winter",
+      "label": "Winter",
+      "leaves": "bare",
+      "coats": true,
+      "crowd": 0.9,
+      "note": {
+        "text": "January averages about 10 °C by day in central Tokyo, with little lasting snow.",
+        "source": "Japan Meteorological Agency · Tokyo normals",
+        "url": "https://www.data.jma.go.jp/obd/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662"
+      }
+    }
+  ],
+  "occasions": [
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "leaves": "autumn",
+      "crowd": 2.2,
+      "icon": "autumn",
+      "dress": {
+        "colours": [
+          "#2a2c34",
+          "#f2ecdf",
+          "#e37840",
+          "#6d5a7c"
+        ],
+        "share": 0.45
+      },
+      "night": 0.8,
+      "litShare": 0.7,
+      "note": {
+        "text": "Shibuya Crossing became a major Halloween gathering spot; after crowding issues the ward tightened street controls in recent years.",
+        "source": "Shibuya City · news on Halloween measures",
+        "url": "https://www.city.shibuya.tokyo.jp/"
+      }
+    },
+    {
+      "id": "newyear",
+      "label": "New Year",
+      "leaves": "bare",
+      "coats": true,
+      "crowd": 1.5,
+      "icon": "winter",
+      "decor": {
+        "fairy": [
+          "#fcf1c7",
+          "#fbe5ac",
+          "#fbe8b2"
+        ]
+      },
+      "night": true,
+      "litShare": 0.75,
+      "note": {
+        "text": "New Year’s Eve crowds gather around Shibuya Station and the scramble for the countdown and first shrine visits.",
+        "source": "GOTO Tokyo",
+        "url": "https://www.gotokyo.org/en/"
+      }
+    }
+  ],
+  "months": [
+    "winter",
+    "winter",
+    "spring",
+    "spring",
+    "spring",
+    "summer",
+    "summer",
+    "summer",
+    "autumn",
+    "autumn",
+    "autumn",
+    "winter"
+  ],
+  "views": [
+    {
+      "id": "w136608990",
+      "label": "名曲喫茶ライオン",
+      "camera": {
+        "yaw": -40,
+        "pitch": 28,
+        "zoom": 3.2,
+        "x": -85.7,
+        "y": -31.3,
+        "z": 3.8
+      }
+    },
+    {
+      "id": "bird",
+      "label": "Bird",
+      "camera": {
+        "yaw": -40,
+        "pitch": 55,
+        "zoom": 1.6,
+        "x": 0,
+        "y": 0,
+        "z": 40
+      }
+    }
+  ],
+  "legend": [
+    {
+      "name": "Shibuya West",
+      "source": "OpenStreetMap",
+      "count": "148",
+      "icon": "buildings",
+      "camera": {
+        "yaw": -40,
+        "pitch": 28,
+        "zoom": 3.2,
+        "x": -85.7,
+        "y": -31.3,
+        "z": 3.8
+      }
+    },
+    {
+      "name": "Named shops",
+      "source": "OpenStreetMap",
+      "count": "97",
+      "icon": "buildings",
+      "camera": {
+        "yaw": -40,
+        "pitch": 28,
+        "zoom": 2.6,
+        "x": 0,
+        "y": 10,
+        "z": 4
+      }
+    }
+  ],
+  "notes": [
+    {
+      "title": "Shibuya West",
+      "text": "West tile: denser Dōgenzaka blocks, including Meikyoku Kissa Lion. Footprints and streets from OpenStreetMap; façade colours and people are illustrated.",
+      "links": [
+        {
+          "label": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/#map=18/35.65964/139.6972692"
+        }
+      ]
+    },
+    {
+      "title": "What is illustrative",
+      "text": "Unmapped heights, wall colours, shop fascias, traffic and crowds are drawn by eye. Famous buildings inside the plot are given a simple hand-built massing.",
+      "links": [
+        {
+          "label": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org/"
+        }
+      ]
+    }
+  ]
+}

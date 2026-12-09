@@ -1,0 +1,19 @@
+{
+ "lat": 35.6598291,
+ "lon": 139.6994683,
+ "rotation": 6,
+ "size": 200.0,
+ "asked": {
+  "lat": 35.6595,
+  "lon": 139.7004
+ },
+ "moved_m": 91.8,
+ "famous_inside": [
+  "Q-FRONT",
+  "Shibuya 109"
+ ],
+ "famous_cut": [],
+ "keep_missing": [],
+ "place": "",
+ "osm_base": "2026-12-09T08:48:19Z"
+}
