@@ -580,15 +580,27 @@ for(const fu of SCENE.furniture||[]){
       return g}),{kind:'cafe'}))}
   else if(fu.k==='bench'){const fp=rect(fu.x,fu.y,1.6,.6);streetFurniture.push(obj(fp,.9,()=>shape(atZ(fp,.45),'#a98a68',.45)+shape([[fu.x-.8,fu.y+.28,.48],[fu.x+.8,fu.y+.28,.48],[fu.x+.8,fu.y+.3,.9],[fu.x-.8,fu.y+.3,.9]],'#b39470',.4)))}
   else if(fu.k==='vending'){const fp=rect(fu.x,fu.y,1,.8);streetFurniture.push(obj(fp,1.9,()=>walls(fp,0,1.85,{st:{facade:'plain',floor:2,shop:'none'},body:'#d9dde0'})()+shape(atZ(fp,1.85),'#c9cdd0',.4)))}
-  else if(fu.k==='signal'){   // traffic lights (OSM highway=traffic_signals)
-    const x=fu.x,y=fu.y,h=4.6;
+  else if(fu.k==='signal'){   // Tokyo-style cantilever traffic pole (Google Photorealistic Scramble poles)
+    const x=fu.x,y=fu.y,h=6.8,arm=3.4;
     const lit=SEASON.night;
-    streetFurniture.push(obj(rect(x,y,.55,.55),h+.4,()=>{
-      let g=stick([x,y,0],[x,y,h],.06,'#3a3e42');
-      const box=(z,c)=>shape([[x-.16,y-.12,z],[x+.16,y-.12,z],[x+.16,y+.12,z+.28],[x-.16,y+.12,z+.28]],c,.3);
-      g+=box(h-.95,lit?'#2ee66a':'#1a5c32')+box(h-.62,lit?'#ffd24a':'#6a5a18')+box(h-.29,lit?'#ff4d4d':'#6a2020');
-      // pedestrian signal arm
-      g+=stick([x,y,h-.5],[x+.55,y,h-.5],.04,'#3a3e42')+shape([[x+.4,y-.1,h-.65],[x+.7,y-.1,h-.65],[x+.7,y+.1,h-.35],[x+.4,y+.1,h-.35]],lit?'#ffd24a':'#5a5a20',.25);
+    const side=(hash(x+','+y)%2)?1:-1;
+    streetFurniture.push(obj(rect(x,y,arm+1.2,1.2),h+.5,()=>{
+      let g=stick([x,y,0],[x,y,h],.09,'#3a3e42');                 // mast
+      g+=stick([x,y,h-.15],[x+side*arm,y,h-.15],.07,'#3a3e42');   // cantilever over carriageway
+      g+=stick([x,y,h-.15],[x,y,h+.25],.05,'#3a3e42');             // tip
+      const head=(ox,oy,z0)=>{
+        let s='';
+        s+=shape([[ox-.18,oy-.14,z0],[ox+.18,oy-.14,z0],[ox+.18,oy+.14,z0+.9],[ox-.18,oy+.14,z0+.9]],'#2a2e32',.35);
+        s+=shape([[ox-.12,oy-.1,z0+.08],[ox+.12,oy-.1,z0+.08],[ox+.12,oy+.1,z0+.28],[ox-.12,oy+.1,z0+.28]],lit?'#2ee66a':'#1a5c32',.25);
+        s+=shape([[ox-.12,oy-.1,z0+.34],[ox+.12,oy-.1,z0+.34],[ox+.12,oy+.1,z0+.54],[ox-.12,oy+.1,z0+.54]],lit?'#ffd24a':'#6a5a18',.25);
+        s+=shape([[ox-.12,oy-.1,z0+.6],[ox+.12,oy-.1,z0+.6],[ox+.12,oy+.1,z0+.8],[ox-.12,oy+.1,z0+.8]],lit?'#ff4d4d':'#6a2020',.25);
+        return s};
+      // dual vehicle heads on arm (Tokyo often hangs 2–3)
+      g+=head(x+side*arm*.55,y,h-.95)+head(x+side*arm*.92,y,h-.95);
+      // pedestrian signal on mast
+      g+=shape([[x-.14,y-.12,2.1],[x+.14,y-.12,2.1],[x+.14,y+.12,2.7],[x-.14,y+.12,2.7]],'#2a2e32',.3);
+      g+=shape([[x-.09,y-.08,2.18],[x+.09,y-.08,2.18],[x+.09,y+.08,2.38],[x-.09,y+.08,2.38]],lit?'#2ee66a':'#1a5c32',.2);
+      g+=shape([[x-.09,y-.08,2.42],[x+.09,y-.08,2.42],[x+.09,y+.08,2.62],[x-.09,y+.08,2.62]],lit?'#ff4d4d':'#6a2020',.2);
       return g;
     }));
   }
