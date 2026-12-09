@@ -5,9 +5,18 @@ import {
   ILLUSTRATE_PROMPT,
 } from "@/lib/arena";
 
+/**
+ * Paint/illustrate is off unless ILLUSTRATE_ENABLED=1.
+ * Keeps paid Arena usage off while the app is briefly Public for tile bake.
+ */
+function illustrateEnabled() {
+  return process.env.ILLUSTRATE_ENABLED === "1";
+}
+
 function forbidCrossSite(request: Request) {
   const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin" && site !== "none") {
+  // Require the header (missing → reject). Only same-origin / none.
+  if (site !== "same-origin" && site !== "none") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   return null;
@@ -24,6 +33,12 @@ function arenaModel() {
 export async function GET(request: Request) {
   const blocked = forbidCrossSite(request);
   if (blocked) return blocked;
+  if (!illustrateEnabled()) {
+    return NextResponse.json({
+      ready: false,
+      error: "Illustration disabled (set ILLUSTRATE_ENABLED=1 when Private again).",
+    });
+  }
   const key = arenaKey();
   if (!key) {
     return NextResponse.json({
@@ -34,13 +49,19 @@ export async function GET(request: Request) {
   return NextResponse.json({ ready: true, model: arenaModel() });
 }
 
-/**
- * Image *edit*: Google Photorealistic frame in → illustrated frame out.
- * Layout must come from the capture, not from a text-only generation.
- */
 export async function POST(request: Request) {
   const blocked = forbidCrossSite(request);
   if (blocked) return blocked;
+
+  if (!illustrateEnabled()) {
+    return NextResponse.json(
+      {
+        error:
+          "Illustration disabled while capturing tiles. Re-enable with ILLUSTRATE_ENABLED=1 after switching the app Private.",
+      },
+      { status: 403 },
+    );
+  }
 
   const key = arenaKey();
   if (!key) {
