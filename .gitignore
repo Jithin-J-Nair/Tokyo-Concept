@@ -44,3 +44,8 @@ next-env.d.ts
 tokyo-bake/tiles/*.png
 tokyo-bake/illustrated/
 tokyo-bake/bake-progress.json
+pocket-tokyo/stitched/work/*.bak*
+pocket-tokyo/stitched/work/osm.full.json
+pocket-tokyo/stitched/work/city.json.bak600
+pocket-tokyo/stitched/work/scene.json.bak600
+pocket-tokyo/stitched/work/plot.json.bak600
