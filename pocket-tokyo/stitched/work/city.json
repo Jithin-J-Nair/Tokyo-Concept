@@ -10,22 +10,19 @@
     "default": {
       "facade": "modern",
       "wall": [
+        "#d8dce0",
+        "#c8ccd0",
         "#e8e2d6",
-        "#ddd6c8",
-        "#f0eae0",
-        "#d2cbbd",
-        "#c8c6c0",
-        "#b8b6b0",
-        "#d4d2cc"
+        "#b8bcc0"
       ],
       "trim": "#f0ebe3",
       "roof": "flat",
-      "flatRoof": "#6e6a64",
+      "flatRoof": "#6e7278",
       "roofColour": [
-        "#5c5852",
-        "#6e6a64",
-        "#7a7670",
-        "#4a4844"
+        "#6e7278",
+        "#7a7e84",
+        "#5c6066",
+        "#8a8e92"
       ],
       "eaves": 0.15,
       "levels": 6,
@@ -43,15 +40,15 @@
       "maxSpan": 22,
       "rectFill": 0.55,
       "glass": [
+        "#9aafbc",
         "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
+        "#8aa0ae"
       ],
       "frame": "#5a6570",
       "bay": 3.0,
       "balcony": "some",
       "rooftop": true,
-      "parapet": 0.75
+      "parapet": 0.7
     },
     "rules": [
       {
@@ -11958,11 +11955,11 @@
     }
   },
   "palette": {
-    "ground": "#cfc8bc",
+    "ground": "#c8c2b6",
     "road": "#5a5856",
-    "pavement": "#d9d2c6",
+    "pavement": "#d4cdc2",
     "walk": "#d4cdc2",
-    "grass": "#7a9e5c",
+    "grass": "#5a7a52",
     "slab": "#b8b0a4",
     "marking": "#f0e6d4",
     "kerb": "#c4bba8",
@@ -12365,6 +12362,20 @@
     }
   ],
   "notes": [
+    {
+      "title": "Google 3D roof pass",
+      "text": "Roofs = gravel lids + parapets from bake tiles r006–r008; one elevator penthouse on large/tall only; removed AC-cube spam. 109 tapered silver cylinder. Scramble Square helipad. Learned from Google Photorealistic bake of this plot.",
+      "links": [
+        {
+          "label": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org"
+        },
+        {
+          "label": "Google Maps",
+          "url": "https://maps.google.com"
+        }
+      ]
+    },
     {
       "title": "Fidelity fix",
       "text": "Stock prep @ 700 m; roads differenced from footprints; gravel flat roofs + parapets; darker rails; hand-built 109. Skills: pocket-city, find-skills → vercel-react-best-practices / threejs-performance (scroll), karpathy-guidelines.",

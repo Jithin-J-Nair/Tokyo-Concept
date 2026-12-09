@@ -342,27 +342,53 @@ function pitchedRoof(b,st,wall,rise,kind,col){
     return s}).join('')+(st.ridgeCap!==false&&kind!=='pyramidal'?edge(C(-ridge,0,zR+.04),C(ridge,0,zR+.04),mix(roofC,'#3a3742',.4),Math.max(.12,(st.ridgeCap||.18))):'')};
 }
 function flatRoof(b,st,wall,col){
-  const r=b.ring,rim=b.cut?0:(st.parapet??.75);
-  const fixtures=[];
+  /* Google Maps 3D (bake r006–r008/c005–c006): roofs are gravel lids + parapet.
+     Tall buildings get ONE elevator/mechanical penthouse (setback), not a field of AC cubes.
+     Helipads / gardens only on named landmarks. */
+  const r=b.ring,rim=b.cut?0:(st.parapet??0.7);
   const c=b.obb?b.obb.c:[r.reduce((s,p)=>s+p[0],0)/r.length,r.reduce((s,p)=>s+p[1],0)/r.length];
-  if(st.rooftop!=='none'&&b.area>40&&!b.cut){
-    // always one mechanical block near centre so roofs read from bird view (Google gravel lids)
-    const core=rect(c[0],c[1],Math.min(4.2,Math.sqrt(b.area)*.18),Math.min(3.2,Math.sqrt(b.area)*.14));
-    if(core.every(p=>inside(p,r)))fixtures.push({fp:core,draw:()=>shape(atZ(core,wall+.02),'#7a7872',.4)+shape(atZ(core,wall+1.4),'#cfcac2',.55)+shape(atZ(rect(c[0],c[1],Math.min(2.4,Math.sqrt(b.area)*.1),Math.min(1.6,Math.sqrt(b.area)*.08)),wall+1.7),'#8e9492',.4)});
-    const xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);
-    for(let x=Math.ceil(Math.min(...xs)/6)*6;x<Math.max(...xs);x+=6)for(let y=Math.ceil(Math.min(...ys)/7)*7;y<Math.max(...ys);y+=7){
-      if(rnd(x*3.1+y*9.7+hash(b.id))>.5)continue;const fp=rect(x,y,2.8,1.9);if(!fp.every(p=>inside(p,r)))continue;
-      fixtures.push({fp,draw:()=>shape(atZ(fp,wall+.05),'#6e6c66',.35)+shape(atZ(fp,wall+1.05),'#c4c0b8',.45)});
+  const h=b.h||b.wall||wall;
+  const seed=hash(b.id);
+  // gravel hues sampled from Google bake bright/mid bands
+  const gravels=['#7a7e84','#6a6e74','#8a8e92','#5c6066','#9a9ea2'];
+  const gravel=Array.isArray(col)?gravels[seed%gravels.length]:(col||gravels[seed%gravels.length]);
+  const parts=[];
+  // Real single penthouse only when Google-typical: large footprint or tall tower
+  if(st.rooftop!=='none'&&!b.cut&&(b.area>400||h>=70)&&rnd(seed*1.7)>0.55){
+    const pw=Math.min(b.obb?b.obb.W*0.35:Math.sqrt(b.area)*0.22, 9);
+    const pl=Math.min(b.obb?b.obb.L*0.28:Math.sqrt(b.area)*0.2, 11);
+    const ax=b.obb?b.obb.ax:[1,0];
+    const ay=[-ax[1],ax[0]];
+    const ox=(rnd(seed*3)-0.5)*Math.min(4, Math.sqrt(b.area)*0.08);
+    const oy=(rnd(seed*5)-0.5)*Math.min(4, Math.sqrt(b.area)*0.08);
+    const cc=[c[0]+ox,c[1]+oy];
+    const fp=[
+      [cc[0]+ax[0]*pl/2+ay[0]*pw/2, cc[1]+ax[1]*pl/2+ay[1]*pw/2],
+      [cc[0]-ax[0]*pl/2+ay[0]*pw/2, cc[1]-ax[1]*pl/2+ay[1]*pw/2],
+      [cc[0]-ax[0]*pl/2-ay[0]*pw/2, cc[1]-ax[1]*pl/2-ay[1]*pw/2],
+      [cc[0]+ax[0]*pl/2-ay[0]*pw/2, cc[1]+ax[1]*pl/2-ay[1]*pw/2],
+    ];
+    if(fp.every(p=>inside(p,r))){
+      const ph=2.4+rnd(seed*9)*2.2; // 2.4–4.6 m elevator overrun
+      const pCol=mix(gravel,'#4a4e54',0.25);
+      parts.push({fp,z1:wall+ph,draw:()=>walls(fp,wall,wall+ph,{st:makeStyle({facade:'plain',wall:pCol,shop:'none'}),body:pCol})()+shape(atZ(fp,wall+ph),mix(gravel,'#d0d2d4',0.15),.55)});
     }
   }
+  // Rare small green roof patch (Google bake shows occasional rooftop planting)
+  if(!b.cut&&b.area>500&&rnd(seed*11)<0.04){
+    const gfp=rect(c[0],c[1],Math.min(5,Math.sqrt(b.area)*0.15),Math.min(4,Math.sqrt(b.area)*0.12));
+    if(gfp.every(p=>inside(p,r)))parts.push({fp:gfp,z1:wall+0.15,draw:()=>shape(atZ(gfp,wall+0.12),'#5a7a52',.4)});
+  }
   return ()=>{
-    const roofC=SEASON.snow?snowy(col,.85):col;let s=shape(atZ(r,wall),roofC,.85);
-    // inset lid so flat roofs read as a plane, not a hollow wall top
-    const inset=r.map(p=>[p[0]+(c[0]-p[0])*.08,p[1]+(c[1]-p[1])*.08]);
-    if(inset.length>=3)s+=shape(atZ(inset,wall+.04),mix(roofC,'#2a2826',.12),.5);
+    const roofC=SEASON.snow?snowy(gravel,.82):gravel;
+    let s=shape(atZ(r,wall),roofC,.9);
+    // slightly darker inset gravel field (reads as real roof plane from bird)
+    const inset=r.map(p=>[p[0]+(c[0]-p[0])*0.06,p[1]+(c[1]-p[1])*0.06]);
+    if(inset.length>=3)s+=shape(atZ(inset,wall+0.03),mix(roofC,'#3a3c40',0.1),.55);
     if(rim)for(let j=0;j<r.length;j++){const a=r[j],q=r[(j+1)%r.length];if(Math.hypot(q[0]-a[0],q[1]-a[1])<1)continue;
-      s+=shape([...atZ([a,q],wall),...atZ([q,a],wall+rim)],mix(pickOf(st.wall,b.id),'#a99d90',.25),.45)+edge([...a,wall+rim],[...q,wall+rim],'#efe6d2',.14)}
-    return s+fixtures.sort((p,q)=>depthOf([...p.fp[0],wall])-depthOf([...q.fp[0],wall])).map(x=>x.draw()).join('');
+      const parapetCol=mix(pickOf(st.wall,b.id),'#9a9590',0.2);
+      s+=shape([...atZ([a,q],wall),...atZ([q,a],wall+rim)],parapetCol,.45)+edge([...a,wall+rim],[...q,wall+rim],'#e8e0d4',.12)}
+    return s+parts.sort((p,q)=>depthOf([...p.fp[0],wall])-depthOf([...q.fp[0],wall])).map(x=>x.draw()).join('');
   };
 }
 /* ---------- helpers for hand-built landmarks (landmarks.js) ---------- */
