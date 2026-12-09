@@ -1,15 +1,14 @@
 /**
- * Capture Google Photorealistic orthographic tiles per tokyo-bake/blueprint.json.
+ * Pan the orthographic isometric camera across the Shibuya → Tokyo Bay grid
+ * and capture high-res PNGs (with footprint overlap) via Playwright + Three.js
+ * Google Photorealistic 3D Tiles.
  *
- * Requires:
- *   - MAP or GOOGLE_MAPS_API_KEY in env
- *   - npm run dev on :3417 (or BAKE_URL)
- *
- * Resumable: skips PNGs that already exist.
+ * Requires MAP or GOOGLE_MAPS_API_KEY, and `npm run dev` on :3417 (or BAKE_URL).
+ * Resumable: skips existing PNGs.
  *
  *   npx tsx scripts/bake-tokyo-tiles.ts
  *   npx tsx scripts/bake-tokyo-tiles.ts --limit 8
- *   npx tsx scripts/bake-tokyo-tiles.ts --row 60 --row-end 65
+ *   npx tsx scripts/bake-tokyo-tiles.ts --row 0 --row-end 2
  */
 import {
   existsSync,
@@ -19,7 +18,7 @@ import {
 } from "fs";
 import { join } from "path";
 import { chromium } from "playwright";
-import { BAKE } from "../src/lib/tokyoBakeGrid";
+import { BAKE, GRID, bakeStepM } from "../src/lib/tokyoBakeGrid";
 
 type Blueprint = {
   tiles: Array<{
@@ -29,6 +28,7 @@ type Blueprint = {
     filename: string;
     status: string;
   }>;
+  grid?: { tileCount: number };
 };
 
 const ROOT = join(process.cwd(), "tokyo-bake");
@@ -45,8 +45,7 @@ function argVal(name: string): string | undefined {
 async function main() {
   if (!MAP_KEY) {
     console.error(
-      "Missing MAP / GOOGLE_MAPS_API_KEY in the environment.\n" +
-        "This VM cannot read Cursor app secrets. Export the key locally, then:\n" +
+      "Missing MAP / GOOGLE_MAPS_API_KEY.\n" +
         "  MAP=... npm run dev &\n" +
         "  MAP=... npm run bake:tokyo",
     );
@@ -69,6 +68,7 @@ async function main() {
   const colStart = Number(argVal("--col") || 0) || 0;
   const colEnd = Number(argVal("--col-end") || 1e9) || 1e9;
 
+  // Blueprint tiles are already row-major (N→S, W→E toward the bay)
   let queue = blueprint.tiles.filter(
     (t) =>
       t.row >= rowStart &&
@@ -78,16 +78,24 @@ async function main() {
   );
   if (limit > 0) queue = queue.slice(0, limit);
 
+  console.log(
+    `pan grid ${GRID.cols}×${GRID.rows} · footprint ${BAKE.meters}m · ` +
+      `step ${bakeStepM()}m · overlap ${BAKE.overlapM}m · queue ${queue.length}`,
+  );
+
   const browser = await chromium.launch({
     headless: true,
-    args: ["--use-gl=angle", "--ignore-gpu-blocklist", "--window-size=2048,2048"],
+    args: [
+      "--use-gl=angle",
+      "--ignore-gpu-blocklist",
+      `--window-size=${BAKE.sizePx},${BAKE.sizePx}`,
+    ],
   });
   const page = await browser.newPage({
     viewport: { width: BAKE.sizePx, height: BAKE.sizePx },
     deviceScaleFactor: 1,
   });
 
-  // Inject MAP for the bake page (Cursor secrets are not on this machine)
   await page.route("**/api/google-maps-key", async (route) => {
     await route.fulfill({
       status: 200,
@@ -109,7 +117,7 @@ async function main() {
     }
 
     const url = `${BASE}?col=${t.col}&row=${t.row}`;
-    console.log(`bake ${t.id} → ${t.filename}`);
+    console.log(`pan ${t.id} (r${t.row} c${t.col}) → ${t.filename}`);
     try {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 180_000 });
       await page.waitForFunction(
@@ -118,7 +126,6 @@ async function main() {
           (window as any).__BAKE_READY__ === true,
         { timeout: 240_000 },
       );
-      // Extra settle for late Google meshes
       await page.waitForTimeout(3000);
       await page.locator("canvas").first().screenshot({
         path: dest,
@@ -133,7 +140,6 @@ async function main() {
       console.error(`  FAIL ${t.id}`, err);
     }
 
-    // Persist progress into blueprint periodically
     if ((captured + failed) % 5 === 0) {
       writeFileSync(BLUEPRINT_PATH, JSON.stringify(blueprint, null, 2));
     }
@@ -145,6 +151,9 @@ async function main() {
     JSON.stringify(
       {
         updatedAt: new Date().toISOString(),
+        region: BAKE.regionName,
+        stepM: bakeStepM(),
+        overlapM: BAKE.overlapM,
         captured,
         skipped,
         failed,

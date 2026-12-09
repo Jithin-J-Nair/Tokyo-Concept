@@ -1,5 +1,5 @@
 /**
- * Write the full Tokyo 23-wards bake blueprint (no Google calls).
+ * Write the Shibuya → Tokyo Bay bake blueprint (no Google calls).
  * Output: tokyo-bake/blueprint.json, blueprint.csv, BLUEPRINT.md
  */
 import { mkdirSync, writeFileSync } from "fs";
@@ -7,6 +7,8 @@ import { join } from "path";
 import {
   BAKE,
   GRID,
+  bakePixelStride,
+  bakeStepM,
   buildAllTiles,
 } from "../src/lib/tokyoBakeGrid";
 
@@ -15,23 +17,29 @@ const OUT = join(process.cwd(), "tokyo-bake");
 function main() {
   mkdirSync(join(OUT, "tiles"), { recursive: true });
   const tiles = buildAllTiles();
+  const stepM = bakeStepM();
+  const pixelStride = bakePixelStride();
 
   const blueprint = {
-    version: 1,
+    version: 2,
     createdAt: new Date().toISOString(),
     purpose:
-      "Guidance for capturing Google Photorealistic orthographic tiles, illustrating offline, then stitching.",
+      "Pan orthographic isometric camera across a strict geographic grid, capture overlapping high-res PNGs, illustrate offline, then stitch.",
     region: BAKE.regionName,
     boundsWgs84: BAKE.bounds,
     origin: BAKE.origin,
+    panOrder:
+      "row-major: for each row north→south, cols west→east (Shibuya side → Tokyo Bay).",
     camera: {
       ...BAKE.camera,
-      note: "Orthographic, 45° down, camera northeast of tile looking southwest — same idea as Small SF.",
+      note: "Orthographic isometric: 45° azimuth, ~35.26° elevation; NE of tile looking SW.",
     },
     tile: {
       meters: BAKE.meters,
       sizePx: BAKE.sizePx,
       overlapM: BAKE.overlapM,
+      stepM,
+      pixelStride,
       naming: "tokyo_r{RRR}_c{CCC}.png  (row 0 = north, col 0 = west)",
     },
     grid: {
@@ -42,20 +50,21 @@ function main() {
       heightM: GRID.heightM,
       originEastM: GRID.originEast,
       originNorthM: GRID.originNorth,
+      mosaicWidthPx: (GRID.cols - 1) * pixelStride + BAKE.sizePx,
+      mosaicHeightPx: (GRID.rows - 1) * pixelStride + BAKE.sizePx,
     },
     localFrame:
       "After Google ReorientationPlugin at Shibuya Crossing: +X west, +Y up, +Z north.",
     folders: {
-      tiles: "tokyo-bake/tiles/  — put captured PNGs here with blueprint filenames",
+      tiles: "tokyo-bake/tiles/  — captured PNGs named per blueprint",
       illustrated:
         "tokyo-bake/illustrated/ — your illustrated PNGs, same filenames",
     },
     stitchNotes: [
-      "Tiles abut on a regular 250 m grid in ENU metres from Shibuya.",
-      "row increases south; col increases east.",
-      "World pixel size of full mosaic: cols*sizePx × rows*sizePx.",
-      "After illustration, stitch by placing each file at (col*sizePx, row*sizePx).",
-      "If you add overlap later, update overlapM and re-bake.",
+      `Each capture covers ${BAKE.meters} m; neighbours step by ${stepM} m (${BAKE.overlapM} m overlap).`,
+      "row increases south; col increases east (toward Tokyo Bay).",
+      `Paste tile (row,col) at mosaic pixel (col*${pixelStride}, row*${pixelStride}); blend the ${BAKE.overlapM} m / overlap-pixel strip.`,
+      `Full mosaic size ≈ ${ (GRID.cols - 1) * pixelStride + BAKE.sizePx } × ${ (GRID.rows - 1) * pixelStride + BAKE.sizePx } px.`,
     ],
     tiles,
   };
@@ -63,7 +72,7 @@ function main() {
   writeFileSync(join(OUT, "blueprint.json"), JSON.stringify(blueprint, null, 2));
 
   const csvHeader =
-    "id,row,col,filename,center_lat,center_lon,south,west,north,east,east_m,north_m,local_x,local_z,status\n";
+    "id,row,col,filename,center_lat,center_lon,south,west,north,east,east_m,north_m,local_x,local_z,mosaic_x,mosaic_y,status\n";
   const csvBody = tiles
     .map(
       (t) =>
@@ -82,64 +91,51 @@ function main() {
           t.north,
           t.local.x,
           t.local.z,
+          t.mosaic.x,
+          t.mosaic.y,
           t.status,
         ].join(","),
     )
     .join("\n");
   writeFileSync(join(OUT, "blueprint.csv"), csvHeader + csvBody + "\n");
 
-  const md = `# Tokyo bake blueprint
+  const md = `# Tokyo bake blueprint — ${BAKE.regionName}
 
-Generated for Small SF–style capture → your illustration → later stitch.
+Strict geographic grid pan → high-res orthographic captures with slight overlaps.
 
 ## Scope
 
 - **Region:** ${BAKE.regionName}
 - **WGS84:** S ${BAKE.bounds.south}, W ${BAKE.bounds.west}, N ${BAKE.bounds.north}, E ${BAKE.bounds.east}
 - **Origin:** ${BAKE.origin.name} (${BAKE.origin.lat}, ${BAKE.origin.lon})
-- **Tile size:** ${BAKE.meters} m × ${BAKE.meters} m at **${BAKE.sizePx}×${BAKE.sizePx} px**
+- **Footprint:** ${BAKE.meters} m × ${BAKE.meters} m @ **${BAKE.sizePx}×${BAKE.sizePx} px**
+- **Overlap:** ${BAKE.overlapM} m → **step ${stepM} m** → pixel stride **${pixelStride}**
 - **Grid:** ${GRID.cols} cols × ${GRID.rows} rows = **${GRID.tileCount} tiles**
 - **Coverage:** ~${Math.round(GRID.widthM / 1000)} km E–W × ~${Math.round(GRID.heightM / 1000)} km N–S
 
-## Camera (match Small SF)
+## Pan order
 
-- Orthographic (no perspective shrink)
-- **45°** pitch down
-- Camera sits **northeast** of the tile, looking **southwest**
-- Frustum exactly covers the ${BAKE.meters} m ground square
+Camera visits tiles **row-major**: north→south rows, and within each row **west→east** (Shibuya → Tokyo Bay).
 
-## Filenames
-
-\`\`\`
-tokyo-bake/tiles/tokyo_rRRR_cCCC.png
+\`\`\`bash
+npm run blueprint:tokyo
+MAP=your_key npm run bake:tokyo -- --limit 8   # smoke
+MAP=your_key npm run bake:tokyo                # full corridor (resumable)
 \`\`\`
 
-Examples: \`tokyo_r000_c000.png\` (NW corner), \`tokyo_r${String(GRID.rows - 1).padStart(3, "0")}_c${String(GRID.cols - 1).padStart(3, "0")}.png\` (SE).
+## Camera
 
-Illustrated files must reuse the **same filenames** under \`tokyo-bake/illustrated/\`.
+- Orthographic isometric — **45°** azimuth, **~35.26°** elevation
+- From the **northeast**, looking **southwest**
 
 ## Stitch later
 
-Given blueprint + illustrated folder, place tile \`(row,col)\` at pixel \`(col * ${BAKE.sizePx}, row * ${BAKE.sizePx})\` in a canvas of size \`${GRID.cols * BAKE.sizePx} × ${GRID.rows * BAKE.sizePx}\`.
-
-## Capture command
-
-Needs \`MAP\` (or \`GOOGLE_MAPS_API_KEY\`) in the environment and \`npm run dev\`:
-
-\`\`\`bash
-npm run blueprint:tokyo          # regenerate this blueprint
-MAP=your_key npm run bake:tokyo  # resumable; skip existing PNGs
-MAP=your_key npm run bake:tokyo -- --limit 16   # smoke test
-\`\`\`
-
-## Honest scale
-
-${GRID.tileCount} tiles × ~20–60 s each (load Google mesh + screenshot) is **many hours to days** of baking and Map Tiles API usage. Capture in chunks; the blueprint stays the source of truth.
+Place illustrated \`tokyo_rRRR_cCCC.png\` at \`(col * ${pixelStride}, row * ${pixelStride})\` and blend the overlap strip.
 `;
 
   writeFileSync(join(OUT, "BLUEPRINT.md"), md);
   console.log(
-    `Wrote tokyo-bake/blueprint.json (${tiles.length} tiles), blueprint.csv, BLUEPRINT.md`,
+    `Wrote tokyo-bake/blueprint.json (${tiles.length} tiles, step=${stepM}m overlap=${BAKE.overlapM}m), blueprint.csv, BLUEPRINT.md`,
   );
 }
 

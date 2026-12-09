@@ -1,6 +1,4 @@
 import { ORIGIN } from "@/lib/tokyo";
-import { TOKYO_WGS84 } from "@/lib/tokyoBounds";
-
 import {
   ISOMETRIC,
   isometricCameraPose,
@@ -8,28 +6,40 @@ import {
 } from "@/lib/isometricCamera";
 
 /**
+ * Bake region: Shibuya → Tokyo Bay corridor (strict WGS84 box).
+ * Not the full 23-wards clamp used by the live explorer.
+ */
+export const BAKE_BOUNDS = {
+  /** South of Shibuya toward Shinagawa / bay approach */
+  south: 35.625,
+  /** West edge of Shibuya */
+  west: 139.685,
+  /** North of Shibuya (Yoyogi edge) */
+  north: 35.675,
+  /** Tokyo Bay / Odaiba waterfront */
+  east: 139.79,
+} as const;
+
+/**
  * Small SF–style Tokyo bake grid.
  * Camera: orthographic isometric (45° azimuth, ~35.26° elevation).
  * Frame after ReorientationPlugin at Shibuya: +X west, +Y up, +Z north.
+ *
+ * Grid steps by (meters − overlapM) so adjacent captures share a seam strip.
  */
 export const BAKE = {
-  /** Metres on the ground covered by one tile edge. */
+  /** Metres on the ground covered by one tile edge (capture footprint). */
   meters: 250,
   /** Capture resolution (Small SF uses 2048). */
   sizePx: 2048,
-  /** Soft overlap for later seam work (metres). */
-  overlapM: 0,
-  /**
-   * Orthographic isometric — no perspective foreshortening.
-   * Camera northeast of tile, looking southwest.
-   */
+  /** Slight overlap between neighbours for later seam / stitch (metres). */
+  overlapM: 20,
   camera: {
     projection: "orthographic" as const,
     azimuthDeg: ISOMETRIC.azimuthDeg,
     elevationDeg: ISOMETRIC.elevationDeg,
     look: "southwest",
     from: "northeast",
-    /** View-ray length as a multiple of tile metres. */
     distanceFactor: 2.5,
   },
   origin: {
@@ -37,9 +47,19 @@ export const BAKE = {
     lat: ORIGIN.latDeg,
     lon: ORIGIN.lonDeg,
   },
-  bounds: TOKYO_WGS84,
-  regionName: "Tokyo 23 wards (approx envelope)",
+  bounds: BAKE_BOUNDS,
+  regionName: "Shibuya → Tokyo Bay",
 } as const;
+
+/** Centre-to-centre / origin step on the geographic grid. */
+export function bakeStepM() {
+  return BAKE.meters - BAKE.overlapM;
+}
+
+/** Pixel stride when laying tiles into a mosaic (accounts for overlap). */
+export function bakePixelStride() {
+  return Math.round(BAKE.sizePx * (bakeStepM() / BAKE.meters));
+}
 
 const METERS_PER_DEG_LAT = 110540;
 const METERS_PER_DEG_LON = 111320 * Math.cos(ORIGIN.lat);
@@ -63,8 +83,8 @@ export function eastNorthToLocal(east: number, north: number, up = 0) {
 }
 
 function computeGrid() {
-  const sw = latLonToEastNorth(TOKYO_WGS84.south, TOKYO_WGS84.west);
-  const ne = latLonToEastNorth(TOKYO_WGS84.north, TOKYO_WGS84.east);
+  const sw = latLonToEastNorth(BAKE_BOUNDS.south, BAKE_BOUNDS.west);
+  const ne = latLonToEastNorth(BAKE_BOUNDS.north, BAKE_BOUNDS.east);
   const minEast = Math.min(sw.east, ne.east);
   const maxEast = Math.max(sw.east, ne.east);
   const minNorth = Math.min(sw.north, ne.north);
@@ -72,10 +92,12 @@ function computeGrid() {
 
   const widthM = maxEast - minEast;
   const heightM = maxNorth - minNorth;
-  const cols = Math.ceil(widthM / BAKE.meters);
-  const rows = Math.ceil(heightM / BAKE.meters);
+  const step = bakeStepM();
 
-  // Align grid so it fully covers the envelope (pad on NE side)
+  // Enough tiles so the last footprint still covers the far edge
+  const cols = Math.max(1, Math.ceil((widthM - BAKE.overlapM) / step));
+  const rows = Math.max(1, Math.ceil((heightM - BAKE.overlapM) / step));
+
   const originEast = minEast;
   const originNorth = maxNorth; // row 0 = north edge
 
@@ -86,11 +108,13 @@ function computeGrid() {
     maxNorth,
     widthM,
     heightM,
+    stepM: step,
     cols,
     rows,
     originEast,
     originNorth,
     tileCount: cols * rows,
+    pixelStride: Math.round(BAKE.sizePx * (step / BAKE.meters)),
   };
 }
 
@@ -101,13 +125,13 @@ export type BakeTileInfo = {
   row: number;
   col: number;
   filename: string;
-  /** Ground centre in ENU metres from Shibuya. */
   east: number;
   north: number;
   center: { lat: number; lon: number };
   bounds: { south: number; west: number; north: number; east: number };
-  /** Local mesh centre (+X west, +Z north). */
   local: { x: number; z: number };
+  /** Mosaic paste origin in pixels (accounts for overlap). */
+  mosaic: { x: number; y: number };
   status: "pending" | "captured" | "failed";
 };
 
@@ -119,11 +143,15 @@ export function tileId(row: number, col: number) {
   return `r${String(row).padStart(3, "0")}_c${String(col).padStart(3, "0")}`;
 }
 
-/** Tile ground rectangle: row 0 = north, col 0 = west. */
+/**
+ * Tile ground footprint: row 0 = north, col 0 = west.
+ * Origins step by bakeStepM(); each footprint is BAKE.meters wide (overlap).
+ */
 export function tileEastNorthRect(col: number, row: number) {
-  const west = GRID.originEast + col * BAKE.meters;
+  const step = bakeStepM();
+  const west = GRID.originEast + col * step;
   const east = west + BAKE.meters;
-  const north = GRID.originNorth - row * BAKE.meters;
+  const north = GRID.originNorth - row * step;
   const south = north - BAKE.meters;
   return { west, east, south, north };
 }
@@ -136,6 +164,7 @@ export function buildTileInfo(col: number, row: number): BakeTileInfo {
   const sw = eastNorthToLatLon(rect.west, rect.south);
   const ne = eastNorthToLatLon(rect.east, rect.north);
   const local = eastNorthToLocal(east, north);
+  const stride = bakePixelStride();
   return {
     id: tileId(row, col),
     row,
@@ -151,10 +180,12 @@ export function buildTileInfo(col: number, row: number): BakeTileInfo {
       east: ne.lon,
     },
     local: { x: local.x, z: local.z },
+    mosaic: { x: col * stride, y: row * stride },
     status: "pending",
   };
 }
 
+/** Strict row-major pan order: west→east within each row, north→south. */
 export function buildAllTiles(): BakeTileInfo[] {
   const tiles: BakeTileInfo[] = [];
   for (let row = 0; row < GRID.rows; row++) {
@@ -165,7 +196,6 @@ export function buildAllTiles(): BakeTileInfo[] {
   return tiles;
 }
 
-/** Orthographic isometric pose aimed at a tile centre (ground). */
 export function smallSfCameraLocal(centerX: number, centerZ: number) {
   const distance = BAKE.meters * BAKE.camera.distanceFactor;
   return isometricCameraPose(centerX, 0, centerZ, distance);
