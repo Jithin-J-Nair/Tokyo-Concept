@@ -11996,15 +11996,15 @@
     }
   },
   "palette": {
-    "ground": "#c8c2b6",
-    "road": "#6a6866",
-    "pavement": "#d4cec2",
-    "walk": "#cfc8bc",
+    "ground": "#cfc8bc",
+    "road": "#5e5c5a",
+    "pavement": "#d9d2c6",
+    "walk": "#d4cdc2",
     "grass": "#7a9e5c",
     "slab": "#b8b0a4",
     "marking": "#f2ebe0",
     "kerb": "#c4bba8",
-    "paving": "#c6baa7",
+    "paving": "#c9c2b4",
     "water": "#7aafb8",
     "rail": "#6a6e74",
     "subway": "#5a6a7a",
@@ -12013,7 +12013,8 @@
   },
   "paving": {
     "style": "tiles",
-    "size": 0.55
+    "size": 0.85,
+    "colour": "#c9c2b4"
   },
   "lamp": {
     "colour": "#2e3236",
