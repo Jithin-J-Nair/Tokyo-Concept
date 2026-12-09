@@ -22,6 +22,7 @@ import { ORIGIN } from "@/lib/tokyo";
 import {
   BAKE,
   GRID,
+  bakeOrthoHalfExtent,
   buildTileInfo,
   smallSfCameraLocal,
 } from "@/lib/tokyoBakeGrid";
@@ -50,8 +51,8 @@ function CameraRig({ col, row }: { col: number; row: number }) {
     const cam = camera as import("three").OrthographicCamera;
     cam.position.set(...position);
     cam.lookAt(...target);
-    // Orthographic frustum = exact ground tile (1:1 metres → pixels via viewport)
-    const half = BAKE.meters / 2;
+    // View-plane frustum sized for this isometric tilt + ground tile
+    const half = bakeOrthoHalfExtent();
     cam.left = -half;
     cam.right = half;
     cam.top = half;

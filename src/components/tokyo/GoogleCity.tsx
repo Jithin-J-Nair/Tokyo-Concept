@@ -100,7 +100,7 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
   if (!googleArgs) return null;
 
   return (
-    <TilesRenderer errorTarget={12}>
+    <TilesRenderer errorTarget={6}>
       <TilesPlugin plugin={GoogleCloudAuthPlugin} args={googleArgs} />
       <TilesPlugin plugin={ReorientationPlugin} args={reorientArgs} />
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />

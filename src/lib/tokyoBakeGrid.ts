@@ -1,9 +1,15 @@
 import { ORIGIN } from "@/lib/tokyo";
 import { TOKYO_WGS84 } from "@/lib/tokyoBounds";
 
+import {
+  ISOMETRIC,
+  isometricCameraPose,
+  isometricOrthoHalfExtent,
+} from "@/lib/isometricCamera";
+
 /**
  * Small SF–style Tokyo bake grid.
- * Camera: orthographic, 45° down, looking southwest (camera sits northeast).
+ * Camera: orthographic isometric (45° azimuth, ~35.26° elevation).
  * Frame after ReorientationPlugin at Shibuya: +X west, +Y up, +Z north.
  */
 export const BAKE = {
@@ -14,15 +20,17 @@ export const BAKE = {
   /** Soft overlap for later seam work (metres). */
   overlapM: 0,
   /**
-   * Camera: from the northeast looking southwest, 45° pitch.
-   * Offset along NE in local metres (equal east & north → diagonal).
+   * Orthographic isometric — no perspective foreshortening.
+   * Camera northeast of tile, looking southwest.
    */
   camera: {
-    pitchDeg: 45,
+    projection: "orthographic" as const,
+    azimuthDeg: ISOMETRIC.azimuthDeg,
+    elevationDeg: ISOMETRIC.elevationDeg,
     look: "southwest",
     from: "northeast",
-    /** Distance along NE and up (same for 45°). */
-    offsetFactor: 1.0,
+    /** View-ray length as a multiple of tile metres. */
+    distanceFactor: 2.5,
   },
   origin: {
     name: "Shibuya Crossing",
@@ -157,13 +165,12 @@ export function buildAllTiles(): BakeTileInfo[] {
   return tiles;
 }
 
-/** Small SF camera offset in local frame for a tile centre. */
+/** Orthographic isometric pose aimed at a tile centre (ground). */
 export function smallSfCameraLocal(centerX: number, centerZ: number) {
-  const d = BAKE.meters * BAKE.camera.offsetFactor;
-  // From northeast looking southwest: local NE = (-east, +north) = (-d, +d) in x/z
-  // east=+d, north=+d → x=-d, z=+d
-  return {
-    position: [centerX - d, d, centerZ + d] as [number, number, number],
-    target: [centerX, 25, centerZ] as [number, number, number],
-  };
+  const distance = BAKE.meters * BAKE.camera.distanceFactor;
+  return isometricCameraPose(centerX, 0, centerZ, distance);
+}
+
+export function bakeOrthoHalfExtent() {
+  return isometricOrthoHalfExtent(BAKE.meters);
 }

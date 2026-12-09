@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "createdAt": "2026-12-09T06:29:22.855Z",
+  "createdAt": "2026-12-09T06:35:07.696Z",
   "purpose": "Guidance for capturing Google Photorealistic orthographic tiles, illustrating offline, then stitching.",
   "region": "Tokyo 23 wards (approx envelope)",
   "boundsWgs84": {
@@ -15,10 +15,12 @@
     "lon": 139.7004
   },
   "camera": {
-    "pitchDeg": 45,
+    "projection": "orthographic",
+    "azimuthDeg": 45,
+    "elevationDeg": null,
     "look": "southwest",
     "from": "northeast",
-    "offsetFactor": 1,
+    "distanceFactor": 2.5,
     "note": "Orthographic, 45° down, camera northeast of tile looking southwest — same idea as Small SF."
   },
   "tile": {

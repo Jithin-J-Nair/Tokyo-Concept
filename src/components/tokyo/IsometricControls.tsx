@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { MapControls, PerspectiveCamera } from "@react-three/drei";
+import { MapControls, OrthographicCamera } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import gsap from "gsap";
-import type { PerspectiveCamera as PerspectiveCameraType } from "three";
+import type { OrthographicCamera as OrthographicCameraType } from "three";
 import type { MapControls as MapControlsImpl } from "three-stdlib";
+import { isometricCameraPose } from "@/lib/isometricCamera";
 import { LANDMARKS, enuToLocal } from "@/lib/tokyo";
 import { clampToTokyo } from "@/lib/tokyoBounds";
 
@@ -14,40 +15,45 @@ type IsometricControlsProps = {
   resetNonce: number;
 };
 
-/**
- * Fixed 45°-ish view (no orbit). Perspective is required so Google 3D Tiles
- * screen-space error refines — true orthographic under-loads the mesh.
- * Pan stays inside Tokyo.
- */
-const ISO = {
-  position: [900, 780, 900] as [number, number, number],
-  target: [0, 20, 0] as [number, number, number],
-  fov: 42,
-};
+/** View-ray length (m). Offset is true isometric: 45° az / ~35.26° el. */
+const VIEW_DISTANCE = 1600;
+const TARGET0 = { x: 0, y: 20, z: 0 };
+const HALF0 = 420;
+
+function poseAt(x: number, y: number, z: number) {
+  return isometricCameraPose(x, y, z, VIEW_DISTANCE);
+}
+
+const HOME = poseAt(TARGET0.x, TARGET0.y, TARGET0.z);
 
 export function IsometricControls({ focusId, resetNonce }: IsometricControlsProps) {
   const controls = useRef<MapControlsImpl>(null);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const booted = useRef(false);
 
   useEffect(() => {
     if (booted.current) return;
-    const cam = camera as PerspectiveCameraType;
-    cam.position.set(...ISO.position);
-    cam.fov = ISO.fov;
-    cam.near = 1;
-    cam.far = 20000;
-    cam.lookAt(...ISO.target);
+    const cam = camera as OrthographicCameraType;
+    const aspect = size.width / Math.max(size.height, 1);
+    cam.position.set(...HOME.position);
+    cam.lookAt(...HOME.target);
+    cam.left = -HALF0 * aspect;
+    cam.right = HALF0 * aspect;
+    cam.top = HALF0;
+    cam.bottom = -HALF0;
+    cam.near = -5000;
+    cam.far = 25000;
+    cam.zoom = 1;
     cam.updateProjectionMatrix();
-    controls.current?.target.set(...ISO.target);
+    controls.current?.target.set(...HOME.target);
     controls.current?.update();
     booted.current = true;
-  }, [camera]);
+  }, [camera, size.height, size.width]);
 
   useFrame(() => {
     const ctrl = controls.current;
     if (!ctrl) return;
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
 
     const clamped = clampToTokyo(ctrl.target.x, ctrl.target.z);
     if (clamped.x !== ctrl.target.x || clamped.z !== ctrl.target.z) {
@@ -65,20 +71,21 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
     if (resetNonce === 0) return;
     const ctrl = controls.current;
     if (!ctrl) return;
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
+    const next = poseAt(TARGET0.x, TARGET0.y, TARGET0.z);
 
     gsap.to(ctrl.target, {
-      x: ISO.target[0],
-      y: ISO.target[1],
-      z: ISO.target[2],
+      x: next.target[0],
+      y: next.target[1],
+      z: next.target[2],
       duration: 1,
       ease: "power3.inOut",
       onUpdate: () => ctrl.update(),
     });
     gsap.to(cam.position, {
-      x: ISO.position[0],
-      y: ISO.position[1],
-      z: ISO.position[2],
+      x: next.position[0],
+      y: next.position[1],
+      z: next.position[2],
       duration: 1,
       ease: "power3.inOut",
       onUpdate: () => {
@@ -94,23 +101,24 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
     const ctrl = controls.current;
     if (!landmark || !ctrl) return;
 
-    const cam = camera as PerspectiveCameraType;
+    const cam = camera as OrthographicCameraType;
     const [x, , z] = enuToLocal(landmark.east, landmark.north, 0);
     const { x: cx, z: cz } = clampToTokyo(x, z);
-    const height = Math.max(80, landmark.pinHeight * 0.45);
+    const height = Math.max(40, landmark.pinHeight * 0.2);
+    const next = poseAt(cx, height, cz);
 
     gsap.to(ctrl.target, {
-      x: cx,
-      y: height * 0.35,
-      z: cz,
+      x: next.target[0],
+      y: next.target[1],
+      z: next.target[2],
       duration: 1.15,
       ease: "power3.inOut",
       onUpdate: () => ctrl.update(),
     });
     gsap.to(cam.position, {
-      x: cx + 320,
-      y: height + 220,
-      z: cz + 320,
+      x: next.position[0],
+      y: next.position[1],
+      z: next.position[2],
       duration: 1.15,
       ease: "power3.inOut",
       onUpdate: () => {
@@ -122,20 +130,19 @@ export function IsometricControls({ focusId, resetNonce }: IsometricControlsProp
 
   return (
     <>
-      <PerspectiveCamera
+      <OrthographicCamera
         makeDefault
-        position={ISO.position}
-        fov={ISO.fov}
-        near={1}
-        far={20000}
+        position={HOME.position}
+        near={-5000}
+        far={25000}
       />
       <MapControls
         ref={controls}
         enableRotate={false}
         enableDamping
         dampingFactor={0.08}
-        minDistance={180}
-        maxDistance={3500}
+        minZoom={0.35}
+        maxZoom={4}
         screenSpacePanning
       />
     </>

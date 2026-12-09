@@ -78,6 +78,7 @@ export function TokyoExplorer() {
   return (
     <div className="explorer-shell">
       <Canvas
+        orthographic
         dpr={[1, 1.5]}
         gl={{
           antialias: true,
