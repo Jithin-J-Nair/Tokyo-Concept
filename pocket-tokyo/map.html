@@ -1077,7 +1077,7 @@ const CITY={"name":"Pocket Tokyo","title":"Pocket Tokyo — Shibuya","region":"T
 const ONE09 = 'w55895868', QFRONT = 'w136691386';
 /* Colours from Google Photorealistic bake (r6–r8/c5–c6): dark steel glass, cool silver. */
 const SILVER = '#c6c6c6', SILVER_DK = '#9aa3ae', RED109 = '#c8102e';
-const QGLASS = '#8aa0ae', SCREEN = '#121820';
+const QGLASS = '#b0bcc6', SCREEN = '#121820';
 const SQUARE = '#9aafbc', PARCO = '#bababa', MAGNET = '#c24a3c', FUKURAS = '#4b5f7d';
 
 function face4(q, col, ink = .4) {
@@ -1150,7 +1150,7 @@ function qFront() {
   const b = findBuilding(QFRONT); if (!b) return null;
   const ring = ccw(b.ring), { c, ax, L, W } = b.obb, WALL = b.h || 45.9;
   const body = block(ring, 0, WALL, {
-    facade: 'office', wall: QGLASS, glass: ['#8aa0ae','#9aafbc','#a8b8c2'],
+    facade: 'office', wall: QGLASS, glass: ['#b0bcc6','#c0cad2','#a0b0ba'],
     trim: '#c8d0d8', frame: '#2a323c', floor: 3.8, bay: 2.6, mullion: 0.08, spandrel: 0.26,
     shop: 'poi', top: '#34343c'
   });
@@ -1188,22 +1188,24 @@ function scrambleSquare() {
   const ring = ccw(b.ring), H = b.h || 229.7;
   const baseH = Math.min(42, H * 0.18);
   const midH = Math.min(78, H * 0.34);
+  // Scramble Square in Google Photorealistic: pale silver glass, not navy blue
+  const pale = ['#c8d2da', '#d4dde4', '#b8c4ce'];
   const base = block(ring, 0, baseH, {
-    facade: 'office', wall: '#415573', glass: ['#374b69', '#415573', '#556987'],
-    trim: '#c8d0d8', frame: '#2a323c', floor: 3.9, bay: 2.65, mullion: 0.08, spandrel: 0.28,
-    shop: 'poi', top: '#34343c'
+    facade: 'modern', wall: '#d8dee4', glass: pale,
+    trim: '#eef2f6', frame: '#8a949e', floor: 3.9, bay: 3.2,
+    shop: 'poi', top: '#a8b0b8'
   });
   const midRing = insetRing(ring, 0.08);
   const mid = block(midRing, baseH, midH, {
-    facade: 'office', wall: SQUARE, glass: ['#7a94a4','#8aa0ae','#9aafbc'],
-    trim: '#b8c0c8', frame: '#2a323c', floor: 3.9, bay: 2.5, mullion: 0.07, spandrel: 0.26,
-    shop: 'none', top: '#34343c'
+    facade: 'office', wall: '#c5ced6', glass: pale,
+    trim: '#e8eef4', frame: '#8a949e', floor: 3.9, bay: 2.8,
+    shop: 'none', top: '#9aa4ae'
   });
   const shaftRing = insetRing(ring, 0.16);
   const shaft = block(shaftRing, midH, H - 8, {
-    facade: 'office', wall: '#4b5f7d', glass: ['#8aa0ae','#9aafbc','#a8b8c2'],
-    trim: '#aeb6be', frame: '#232d41', floor: 4.0, bay: 2.5, mullion: 0.07, spandrel: 0.24,
-    shop: 'none', top: '#2a323c'
+    facade: 'office', wall: '#b8c2ca', glass: ['#b8c4ce', '#c8d2da', '#a8b6c0'],
+    trim: '#e4ebf0', frame: '#7a8690', floor: 4.0, bay: 2.7,
+    shop: 'none', top: '#8a949e'
   });
   const crownRing = insetRing(ring, 0.22);
   return obj(ring, H + 2, () => planOrder([
