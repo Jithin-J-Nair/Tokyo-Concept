@@ -1,13 +1,31 @@
 # Skills used for Pocket Tokyo fidelity pass
 
-Via `vercel-labs/skills` → `find-skills` (skills.sh search):
+## find-skills (run this session)
 
-| Skill | Why |
+```bash
+npx skills find "city map illustration buildings roofs"
+npx skills find "map performance scroll smooth"
+npx skills find "openstreetmap isometric city"
+npx skills find "frontend performance" --owner vercel-labs
+npx skills find "pocket city"
+```
+
+### Installed from search
+
+| Skill | Installs | Why |
+|---|---|---|
+| `vercel-labs/agent-skills@vercel-react-best-practices` | ~973K | Next.js / React perf patterns for the Three.js explorer shell |
+| `vercel-labs/agent-skills@vercel-optimize` | ~155K | Vercel cost/perf audits (metrics-gated; not the SVG diorama) |
+
+### Best match for *this* diorama (already installed)
+
+| Skill | Role |
 |---|---|
-| `find-skills` (vercel-labs/skills) | Discover best skills for the task |
-| `pocket-city` | Core isometric OSM → illustrated city engine |
-| `karpathy-guidelines` | Surgical changes, no unprompted refactors |
-| `CloudAI-X/threejs-skills` (geometry, materials, performance) | Reference for massing, materials, budgets (already in env) |
-| `majidmanzarpour/threejs-game-skills` | Perf / AAA graphics budgets for the optional Three explorer |
+| **pocket-city** (`~/.cursor/skills/pocket-city`) | Canonical OSM→scene→landmarks→build kit. Primary skill for roofs, rails, landmarks, prep. |
+| **karpathy-guidelines** | Measure before claim; no fake alignment; surface 2440 m vs fidelity tradeoff. |
+| **threejs-performance** | Patterns applied to SVG page: rAF-coalesced wheel, DPR cap, redraw interval while interacting. |
 
-This Pocket City build remains **illustrated vector**, not Google Photorealistic mesh. Fidelity pass pushes OSM + kit drawing as far as the engine allows.
+### Not used as primary
+
+- Random “awwwards / lenis” scroll skills (low install / wrong stack for Pocket City workers).
+- Claiming Google Photorealistic mesh parity — out of scope for illustrated SVG.

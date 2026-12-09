@@ -2,9 +2,9 @@
 
 Google Photorealistic 3D explorer for Shibuya, a **Small SF–style bake pipeline**, and a **Pocket City** diorama of the scramble (first expandable tile toward all of Tokyo).
 
-## Pocket Tokyo — stitched Shibuya (~2440 m)
+## Pocket Tokyo — stitched Shibuya (~700 m)
 
-One continuous Pocket City map (~2.4 km): scramble centre expanded 4 bake-tiles (~230 m) on every side. See `pocket-tokyo/RULEBOOK.md`. Light `index.html` shell loads `map.html`. Landmark massing checked against Google Photorealistic captures (MAP) + OSM.
+Illustrated Pocket City of the scramble (~700 m stock prep). Fidelity pass: roofs, rails, 109 landmark, road−building pads. See `RULEBOOK.md` + `SKILLS-USED.md`. (2440 m fast_prep was reverted — it destroyed geometry.) Light `index.html` shell loads `map.html`. Landmark massing checked against Google Photorealistic captures (MAP) + OSM.
 
 ```bash
 python3 -m http.server 3847 --bind 127.0.0.1 -d pocket-tokyo

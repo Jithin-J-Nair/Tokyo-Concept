@@ -1,10 +1,9 @@
-/* Pocket Tokyo landmarks — forms from OSM; colours/billboards from Google Photorealistic
-   scramble tiles (r7–r8 / c5–c6): silver 109, teal glass Q-FRONT + LED wall, blue-glass
-   Scramble Square steps, MAGNET red, Parco/Fukuras pale glass. Illustrated, not photoreal. */
+/* Pocket Tokyo landmarks — forms from OSM footprints + Google Photorealistic bake
+   (tokyo_r007_c005 / scramble tiles): silver cylindrical 109, LED Q-FRONT, stepped towers.
+   Illustrated Pocket City — not photogrammetry mesh. */
 
 const ONE09 = 'w55895868', QFRONT = 'w136691386';
-/* Colours from Google Photorealistic bake (r6–r8/c5–c6): dark steel glass, cool silver. */
-const SILVER = '#c6c6c6', SILVER_DK = '#9aa3ae', RED109 = '#c8102e';
+const SILVER = '#c9ced4', SILVER_MID = '#b0b6be', SILVER_DK = '#8a929c', RED109 = '#c8102e';
 const QGLASS = '#b0bcc6', SCREEN = '#121820';
 const SQUARE = '#9aafbc', PARCO = '#bababa', MAGNET = '#c24a3c', FUKURAS = '#4b5f7d';
 
@@ -13,60 +12,76 @@ function face4(q, col, ink = .4) {
   return vis(n) ? shape(q, tone(n, soft(col)), ink) : '';
 }
 
-function insetRing(ring, t) {
-  const c = avg(ring.map(p => [...p, 0])).slice(0, 2);
-  return ring.map(p => [p[0] + (c[0] - p[0]) * t, p[1] + (c[1] - p[1]) * t]);
-}
-
 function radiusOf(ring, c) {
   let s = 0;
   for (const p of ring) s += Math.hypot(p[0] - c[0], p[1] - c[1]);
   return s / ring.length;
 }
 
+/** Shibuya 109 — silver cylinder with banded floors + red 109 badge (Google bake r007_c005). */
 function shibuya109() {
   const b = findBuilding(ONE09); if (!b) return null;
-  const ring = ccw(b.ring), { c } = b.obb;
-  const R = Math.min(radiusOf(ring, c) * 0.92, Math.min(b.obb.L, b.obb.W) * 0.48);
-  const WALL = b.h || 33.6, FLOORS = 8, floorH = WALL / FLOORS;
-  const drum = (r, n = 32) => polygon(c[0], c[1], r, n);
-  return obj(ring, WALL + 1.2, () => {
-    let s = block(ring, 0, 1.1, { facade: 'plain', wall: SILVER_DK, top: SILVER, shop: 'none' }).draw();
+  const ring = ccw(b.ring), { c, ax, L, W } = b.obb;
+  const WALL = b.h || 33.6;
+  const FLOORS = 8;
+  const floorH = WALL / FLOORS;
+  const R = Math.min(radiusOf(ring, c) * 0.88, Math.min(L, W) * 0.46);
+  const drum = (r, n = 36) => polygon(c[0], c[1], r, n);
+  const roofCol = '#9aa3ac';
+
+  return obj(ring, WALL + 2.2, () => {
+    let s = '';
+    // Podium follows real OSM footprint (irregular base under the cylinder)
+    s += block(ring, 0, 2.4, {
+      facade: 'plain', wall: SILVER_DK, top: SILVER_MID, shop: 'poi', floor: 3.2, bay: 3.2
+    }).draw();
+
+    // Cylindrical shaft — horizontal silver bands like the real 109
     for (let i = 0; i < FLOORS; i++) {
-      const z0 = 1.1 + i * floorH, z1 = z0 + floorH - 0.1;
-      const r = R * (1 - i * 0.01);
+      const z0 = 2.4 + i * floorH;
+      const z1 = z0 + floorH - 0.08;
+      const r = R * (1 - i * 0.006);
       const bot = drum(r);
-      const band = i % 2 ? SILVER : '#e4e8ec';
+      const band = (i % 2 === 0) ? SILVER : '#dfe3e8';
       for (let k = 0; k < bot.length; k++) {
         const a = bot[k], q = bot[(k + 1) % bot.length];
-        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], band, .28);
+        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], band, .22);
       }
-      s += shape(atZ(drum(r), z1), mix(SILVER, '#ffffff', .12), .22);
-      if (UPX < 0.55) {
+      // close each floor slab (prevents see-through “missing roof”)
+      s += shape(atZ(drum(r * 0.995), z1), mix(band, '#ffffff', .08), .18);
+      // dark window strip mid-band
+      if (UPX < 0.62) {
         for (let k = 0; k < bot.length; k += 2) {
           const a = bot[k], q = bot[(k + 1) % bot.length];
-          const m0 = z0 + floorH * 0.28, m1 = z0 + floorH * 0.72;
-          s += face4([[a[0], a[1], m0], [q[0], q[1], m0], [q[0], q[1], m1], [a[0], a[1], m1]], '#4a5866', .12);
+          const m0 = z0 + floorH * 0.32, m1 = z0 + floorH * 0.78;
+          s += face4([[a[0], a[1], m0], [q[0], q[1], m0], [q[0], q[1], m1], [a[0], a[1], m1]], '#3e4a56', .1);
         }
       }
     }
-    const crown = WALL + 0.5;
-    s += shape(atZ(drum(R * 0.94), WALL), SILVER_DK, .3);
-    for (let k = 0; k < 32; k++) {
-      const a = drum(R * 0.96)[k], q = drum(R * 0.96)[(k + 1) % 32];
-      s += face4([[a[0], a[1], WALL], [q[0], q[1], WALL], [q[0], q[1], crown], [a[0], a[1], crown]], SILVER_DK, .25);
+
+    // Crown ring + closed flat roof with parapet (Google: pale gravel lid)
+    const crownZ = WALL + 0.55;
+    s += shape(atZ(drum(R * 0.98), WALL), SILVER_DK, .28);
+    const crown = drum(R * 0.96);
+    for (let k = 0; k < crown.length; k++) {
+      const a = crown[k], q = crown[(k + 1) % crown.length];
+      s += face4([[a[0], a[1], WALL], [q[0], q[1], WALL], [q[0], q[1], crownZ], [a[0], a[1], crownZ]], SILVER_DK, .2);
     }
-    s += shape(atZ(drum(R * 0.96), crown), mix(SILVER, '#fff', .16), .28);
+    s += shape(atZ(drum(R * 0.96), crownZ), roofCol, .32);
+    s += shape(atZ(drum(R * 0.72), crownZ + 0.35), mix(roofCol, '#7a8088', .2), .25); // mechanical penthouse
+
+    // Red 109 badge facing scramble (toward origin)
     const toC = [-c[0], -c[1]], len = Math.hypot(toC[0], toC[1]) || 1;
     const nx = [toC[0] / len, toC[1] / len], ny = [-nx[1], nx[0]];
-    const fx = c[0] + nx[0] * (R - 0.12), fy = c[1] + nx[1] * (R - 0.12);
+    const fx = c[0] + nx[0] * (R - 0.08), fy = c[1] + nx[1] * (R - 0.08);
     const P = (v, z) => [fx + ny[0] * v, fy + ny[1] * v, z];
     if (vis([nx[0], nx[1], 0])) {
-      s += shape([P(-4.2, WALL - 6.4), P(4.2, WALL - 6.4), P(4.2, WALL - 2.0), P(-4.2, WALL - 2.0)], RED109, .38);
-      // small white "109" bars
-      if (UPX < 0.45) {
-        for (const [u0, u1] of [[-3.3, -2.5], [-1.2, -0.4], [1.3, 2.9]]) {
-          s += shape([P(u0, WALL - 5.6), P(u1, WALL - 5.6), P(u1, WALL - 2.8), P(u0, WALL - 2.8)], '#f4efe3', .15);
+      s += shape([P(-5.0, WALL - 8.2), P(5.0, WALL - 8.2), P(5.0, WALL - 2.4), P(-5.0, WALL - 2.4)], RED109, .4);
+      if (UPX < 0.5) {
+        // simplified white "109" bars
+        const bars = [[-4.0, -3.1], [-2.6, -1.7], [-0.5, 0.5], [1.0, 2.2], [2.8, 4.2]];
+        for (const [u0, u1] of bars) {
+          s += shape([P(u0, WALL - 7.2), P(u1, WALL - 7.2), P(u1, WALL - 3.2), P(u0, WALL - 3.2)], '#f7f2ea', .12);
         }
       }
     }
@@ -78,14 +93,17 @@ function qFront() {
   const b = findBuilding(QFRONT); if (!b) return null;
   const ring = ccw(b.ring), { c, ax, L, W } = b.obb, WALL = b.h || 45.9;
   const body = block(ring, 0, WALL, {
-    facade: 'office', wall: QGLASS, glass: ['#b0bcc6','#c0cad2','#a0b0ba'],
+    facade: 'office', wall: QGLASS, glass: ['#b0bcc6', '#c0cad2', '#a0b0ba'],
     trim: '#c8d0d8', frame: '#2a323c', floor: 3.8, bay: 2.6, mullion: 0.08, spandrel: 0.26,
     shop: 'poi', top: '#34343c'
   });
-  // LED board colours sampled as illustrated pops from scramble billboards
   const leds = ['#ff4d6a', '#4ecbff', '#ffe566', '#7cffb2', '#ff8a4c', '#c792ff', '#ffffff'];
-  return obj(ring, WALL + 1, () => {
+  return obj(ring, WALL + 1.4, () => {
     let s = body.draw();
+    // closed roof parapet
+    s += shape(atZ(ring, WALL), '#3a4048', .5);
+    const roofInner = ring.map(p => [p[0] + (c[0] - p[0]) * 0.12, p[1] + (c[1] - p[1]) * 0.12]);
+    s += shape(atZ(roofInner, WALL + 0.7), '#4a5058', .35);
     const toC = [-c[0], -c[1]];
     const nx = [-ax[1], ax[0]];
     const side = Math.sign(nx[0] * toC[0] + nx[1] * toC[1]) || -1;
@@ -98,11 +116,11 @@ function qFront() {
       if (UPX < 0.6) {
         for (let row = 0; row < 8; row++) for (let col = 0; col < 6; col++) {
           const u0 = -half + 0.3 + col * (2 * half - 0.6) / 6;
-          const u1 = u0 + (2 * half - 0.6) / 6 - 0.18;
-          const z0 = 8 + row * (WALL - 12.5) / 8;
-          const z1 = z0 + (WALL - 12.5) / 8 - 0.25;
-          const lit = SEASON.night ? leds[(row * 3 + col) % leds.length] : mix(leds[(row + col) % leds.length], '#2a3340', 0.45);
-          s += shape([P(u0, z0), P(u1, z0), P(u1, z1), P(u0, z1)], lit, .1);
+          const u1 = u0 + (2 * half - 0.6) / 6 - 0.15;
+          const z0 = 8 + row * ((WALL - 12) / 8);
+          const z1 = z0 + ((WALL - 12) / 8) - 0.25;
+          s += shape([P(u0, z0), P(u1, z0), P(u1, z1), P(u0, z1)],
+            SEASON.night ? leds[(row + col) % leds.length] : mix(leds[(row + col) % leds.length], '#1a2030', .55), .08);
         }
       }
     }
@@ -111,105 +129,83 @@ function qFront() {
 }
 
 function scrambleSquare() {
-  const id = 'w617560918';
-  const b = findBuilding(id); if (!b) return null;
-  const ring = ccw(b.ring), H = b.h || 229.7;
-  const baseH = Math.min(42, H * 0.18);
-  const midH = Math.min(78, H * 0.34);
-  // Scramble Square in Google Photorealistic: pale silver glass, not navy blue
-  const pale = ['#c8d2da', '#d4dde4', '#b8c4ce'];
-  const base = block(ring, 0, baseH, {
-    facade: 'modern', wall: '#d8dee4', glass: pale,
-    trim: '#eef2f6', frame: '#8a949e', floor: 3.9, bay: 3.2,
-    shop: 'poi', top: '#a8b0b8'
+  const b = findBuilding('w617560918'); if (!b) return null;
+  const ring = ccw(b.ring), { c, ax, L, W } = b.obb;
+  const H = b.h || 230;
+  // stepped glass tower — closed roofs on each terrace
+  const tiers = [
+    { t: 0.00, h: H * 0.42, inset: 0.00 },
+    { t: 0.42, h: H * 0.28, inset: 0.06 },
+    { t: 0.70, h: H * 0.22, inset: 0.12 },
+    { t: 0.92, h: H * 0.08, inset: 0.18 },
+  ];
+  return obj(ring, H + 1, () => {
+    let s = '';
+    for (const tier of tiers) {
+      const z0 = H * tier.t, z1 = z0 + tier.h;
+      const r = ring.map(p => [
+        p[0] + (c[0] - p[0]) * tier.inset,
+        p[1] + (c[1] - p[1]) * tier.inset,
+      ]);
+      s += block(r, z0, z1, {
+        facade: 'glass', wall: SQUARE, glass: ['#a8b8c2', '#b8c6ce', '#9aadb8'],
+        frame: '#3a4550', floor: 3.6, bay: 2.4, mullion: 0.07, spandrel: 0.2,
+        top: '#5a6068', shop: 'none'
+      }).draw();
+      s += shape(atZ(r, z1), '#5a6068', .45);
+    }
+    return s;
   });
-  const midRing = insetRing(ring, 0.08);
-  const mid = block(midRing, baseH, midH, {
-    facade: 'office', wall: '#c5ced6', glass: pale,
-    trim: '#e8eef4', frame: '#8a949e', floor: 3.9, bay: 2.8,
-    shop: 'none', top: '#9aa4ae'
-  });
-  const shaftRing = insetRing(ring, 0.16);
-  const shaft = block(shaftRing, midH, H - 8, {
-    facade: 'office', wall: '#b8c2ca', glass: ['#b8c4ce', '#c8d2da', '#a8b6c0'],
-    trim: '#e4ebf0', frame: '#7a8690', floor: 4.0, bay: 2.7,
-    shop: 'none', top: '#8a949e'
-  });
-  const crownRing = insetRing(ring, 0.22);
-  return obj(ring, H + 2, () => planOrder([
-    { fp: ring, z1: baseH, svg: base.draw() },
-    { fp: midRing, z1: midH, svg: mid.draw() },
-    { fp: shaftRing, z1: H - 8, svg: shaft.draw() },
-    { fp: crownRing, z1: H + 1.5, svg: block(crownRing, H - 8, H + 1.5, {
-      facade: 'plain', wall: '#e8eef4', top: '#d0dae4', shop: 'none'
-    }).draw() },
-  ]));
 }
 
-function stepped(id, name, wall, podiumRatio = 0.22) {
+function stepped(id, name, wall, insetStep) {
   return {
     name,
     ids: [id],
     build() {
       const b = findBuilding(id); if (!b) return null;
-      const ring = ccw(b.ring), H = b.h || 60;
-      const pod = Math.max(8, Math.min(H * podiumRatio, 28));
-      const mid = Math.max(pod + 6, Math.min(H * 0.55, H - 10));
-      const podium = block(ring, 0, pod, {
-        facade: 'modern', wall, glass: ['#697387', '#a5afb9', '#738090'],
-        trim: '#d0d4d8', frame: '#3a4550', floor: 3.6, bay: 3.0, shop: 'poi', top: '#34343c'
+      const ring = ccw(b.ring), { c } = b.obb, H = b.h || 40;
+      const steps = 3;
+      return obj(ring, H + 1, () => {
+        let s = '';
+        for (let i = 0; i < steps; i++) {
+          const t = i / steps, z0 = H * t, z1 = H * ((i + 1) / steps);
+          const inset = insetStep * i;
+          const r = ring.map(p => [p[0] + (c[0] - p[0]) * inset, p[1] + (c[1] - p[1]) * inset]);
+          s += block(r, z0, z1, {
+            facade: 'office', wall, glass: ['#a8b8c2', '#b8c6ce'], frame: '#3a4550',
+            floor: 3.5, bay: 2.8, top: mix(wall, '#2a2e34', .35), shop: i ? 'none' : 'poi'
+          }).draw();
+          s += shape(atZ(r, z1), mix(wall, '#3a3e44', .4), .4);
+        }
+        return s;
       });
-      const bodyRing = insetRing(ring, 0.06);
-      const body = block(bodyRing, pod, mid, {
-        facade: 'office', wall: mix(wall, '#415573', 0.45), glass: ['#374b69', '#415573', '#556987'],
-        trim: '#b8c0c8', frame: '#2a323c', floor: 3.8, bay: 2.65, mullion: 0.07, spandrel: 0.24,
-        shop: 'none', top: '#34343c'
-      });
-      const topRing = insetRing(ring, 0.12);
-      const tower = block(topRing, mid, H, {
-        facade: 'office', wall: mix(wall, '#2d415f', 0.35), glass: ['#7a94a4','#8aa0ae','#9aafbc'],
-        trim: '#aeb6be', frame: '#232d41', floor: 3.9, bay: 2.5, mullion: 0.07, spandrel: 0.24,
-        shop: 'none', top: '#2a323c'
-      });
-      return obj(ring, H + 1, () => planOrder([
-        { fp: ring, z1: pod, svg: podium.draw() },
-        { fp: bodyRing, z1: mid, svg: body.draw() },
-        { fp: topRing, z1: H, svg: tower.draw() },
-      ]));
     }
   };
 }
 
 function magnet() {
-  const id = 'w116806281';
   return {
-    name: 'MAGNET SHIBUYA',
-    ids: [id],
+    name: 'MAGNET',
+    ids: ['w116806281'],
     build() {
-      const b = findBuilding(id); if (!b) return null;
-      const ring = ccw(b.ring), { c, ax, L, W } = b.obb, H = b.h || 34.2;
-      const body = block(ring, 0, H, {
-        facade: 'modern', wall: MAGNET, trim: '#f0e6dc', floor: 4.2, bay: 5.0, shop: 'poi', top: '#4a3030'
-      });
-      return obj(ring, H + 1, () => {
-        let s = body.draw();
+      const b = findBuilding('w116806281'); if (!b) return null;
+      const ring = ccw(b.ring), { c, ax, L, W } = b.obb, H = b.h || 34;
+      return obj(ring, H + 1.2, () => {
+        let s = block(ring, 0, H, {
+          facade: 'modern', wall: MAGNET, glass: ['#a8b8c2'], frame: '#2a3038',
+          floor: 3.4, bay: 3.0, top: '#3a2020', shop: 'poi'
+        }).draw();
+        s += shape(atZ(ring, H), '#4a3030', .45);
         const toC = [-c[0], -c[1]];
         const nx = [-ax[1], ax[0]];
-        const side = Math.sign(nx[0] * toC[0] + nx[1] * toC[1]) || 1;
+        const side = Math.sign(nx[0] * toC[0] + nx[1] * toC[1]) || -1;
         const faceDir = [nx[0] * side, nx[1] * side];
         const o = [c[0] + faceDir[0] * (W / 2 + 0.04), c[1] + faceDir[1] * (W / 2 + 0.04)];
         const P = (u, z) => [o[0] + ax[0] * u, o[1] + ax[1] * u, z];
         const half = L * 0.4;
         if (vis([faceDir[0], faceDir[1], 0])) {
           s += shape([P(-half, 6), P(half, 6), P(half, H - 3), P(-half, H - 3)], SCREEN, .28);
-          if (UPX < 0.55) {
-            const cols = ['#ff5a6a', '#5ad0ff', '#ffe066'];
-            for (let i = 0; i < 3; i++) {
-              const z0 = 8 + i * ((H - 12) / 3), z1 = z0 + (H - 12) / 3 - 0.4;
-              s += shape([P(-half + 0.4, z0), P(half - 0.4, z0), P(half - 0.4, z1), P(-half + 0.4, z1)],
-                SEASON.night ? cols[i] : mix(cols[i], '#2a3038', 0.5), .12);
-            }
-          }
         }
         return s;
       });

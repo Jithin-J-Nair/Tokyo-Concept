@@ -61,6 +61,10 @@ Companion script: `stitched/work/rulebook_check.py` (must exit 0).
 - **What happened:** Fast prep emitted `paths`/`walk` as bare rings and `rails` as raw polylines; kit expects `[[ring],…]` and `{kind,p}`. Also ~12 k buildings never finished first paint.
 - **Rule:** Match bak600 nesting. Cap drawable buildings (~2800: famous/tall/large/near-centre). Cap path polys. Smoke-render before claiming done.
 
+### A14. “Fidelity” at 2440 m via fast_prep (user caught: no roofs, bad 109, missing rails, roads under buildings)
+- **What happened:** Fast expand traded geometry quality for size. Road outer-rings without holes made overlap metrics lie; roofs looked missing; rails thin; 109 was a generic drum.
+- **Rule:** Prefer **stock `prep.py` ≤ ~700–800 m** for fidelity. Punch roads with building footprints (holes). Measure centroid-in-road with **holes respected**. Hand-build 109. Dark gravel flat roofs + parapet + rooftop blocks. Thicker rail + ballast. Never claim Google Photorealistic mesh parity.
+
 ---
 
 ## B. Mistakes / issues the user caught

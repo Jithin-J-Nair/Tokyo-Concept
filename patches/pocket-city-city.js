@@ -342,23 +342,29 @@ function pitchedRoof(b,st,wall,rise,kind,col){
     return s}).join('')+(st.ridgeCap!==false&&kind!=='pyramidal'?edge(C(-ridge,0,zR+.04),C(ridge,0,zR+.04),mix(roofC,'#3a3742',.4),Math.max(.12,(st.ridgeCap||.18))):'')};
 }
 function flatRoof(b,st,wall,col){
-  const r=b.ring,rim=b.cut?0:(st.parapet??.5);
+  const r=b.ring,rim=b.cut?0:(st.parapet??.75);
   const fixtures=[];
-  if(st.rooftop!=='none'&&b.area>120&&!b.cut){
+  const c=b.obb?b.obb.c:[r.reduce((s,p)=>s+p[0],0)/r.length,r.reduce((s,p)=>s+p[1],0)/r.length];
+  if(st.rooftop!=='none'&&b.area>40&&!b.cut){
+    // always one mechanical block near centre so roofs read from bird view (Google gravel lids)
+    const core=rect(c[0],c[1],Math.min(4.2,Math.sqrt(b.area)*.18),Math.min(3.2,Math.sqrt(b.area)*.14));
+    if(core.every(p=>inside(p,r)))fixtures.push({fp:core,draw:()=>shape(atZ(core,wall+.02),'#7a7872',.4)+shape(atZ(core,wall+1.4),'#cfcac2',.55)+shape(atZ(rect(c[0],c[1],Math.min(2.4,Math.sqrt(b.area)*.1),Math.min(1.6,Math.sqrt(b.area)*.08)),wall+1.7),'#8e9492',.4)});
     const xs=r.map(p=>p[0]),ys=r.map(p=>p[1]);
-    for(let x=Math.ceil(Math.min(...xs)/7)*7;x<Math.max(...xs);x+=7)for(let y=Math.ceil(Math.min(...ys)/9)*9;y<Math.max(...ys);y+=9){
-      if(rnd(x*3.1+y*9.7+hash(b.id))>.16)continue;const fp=rect(x,y,2.6,1.8);if(!fp.every(p=>inside(p,r)))continue;
-      fixtures.push({fp,draw:()=>peak(fp,wall,[x,y,wall+.01],'#c3c8c2')+shape(atZ(fp,wall+.75),'#d7dbd2',.45)+shape(atZ(rect(x,y,1.5,.8),wall+.82),'#9aa5a4',.3)});
+    for(let x=Math.ceil(Math.min(...xs)/6)*6;x<Math.max(...xs);x+=6)for(let y=Math.ceil(Math.min(...ys)/7)*7;y<Math.max(...ys);y+=7){
+      if(rnd(x*3.1+y*9.7+hash(b.id))>.5)continue;const fp=rect(x,y,2.8,1.9);if(!fp.every(p=>inside(p,r)))continue;
+      fixtures.push({fp,draw:()=>shape(atZ(fp,wall+.05),'#6e6c66',.35)+shape(atZ(fp,wall+1.05),'#c4c0b8',.45)});
     }
   }
   return ()=>{
-    const roofC=SEASON.snow?snowy(col,.85):col;let s=shape(atZ(r,wall),roofC,.8);
-    if(rim)for(let j=0;j<r.length;j++){const a=r[j],c=r[(j+1)%r.length];if(Math.hypot(c[0]-a[0],c[1]-a[1])<1)continue;
-      s+=shape([...atZ([a,c],wall),...atZ([c,a],wall+rim)],mix(pickOf(st.wall,b.id),'#a99d90',.25),.45)+edge([...a,wall+rim],[...c,wall+rim],'#efe6d2',.14)}
+    const roofC=SEASON.snow?snowy(col,.85):col;let s=shape(atZ(r,wall),roofC,.85);
+    // inset lid so flat roofs read as a plane, not a hollow wall top
+    const inset=r.map(p=>[p[0]+(c[0]-p[0])*.08,p[1]+(c[1]-p[1])*.08]);
+    if(inset.length>=3)s+=shape(atZ(inset,wall+.04),mix(roofC,'#2a2826',.12),.5);
+    if(rim)for(let j=0;j<r.length;j++){const a=r[j],q=r[(j+1)%r.length];if(Math.hypot(q[0]-a[0],q[1]-a[1])<1)continue;
+      s+=shape([...atZ([a,q],wall),...atZ([q,a],wall+rim)],mix(pickOf(st.wall,b.id),'#a99d90',.25),.45)+edge([...a,wall+rim],[...q,wall+rim],'#efe6d2',.14)}
     return s+fixtures.sort((p,q)=>depthOf([...p.fp[0],wall])-depthOf([...q.fp[0],wall])).map(x=>x.draw()).join('');
   };
 }
-
 /* ---------- helpers for hand-built landmarks (landmarks.js) ---------- */
 // a full style object for walls(): the city's defaults with your changes
 function makeStyle(o={}){return {facade:'plain',wall:['#eee2ca'],roofColour:['#c8c4b8'],roof:'flat',pitch:30,eaves:.45,levels:3,floor:LEVEL,shop:'none',parapet:.5,...(STYLES.default||{}),shop:'none',eave1:false,...o}}
@@ -741,11 +747,13 @@ function cityGround(){
   for(const t of SCENE.tactile||[]){const L=measuredLane({p:t.p,junctions:[]});for(let s=.15;s<L.len;s+=.55){const {p,d}=tAt(L,s);tenji+=stripeAt(p,d,.42,.55)}}
   if(tenji)g+=fill(tenji,PAL.tactile||'#e8c84a');
   for(const r of SCENE.rails||[]){
-    const subway=r.kind==='subway', offPair=subway?[-.55,.55]:[-.72,.72], col=subway?(PAL.subway||'#5a6a7a'):PAL.rail, sw=subway?.09:.12;
-    for(const off of offPair){const L=measuredLane({p:r.p,junctions:[]}),pts=[];for(let s=0;s<=L.len;s+=1){const {p,d}=tAt(L,s);pts.push([p[0]-d[1]*off,p[1]+d[0]*off,.02])}
+    const subway=r.kind==='subway', offPair=subway?[-.55,.55]:[-.85,.85], col=subway?(PAL.subway||'#5a6a7a'):(PAL.rail||'#3a3e44'), sw=subway?.11:.18;
+    // ballast bed under surface rail (Google Photorealistic brown/rust corridor cue)
+    if(!subway&&UPX<.85){const L=measuredLane({p:r.p,junctions:[]}),bed=[];for(let s=0;s<=L.len;s+=1.2){const {p,d}=tAt(L,s);bed.push([p[0],p[1],.01])}
+      if(bed.length>1)g+='<path d="'+pd(bed,false)+'" fill="none" stroke="'+(PAL.ballast||'#6a5a4e')+'" style="stroke-width:'+f(2.4)+';stroke-linecap:round"/>'}
+    for(const off of offPair){const L=measuredLane({p:r.p,junctions:[]}),pts=[];for(let s=0;s<=L.len;s+=1){const {p,d}=tAt(L,s);pts.push([p[0]-d[1]*off,p[1]+d[0]*off,.03])}
       if(pts.length>1)g+='<path d="'+pd(pts,false)+'" fill="none" stroke="'+col+'" style="stroke-width:'+f(sw)+'"/>'}
-    // sleeper ticks for surface rail (not subway)
-    if(!subway&&UPX<.8){const L=measuredLane({p:r.p,junctions:[]});for(let s=1;s<L.len;s+=2.4){const {p,d}=tAt(L,s);const a=[p[0]-d[1]*.85,p[1]+d[0]*.85,.025],b=[p[0]+d[1]*.85,p[1]-d[0]*.85,.025];g+=edge(a,b,mix(PAL.rail,'#4a4e54',.25),.07)}}
+    if(!subway&&UPX<.85){const L=measuredLane({p:r.p,junctions:[]});for(let s=1;s<L.len;s+=2.1){const {p,d}=tAt(L,s);const a=[p[0]-d[1]*1.05,p[1]+d[0]*1.05,.035],b=[p[0]+d[1]*1.05,p[1]-d[0]*1.05,.035];g+=edge(a,b,mix(col,'#2a2e34',.2),.11)}}
   }
   let sh='';
   for(const m of models)sh+=castShadow([...atZ(m.fp,0),...atZ(m.fp,Math.min(m.h,30))]);

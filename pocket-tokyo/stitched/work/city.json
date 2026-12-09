@@ -1,6 +1,6 @@
 {
   "name": "Pocket Tokyo",
-  "title": "Pocket Tokyo — Shibuya (expanded)",
+  "title": "Pocket Tokyo — Shibuya",
   "region": "Tokyo",
   "place": "Scramble and four sides, one map",
   "timezone": "Asia/Tokyo",
@@ -20,11 +20,12 @@
       ],
       "trim": "#f0ebe3",
       "roof": "flat",
-      "flatRoof": "#8a8680",
+      "flatRoof": "#6e6a64",
       "roofColour": [
-        "#8a8680",
+        "#5c5852",
+        "#6e6a64",
         "#7a7670",
-        "#9a9690"
+        "#4a4844"
       ],
       "eaves": 0.15,
       "levels": 6,
@@ -50,9 +51,49 @@
       "bay": 3.0,
       "balcony": "some",
       "rooftop": true,
-      "parapet": 0.5
+      "parapet": 0.75
     },
     "rules": [
+      {
+        "if": {
+          "maxLevels": 4,
+          "type": [
+            "house",
+            "residential",
+            "apartments",
+            "detached",
+            "semidetached_house"
+          ]
+        },
+        "set": {
+          "roof": "hipped",
+          "pitch": 18,
+          "roofColour": [
+            "#5a5550",
+            "#6a6560",
+            "#4e4a46"
+          ],
+          "roofTex": "kawara",
+          "eaves": 0.35,
+          "facade": "apartment",
+          "wall": [
+            "#e8e2d6",
+            "#ddd6c8",
+            "#d4cfc4"
+          ]
+        }
+      },
+      {
+        "if": {
+          "minLevels": 8
+        },
+        "set": {
+          "roof": "flat",
+          "flatRoof": "#5e5a54",
+          "parapet": 0.85,
+          "rooftop": true
+        }
+      },
       {
         "if": {
           "minLevels": 25
@@ -134,21 +175,14 @@
     },
     "w55895868": {
       "wall": [
-        "#a8a69f",
-        "#a8a69f"
+        "#c8ccd0",
+        "#b8bcc0"
       ],
-      "facade": "modern",
-      "glass": [
-        "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
-      ],
-      "frame": "#5a6570",
-      "flatRoof": "#8a8680",
-      "bay": 2.8,
+      "facade": "plain",
+      "flatRoof": "#9aa0a6",
       "levels": 10.5,
-      "balcony": "some",
-      "rooftop": true
+      "rooftop": true,
+      "shop": "none"
     },
     "w55896465": {
       "wall": [
@@ -8448,24 +8482,6 @@
       "balcony": "some",
       "rooftop": false
     },
-    "w137083600": {
-      "wall": [
-        "#bcae94",
-        "#bcae94"
-      ],
-      "facade": "modern",
-      "glass": [
-        "#a8b8c2",
-        "#b8c6ce",
-        "#9aadb8"
-      ],
-      "frame": "#5a6570",
-      "flatRoof": "#8a8680",
-      "bay": 3.0,
-      "levels": 4.4,
-      "balcony": false,
-      "rooftop": false
-    },
     "w138384845": {
       "wall": [
         "#5a5650",
@@ -11943,21 +11959,20 @@
   },
   "palette": {
     "ground": "#cfc8bc",
-    "road": "#5e5c5a",
+    "road": "#5a5856",
     "pavement": "#d9d2c6",
     "walk": "#d4cdc2",
     "grass": "#7a9e5c",
     "slab": "#b8b0a4",
-    "marking": "#f2ebe0",
+    "marking": "#f0e6d4",
     "kerb": "#c4bba8",
     "paving": "#c9c2b4",
     "water": "#7aafb8",
-    "rail": "#6a6e74",
+    "rail": "#3a3e44",
     "subway": "#5a6a7a",
     "tactile": "#e8c84a",
     "platform": "#aeb6bc",
-    "asphalt": "#5e5c5a",
-    "ink": "#2a2622"
+    "ballast": "#6a5a4e"
   },
   "paving": {
     "style": "tiles",
@@ -12035,27 +12050,7 @@
         "height": 8.5,
         "evergreen": true
       }
-    ],
-    "Street tree": {
-      "winter": "evergreen",
-      "colour": "#3d6b45",
-      "trunk": "#5a4030"
-    },
-    "Park tree": {
-      "winter": "evergreen",
-      "colour": "#3d6b45",
-      "trunk": "#5a4030"
-    },
-    "Woodland": {
-      "winter": "evergreen",
-      "colour": "#3d6b45",
-      "trunk": "#5a4030"
-    },
-    "Bank tree": {
-      "winter": "evergreen",
-      "colour": "#3d6b45",
-      "trunk": "#5a4030"
-    }
+    ]
   },
   "people": {
     "clothes": [
@@ -12220,7 +12215,7 @@
       "camera": {
         "yaw": -40,
         "pitch": 32,
-        "zoom": 1.35,
+        "zoom": 1.45,
         "x": 20,
         "y": -10,
         "z": 8
@@ -12300,11 +12295,11 @@
     },
     {
       "id": "bird",
-      "label": "Whole map (2.4 km)",
+      "label": "Whole map (700 m)",
       "camera": {
         "yaw": -40,
-        "pitch": 62,
-        "zoom": 0.18,
+        "pitch": 58,
+        "zoom": 0.55,
         "x": 0,
         "y": 0,
         "z": 80
@@ -12343,7 +12338,7 @@
     {
       "name": "Buildings",
       "source": "OpenStreetMap",
-      "count": "2800",
+      "count": "881",
       "icon": "buildings",
       "camera": {
         "yaw": -40,
@@ -12371,8 +12366,20 @@
   ],
   "notes": [
     {
-      "title": "Expand + rulebook",
-      "text": "Plot expanded to 2440.0 m (4 tiles each side @ 230 m). Roads differenced from buildings; glass/cafe/bollard/marking caps; evergreen trees. See RULEBOOK.md."
+      "title": "Fidelity fix",
+      "text": "Stock prep @ 700 m; roads differenced from footprints; gravel flat roofs + parapets; darker rails; hand-built 109. Skills: pocket-city, find-skills → vercel-react-best-practices / threejs-performance (scroll), karpathy-guidelines.",
+      "source": "OpenStreetMap + Google Photorealistic bake tiles (r007_c005)",
+      "url": "https://www.openstreetmap.org",
+      "links": [
+        {
+          "label": "OpenStreetMap",
+          "url": "https://www.openstreetmap.org"
+        },
+        {
+          "label": "Skills.sh find-skills",
+          "url": "https://skills.sh/"
+        }
+      ]
     },
     {
       "title": "Illustration cleanup",
