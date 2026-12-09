@@ -4,7 +4,7 @@ Google Photorealistic 3D explorer for Shibuya, a **Small SF–style bake pipelin
 
 ## Pocket Tokyo — stitched Shibuya (~600 m)
 
-One continuous Pocket City map covering the scramble plus Parco / MAGNET / Fukuras / Dōgenzaka (the old five 200 m tiles, stitched). Pan and zoom like Small SF; drawn live from OpenStreetMap.
+One continuous Pocket City map covering the scramble plus Parco / MAGNET / Fukuras / Dōgenzaka. Light `index.html` shell loads `map.html`. Landmark massing checked against Google Photorealistic captures (MAP) + OSM.
 
 ```bash
 python3 -m http.server 3847 --bind 127.0.0.1 -d pocket-tokyo
@@ -12,6 +12,10 @@ python3 -m http.server 3847 --bind 127.0.0.1 -d pocket-tokyo
 ```
 
 Sources: `pocket-tokyo/stitched/work/`. Older per-tile builds remain under `pocket-tokyo/tiles/` for expansion.
+
+### Three.js explorer (Google mesh)
+
+`src/components/tokyo/` uses device-aware tile budgets from **threejs-game-skills** (`tilesPerf.ts`): coarse→detail `errorTarget`, capped DPR, ACES tone mapping, load veil. Skills live under `.agents/skills/` and `~/.cursor/skills/`.
 
 ## Live 3D app
 

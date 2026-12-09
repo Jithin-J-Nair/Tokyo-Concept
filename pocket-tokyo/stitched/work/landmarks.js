@@ -1,94 +1,191 @@
-/* Pocket Tokyo stitched landmarks — OSM footprints, photo-guided massing. */
-const ONE09 = 'w55895868', QFRONT = 'w136691386';
-const SILVER = '#c8ccd2', SILVER_DK = '#9aa0a8', RED109 = '#c8102e', GLASS = '#9eb0c0', SCREEN = '#1e242c';
+/* Pocket Tokyo landmarks — OSM footprints + Google Photorealistic / published form.
+   109: cylindrical silver mall (1979). Q-FRONT: glass box + scramble media wall.
+   Scramble Square East: soft low base → hard glass shaft → Sky crown (Nikken / Kuma).
+   Parco / Fukuras / MAGNET / Toei: stepped massing from OSM height + photo proportions. */
 
-function face4(q, col, ink = .5) {
+const ONE09 = 'w55895868', QFRONT = 'w136691386';
+const SILVER = '#c8ccd2', SILVER_DK = '#9aa0a8', RED109 = '#c8102e';
+const GLASS = '#a8b8c6', GLASS_LT = '#c5d0da', SCREEN = '#1a222c';
+const PARCO = '#b7c0c8', MAGNET = '#b84a3c', FUKURAS = '#9eacb8', TOEI = '#d2cbc0';
+
+function face4(q, col, ink = .45) {
   const n = vNewell(q);
   return vis(n) ? shape(q, tone(n, soft(col)), ink) : '';
+}
+
+function insetRing(ring, t) {
+  const c = avg(ring.map(p => [...p, 0])).slice(0, 2);
+  return ring.map(p => [p[0] + (c[0] - p[0]) * t, p[1] + (c[1] - p[1]) * t]);
+}
+
+function radiusOf(ring, c) {
+  let s = 0;
+  for (const p of ring) s += Math.hypot(p[0] - c[0], p[1] - c[1]);
+  return s / ring.length;
 }
 
 function shibuya109() {
   const b = findBuilding(ONE09); if (!b) return null;
   const ring = ccw(b.ring), { c } = b.obb;
-  const R = 18.5, WALL = b.h || 33.6, FLOORS = 8, floorH = WALL / FLOORS;
-  const drum = (r, n = 28) => polygon(c[0], c[1], r, n);
-  const draw = () => {
-    let s = block(ring, 0, 1.2, { facade: 'plain', wall: SILVER_DK, top: SILVER, shop: 'none' }).draw();
+  const R = Math.min(radiusOf(ring, c) * 0.92, Math.min(b.obb.L, b.obb.W) * 0.48);
+  const WALL = b.h || 33.6, FLOORS = 8, floorH = WALL / FLOORS;
+  const drum = (r, n = 32) => polygon(c[0], c[1], r, n);
+  return obj(ring, WALL + 1.2, () => {
+    let s = block(ring, 0, 1.15, { facade: 'plain', wall: SILVER_DK, top: SILVER, shop: 'none' }).draw();
     for (let i = 0; i < FLOORS; i++) {
-      const z0 = 1.2 + i * floorH, z1 = z0 + floorH - 0.15, r = R - i * 0.15;
+      const z0 = 1.15 + i * floorH, z1 = z0 + floorH - 0.12;
+      const r = R * (1 - i * 0.012);
       const bot = drum(r);
       for (let k = 0; k < bot.length; k++) {
         const a = bot[k], q = bot[(k + 1) % bot.length];
-        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], i % 2 ? SILVER : '#d4d8de', .35);
+        const col = i % 2 ? SILVER : '#d5dae0';
+        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], col, .3);
       }
-      s += shape(atZ(drum(r), z1), mix(SILVER, '#ffffff', .08), .3);
+      s += shape(atZ(drum(r), z1), mix(SILVER, '#fff', .1), .25);
+      if (UPX < 0.5) {
+        for (let k = 0; k < bot.length; k += 2) {
+          const a = bot[k], q = bot[(k + 1) % bot.length];
+          const m0 = z0 + floorH * 0.3, m1 = z0 + floorH * 0.7;
+          s += face4([[a[0], a[1], m0], [q[0], q[1], m0], [q[0], q[1], m1], [a[0], a[1], m1]], '#55626e', .15);
+        }
+      }
     }
-    const crownZ = WALL + 0.4;
-    s += shape(atZ(drum(R - 1.2), WALL), SILVER_DK, .4);
-    for (let k = 0; k < 28; k++) {
-      const a = drum(R - 1.0)[k], q = drum(R - 1.0)[(k + 1) % 28];
-      s += face4([[a[0], a[1], WALL], [q[0], q[1], WALL], [q[0], q[1], crownZ], [a[0], a[1], crownZ]], SILVER_DK, .3);
+    const crown = WALL + 0.55;
+    s += shape(atZ(drum(R * 0.94), WALL), SILVER_DK, .35);
+    for (let k = 0; k < 32; k++) {
+      const a = drum(R * 0.96)[k], q = drum(R * 0.96)[(k + 1) % 32];
+      s += face4([[a[0], a[1], WALL], [q[0], q[1], WALL], [q[0], q[1], crown], [a[0], a[1], crown]], SILVER_DK, .28);
     }
-    s += shape(atZ(drum(R - 1.0), crownZ), mix(SILVER, '#fff', .12), .35);
-    const nx = [0.86, -0.51], ny = [0.51, 0.86];
-    const fx = c[0] + nx[0] * (R - 0.2), fy = c[1] + nx[1] * (R - 0.2);
-    const hw = 4.2, zSign0 = WALL - 6.5, zSign1 = WALL - 2.2;
+    s += shape(atZ(drum(R * 0.96), crown), mix(SILVER, '#fff', .14), .3);
+    // red 109 fascia toward scramble (plot centre)
+    const toC = [-c[0], -c[1]], len = Math.hypot(toC[0], toC[1]) || 1;
+    const nx = [toC[0] / len, toC[1] / len], ny = [-nx[1], nx[0]];
+    const fx = c[0] + nx[0] * (R - 0.15), fy = c[1] + nx[1] * (R - 0.15);
     const P = (v, z) => [fx + ny[0] * v, fy + ny[1] * v, z];
+    const z0 = WALL - 6.2, z1 = WALL - 2.1, hw = 4.0;
     if (vis([nx[0], nx[1], 0])) {
-      s += shape([P(-hw, zSign0), P(hw, zSign0), P(hw, zSign1), P(-hw, zSign1)], RED109, .4);
+      s += shape([P(-hw, z0), P(hw, z0), P(hw, z1), P(-hw, z1)], RED109, .4);
     }
     return s;
-  };
-  return obj(ring, WALL + 1, draw);
+  });
 }
 
 function qFront() {
   const b = findBuilding(QFRONT); if (!b) return null;
   const ring = ccw(b.ring), { c, ax, L, W } = b.obb, WALL = b.h || 45.9;
-  const body = block(ring, 0, WALL, { facade: 'glass', wall: GLASS, trim: '#dfe6ec', floor: 5.7, bay: 4.2, shop: 'poi', top: '#6f7882' });
-  const draw = () => {
+  const body = block(ring, 0, WALL, {
+    facade: 'glass', wall: GLASS, trim: '#e4ebf0', floor: 5.7, bay: 4.0, shop: 'poi', top: '#65707a'
+  });
+  return obj(ring, WALL + 1, () => {
     let s = body.draw();
-    const nx = [-ax[1], ax[0]], side = -Math.sign(c[0] || 1);
+    // media wall faces scramble / plot centre
+    const toC = [-c[0], -c[1]];
+    const nx = [-ax[1], ax[0]];
+    const side = Math.sign(nx[0] * toC[0] + nx[1] * toC[1]) || -1;
     const faceDir = [nx[0] * side, nx[1] * side];
-    const o = [c[0] + faceDir[0] * (W / 2 + 0.06), c[1] + faceDir[1] * (W / 2 + 0.06)];
+    const o = [c[0] + faceDir[0] * (W / 2 + 0.05), c[1] + faceDir[1] * (W / 2 + 0.05)];
     const P = (u, z) => [o[0] + ax[0] * u, o[1] + ax[1] * u, z];
-    const half = L * 0.42;
+    const half = L * 0.44;
     if (vis([faceDir[0], faceDir[1], 0])) {
-      s += shape([P(-half, 8), P(half, 8), P(half, WALL - 4), P(-half, WALL - 4)], SCREEN, .35);
-      if (UPX < 0.55 && SEASON.night) {
-        for (let row = 0; row < 6; row++) for (let col = 0; col < 5; col++) {
-          const u0 = -half + 0.4 + col * (2 * half - 0.8) / 5;
-          const u1 = u0 + (2 * half - 0.8) / 5 - 0.25;
-          const z0 = 9 + row * (WALL - 14) / 6, z1 = z0 + (WALL - 14) / 6 - 0.35;
-          s += shape([P(u0, z0), P(u1, z0), P(u1, z1), P(u0, z1)], '#6ec8ff', .15);
+      s += shape([P(-half, 7.5), P(half, 7.5), P(half, WALL - 3.5), P(-half, WALL - 3.5)], SCREEN, .32);
+      if (UPX < 0.55) {
+        const lit = SEASON.night ? '#5ec4ff' : '#2e3944';
+        for (let row = 0; row < 7; row++) for (let col = 0; col < 5; col++) {
+          const u0 = -half + 0.35 + col * (2 * half - 0.7) / 5;
+          const u1 = u0 + (2 * half - 0.7) / 5 - 0.22;
+          const z0 = 8.2 + row * (WALL - 13) / 7;
+          const z1 = z0 + (WALL - 13) / 7 - 0.3;
+          s += shape([P(u0, z0), P(u1, z0), P(u1, z1), P(u0, z1)], lit, .12);
         }
       }
     }
     return s;
-  };
-  return obj(ring, WALL + 1, draw);
+  });
 }
 
-function mass(id, name, style) {
+/** Soft podium + inset shaft + crown — Scramble Square East reading */
+function scrambleSquare() {
+  const id = 'w617560918';
+  const b = findBuilding(id); if (!b) return null;
+  const ring = ccw(b.ring), H = b.h || 229.7;
+  const baseH = Math.min(42, H * 0.18);
+  const midH = Math.min(78, H * 0.34);
+  const base = block(ring, 0, baseH, {
+    facade: 'glass', wall: GLASS_LT, trim: '#eef3f6', floor: 4.6, bay: 5.2, shop: 'poi', top: '#7a858f'
+  });
+  const midRing = insetRing(ring, 0.08);
+  const mid = block(midRing, baseH, midH, {
+    facade: 'glass', wall: GLASS, trim: '#dce5ec', floor: 4.5, bay: 4.8, shop: 'none', top: '#6a747e'
+  });
+  const shaftRing = insetRing(ring, 0.16);
+  const shaft = block(shaftRing, midH, H - 8, {
+    facade: 'glass', wall: '#b7c4cf', trim: '#e8eef3', floor: 4.7, bay: 4.4, shop: 'none', top: '#5a646e'
+  });
+  const crownRing = insetRing(ring, 0.22);
+  return obj(ring, H + 2, () => planOrder([
+    { fp: ring, z1: baseH, svg: base.draw() },
+    { fp: midRing, z1: midH, svg: mid.draw() },
+    { fp: shaftRing, z1: H - 8, svg: shaft.draw() },
+    { fp: crownRing, z1: H + 1.5, svg: block(crownRing, H - 8, H + 1.5, {
+      facade: 'plain', wall: '#dfe6ec', top: '#cfd8e0', shop: 'none'
+    }).draw() },
+  ]));
+}
+
+function stepped(id, name, wall, podiumRatio = 0.22) {
   return {
     name,
     ids: [id],
     build() {
       const b = findBuilding(id); if (!b) return null;
-      const ring = ccw(b.ring), H = b.h || style.h || 40;
-      const body = block(ring, 0, H, {
-        facade: style.facade || 'glass',
-        wall: style.wall || '#b8c0c8',
-        trim: '#f4efe3',
-        floor: style.floor || Math.max(3.2, H / Math.max(8, b.lv || 12)),
-        bay: style.bay || 4.5,
-        shop: style.shop || 'none',
-        top: style.top || '#6f7882'
+      const ring = ccw(b.ring), H = b.h || 60;
+      const pod = Math.max(8, Math.min(H * podiumRatio, 28));
+      const mid = Math.max(pod + 6, Math.min(H * 0.55, H - 10));
+      const podium = block(ring, 0, pod, {
+        facade: 'modern', wall, trim: '#f2eee6', floor: 3.8, bay: 4.4, shop: 'poi', top: '#6f7882'
       });
-      const crown = Math.min(4, Math.max(1.2, H * 0.03));
-      return obj(ring, H + crown, () => body.draw() + block(ring, H, H + crown, {
-        facade: 'plain', wall: style.top || '#6f7882', top: '#5a6168', shop: 'none'
-      }).draw());
+      const bodyRing = insetRing(ring, 0.06);
+      const body = block(bodyRing, pod, mid, {
+        facade: 'glass', wall: mix(wall, '#c8d2da', 0.35), trim: '#e8eef2', floor: 4.0, bay: 4.2, shop: 'none', top: '#65707a'
+      });
+      const topRing = insetRing(ring, 0.12);
+      const tower = block(topRing, mid, H, {
+        facade: 'glass', wall: mix(wall, '#aeb8c2', 0.2), trim: '#e4ebf0', floor: 4.1, bay: 4.0, shop: 'none', top: '#555e66'
+      });
+      return obj(ring, H + 1, () => planOrder([
+        { fp: ring, z1: pod, svg: podium.draw() },
+        { fp: bodyRing, z1: mid, svg: body.draw() },
+        { fp: topRing, z1: H, svg: tower.draw() },
+      ]));
+    }
+  };
+}
+
+function magnet() {
+  const id = 'w116806281';
+  return {
+    name: 'MAGNET SHIBUYA',
+    ids: [id],
+    build() {
+      const b = findBuilding(id); if (!b) return null;
+      const ring = ccw(b.ring), { c, ax, L, W } = b.obb, H = b.h || 34.2;
+      const body = block(ring, 0, H, {
+        facade: 'modern', wall: MAGNET, trim: '#f0e6dc', floor: 4.2, bay: 5.0, shop: 'poi', top: '#5a4540'
+      });
+      return obj(ring, H + 1, () => {
+        let s = body.draw();
+        const toC = [-c[0], -c[1]];
+        const nx = [-ax[1], ax[0]];
+        const side = Math.sign(nx[0] * toC[0] + nx[1] * toC[1]) || 1;
+        const faceDir = [nx[0] * side, nx[1] * side];
+        const o = [c[0] + faceDir[0] * (W / 2 + 0.04), c[1] + faceDir[1] * (W / 2 + 0.04)];
+        const P = (u, z) => [o[0] + ax[0] * u, o[1] + ax[1] * u, z];
+        const half = L * 0.4;
+        if (vis([faceDir[0], faceDir[1], 0])) {
+          s += shape([P(-half, 6), P(half, 6), P(half, H - 3), P(-half, H - 3)], SCREEN, .3);
+        }
+        return s;
+      });
     }
   };
 }
@@ -96,10 +193,10 @@ function mass(id, name, style) {
 const LANDMARKS = [
   { name: 'Shibuya 109', ids: [ONE09], build: shibuya109 },
   { name: 'Q-FRONT', ids: [QFRONT], build: qFront },
-  mass('w451564412', 'Shibuya Parco', { facade: 'glass', wall: '#b0bac4', h: 99.9, floor: 4.5 }),
-  mass('w116806281', 'MAGNET SHIBUYA', { facade: 'modern', wall: '#c45c4a', h: 34.2, shop: 'poi', floor: 4.2 }),
-  mass('w120105804', 'Shibuya Toei Plaza', { facade: 'modern', wall: '#d6d0c4', h: 47.5, shop: 'poi' }),
-  mass('w55588118', 'Shibuya Fukuras', { facade: 'glass', wall: '#a8b4c0', h: 103.96, floor: 4.2 }),
-  mass('w617560918', 'Shibuya Scramble Square', { facade: 'glass', wall: '#c5cdd6', h: 229.7, floor: 4.8, top: '#4a5158' }),
-  mass('w136608990', 'Meikyoku Kissa Lion', { facade: 'painted', wall: '#e8dcc8', h: 9.4, shop: 'poi', floor: 3.2, top: '#8a8680' }),
+  { name: 'Shibuya Scramble Square', ids: ['w617560918'], build: scrambleSquare },
+  stepped('w451564412', 'Shibuya Parco', PARCO, 0.2),
+  stepped('w55588118', 'Shibuya Fukuras', FUKURAS, 0.18),
+  magnet(),
+  stepped('w120105804', 'Shibuya Toei Plaza', TOEI, 0.25),
+  stepped('w136608990', 'Meikyoku Kissa Lion', '#e8dcc8', 0.35),
 ];

@@ -16,6 +16,7 @@ import {
 } from "3d-tiles-renderer";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { ORIGIN } from "@/lib/tokyo";
+import { detectTilesPerfBudget } from "@/lib/tilesPerf";
 
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath(
@@ -23,26 +24,31 @@ dracoLoader.setDecoderPath(
 );
 
 let queuesTuned = false;
-function tuneQueues() {
+function tuneQueues(budget: ReturnType<typeof detectTilesPerfBudget>) {
   if (queuesTuned) return;
   queuesTuned = true;
-  DEFAULT_LRU_CACHE.minBytesSize = 3e8;
-  DEFAULT_LRU_CACHE.maxBytesSize = 1e9;
-  DEFAULT_DOWNLOAD_QUEUE.maxJobsPerOrigin = 40;
-  DEFAULT_PARSE_QUEUE.maxJobs = 10;
+  // Prefer first-paint over filling a huge cache — technical-art texture budget
+  DEFAULT_LRU_CACHE.minBytesSize = budget.cacheMinBytes;
+  DEFAULT_LRU_CACHE.maxBytesSize = budget.cacheMaxBytes;
+  DEFAULT_DOWNLOAD_QUEUE.maxJobsPerOrigin = budget.downloadJobs;
+  DEFAULT_PARSE_QUEUE.maxJobs = budget.parseJobs;
 }
 
 type GoogleCityProps = {
   onStatus?: (msg: string | null) => void;
+  onLoadProgress?: (phase: "auth" | "coarse" | "detail" | "ready") => void;
 };
 
-export function GoogleCity({ onStatus }: GoogleCityProps) {
+export function GoogleCity({ onStatus, onLoadProgress }: GoogleCityProps) {
   const [apiToken, setApiToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const budget = useMemo(() => detectTilesPerfBudget(), []);
+  const [errorTarget, setErrorTarget] = useState(budget.initialErrorTarget);
 
   useEffect(() => {
-    tuneQueues();
+    tuneQueues(budget);
     let cancelled = false;
+    onLoadProgress?.("auth");
     fetch("/api/google-maps-key")
       .then(async (res) => {
         const data = await res.json();
@@ -57,6 +63,7 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
         if (!cancelled) {
           setApiToken(data.key);
           onStatus?.(null);
+          onLoadProgress?.("coarse");
         }
       })
       .catch((err: Error) => {
@@ -68,7 +75,18 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
     return () => {
       cancelled = true;
     };
-  }, [onStatus]);
+  }, [budget, onStatus, onLoadProgress]);
+
+  // Coarse tiles first, then sharpen — faster perceived load
+  useEffect(() => {
+    if (!apiToken) return;
+    const t = window.setTimeout(() => {
+      setErrorTarget(budget.detailErrorTarget);
+      onLoadProgress?.("detail");
+      window.setTimeout(() => onLoadProgress?.("ready"), budget.settleMs);
+    }, budget.settleMs);
+    return () => window.clearTimeout(t);
+  }, [apiToken, budget, onLoadProgress]);
 
   const reorientArgs = useMemo(
     () => [
@@ -102,7 +120,7 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
   if (!googleArgs) return null;
 
   return (
-    <TilesRenderer errorTarget={6}>
+    <TilesRenderer errorTarget={errorTarget}>
       <TilesPlugin plugin={GoogleCloudAuthPlugin} args={googleArgs} />
       <TilesPlugin plugin={ReorientationPlugin} args={reorientArgs} />
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />

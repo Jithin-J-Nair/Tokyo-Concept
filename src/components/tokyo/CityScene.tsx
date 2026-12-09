@@ -12,6 +12,7 @@ type CitySceneProps = {
   resetNonce: number;
   onSelectLandmark: (id: string) => void;
   onMapsStatus: (msg: string | null) => void;
+  onLoadProgress?: (phase: "auth" | "coarse" | "detail" | "ready") => void;
 };
 
 export function CityScene({
@@ -20,12 +21,18 @@ export function CityScene({
   resetNonce,
   onSelectLandmark,
   onMapsStatus,
+  onLoadProgress,
 }: CitySceneProps) {
   const theme = THEMES[mode];
   const night = mode === "night";
   const fogArgs = useMemo(
-    () => [theme.fog, 2800, 9000] as [string, number, number],
-    [theme.fog],
+    () =>
+      [
+        theme.fog,
+        night ? 2200 : 3200,
+        night ? 7200 : 11000,
+      ] as [string, number, number],
+    [theme.fog, night],
   );
 
   return (
@@ -33,6 +40,7 @@ export function CityScene({
       <color attach="background" args={[theme.background]} />
       <fog attach="fog" args={fogArgs} />
 
+      {/* Material-role lighting kit (graphics-builder): ambient fill + key + cool bounce */}
       <ambientLight
         intensity={theme.ambientIntensity}
         color={theme.ambient}
@@ -42,8 +50,17 @@ export function CityScene({
         intensity={theme.sunIntensity}
         color={theme.sun}
       />
+      <directionalLight
+        position={
+          night
+            ? ([180, 120, -220] as [number, number, number])
+            : ([-260, 180, -140] as [number, number, number])
+        }
+        intensity={night ? 0.18 : 0.22}
+        color={night ? "#7ea0ff" : "#dfe9f4"}
+      />
       <hemisphereLight
-        intensity={night ? 0.3 : 0.5}
+        intensity={night ? 0.28 : 0.42}
         color={night ? "#6e86b8" : "#f7f1e6"}
         groundColor={theme.groundHint}
       />
@@ -51,7 +68,7 @@ export function CityScene({
       <IsometricControls focusId={focusId} resetNonce={resetNonce} />
 
       <Suspense fallback={null}>
-        <GoogleCity onStatus={onMapsStatus} />
+        <GoogleCity onStatus={onMapsStatus} onLoadProgress={onLoadProgress} />
         <LandmarkMarkers
           activeId={focusId}
           onSelect={onSelectLandmark}

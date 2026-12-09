@@ -42,6 +42,71 @@ body {
   touch-action: none;
 }
 
+.load-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, rgba(185, 200, 214, 0.92), rgba(232, 220, 200, 0.88));
+  pointer-events: none;
+}
+
+.load-card {
+  min-width: min(18rem, 86vw);
+  padding: 1.1rem 1.25rem 1.2rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+}
+
+.load-brand {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.load-copy {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.load-bar {
+  margin: 0.9rem auto 0;
+  width: 9.5rem;
+  height: 3px;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--line) 80%, transparent);
+  overflow: hidden;
+}
+
+.load-bar::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  border-radius: inherit;
+  background: var(--accent, #bc002d);
+  animation: load-slide 1.05s ease-in-out infinite;
+}
+
+.load-bar[data-phase="detail"]::after {
+  width: 70%;
+}
+
+@keyframes load-slide {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
 .ui-layer {
   pointer-events: none;
   position: absolute;

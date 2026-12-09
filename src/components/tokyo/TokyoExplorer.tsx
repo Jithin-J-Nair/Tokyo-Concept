@@ -1,22 +1,38 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Canvas } from "@react-three/fiber";
+import {
+  ACESFilmicToneMapping,
+  SRGBColorSpace,
+} from "three";
 import gsap from "gsap";
 import { CityScene } from "./CityScene";
 import { ExplorerUI } from "./ExplorerUI";
 import { captureMapFrame } from "@/lib/captureCanvas";
+import { detectTilesPerfBudget } from "@/lib/tilesPerf";
 import type { DayMode } from "@/lib/theme";
+
+type LoadPhase = "auth" | "coarse" | "detail" | "ready";
+
+const LOAD_LABEL: Record<LoadPhase, string> = {
+  auth: "Connecting to Google Photorealistic…",
+  coarse: "Streaming city mesh…",
+  detail: "Refining building detail…",
+  ready: "",
+};
 
 export function TokyoExplorer() {
   const [mode, setMode] = useState<DayMode>("day");
   const [focusId, setFocusId] = useState<string | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
   const [mapsError, setMapsError] = useState<string | null>(null);
+  const [loadPhase, setLoadPhase] = useState<LoadPhase>("auth");
   const [arenaReady, setArenaReady] = useState(false);
   const [paintBusy, setPaintBusy] = useState(false);
   const [paintError, setPaintError] = useState<string | null>(null);
   const [paintedUrl, setPaintedUrl] = useState<string | null>(null);
+  const budget = useMemo(() => detectTilesPerfBudget(), []);
 
   useEffect(() => {
     let cancelled = false;
@@ -75,20 +91,25 @@ export function TokyoExplorer() {
     }
   }, []);
 
+  const loading = !mapsError && loadPhase !== "ready";
+
   return (
     <div className="explorer-shell">
       <Canvas
         orthographic
-        dpr={[1, 1.5]}
+        dpr={budget.dpr}
         gl={{
-          antialias: true,
+          antialias: !budget.mobile,
           powerPreference: "high-performance",
           stencil: false,
           preserveDrawingBuffer: true,
         }}
-        performance={{ min: 0.5 }}
+        performance={{ min: budget.mobile ? 0.35 : 0.5 }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#c5d4e0");
+          gl.setClearColor("#b9c8d6");
+          gl.outputColorSpace = SRGBColorSpace;
+          gl.toneMapping = ACESFilmicToneMapping;
+          gl.toneMappingExposure = mode === "night" ? 0.85 : 1.05;
         }}
       >
         <CityScene
@@ -97,8 +118,19 @@ export function TokyoExplorer() {
           resetNonce={resetNonce}
           onSelectLandmark={setFocusId}
           onMapsStatus={setMapsError}
+          onLoadProgress={setLoadPhase}
         />
       </Canvas>
+
+      {loading ? (
+        <div className="load-veil" role="status" aria-live="polite">
+          <div className="load-card">
+            <p className="load-brand">Small Tokyo</p>
+            <p className="load-copy">{LOAD_LABEL[loadPhase]}</p>
+            <div className="load-bar" data-phase={loadPhase} />
+          </div>
+        </div>
+      ) : null}
 
       {paintedUrl ? (
         <div className="paint-overlay" role="img" aria-label="Illustrated Shibuya">

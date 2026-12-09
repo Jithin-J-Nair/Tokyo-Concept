@@ -35,10 +35,11 @@ let queuesTuned = false;
 function tuneQueues() {
   if (queuesTuned) return;
   queuesTuned = true;
-  DEFAULT_LRU_CACHE.minBytesSize = 3e8;
-  DEFAULT_LRU_CACHE.maxBytesSize = 1e9;
-  DEFAULT_DOWNLOAD_QUEUE.maxJobsPerOrigin = 40;
-  DEFAULT_PARSE_QUEUE.maxJobs = 10;
+  // Bake needs fidelity over first-paint; still cap jobs to avoid parse storms
+  DEFAULT_LRU_CACHE.minBytesSize = 2e8;
+  DEFAULT_LRU_CACHE.maxBytesSize = 8e8;
+  DEFAULT_DOWNLOAD_QUEUE.maxJobsPerOrigin = 20;
+  DEFAULT_PARSE_QUEUE.maxJobs = 6;
 }
 
 function CameraRig({ col, row }: { col: number; row: number }) {
