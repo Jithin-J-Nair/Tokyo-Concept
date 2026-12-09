@@ -48,8 +48,10 @@ export function GoogleCity({ onStatus }: GoogleCityProps) {
         const data = await res.json();
         if (!res.ok || !data.key) {
           throw new Error(
-            data.error ||
-              "Missing MAP key. Enable Map Tiles API on that key.",
+            data.error === "forbidden"
+              ? "Map locked (BAKE_SECRET mode). Explorer is off while Public bake is active."
+              : data.error ||
+                  "Missing MAP key. Enable Map Tiles API on that key.",
           );
         }
         if (!cancelled) {

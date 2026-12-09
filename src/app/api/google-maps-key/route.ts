@@ -1,14 +1,30 @@
 import { NextResponse } from "next/server";
 
 /**
- * Same-origin only Maps key for Photorealistic 3D Tiles.
- * Rejects missing Sec-Fetch-Site and "none" (direct URL / curl).
- * Restrict the key by HTTP referrer in Google Cloud Console.
+ * Photorealistic tiles need a browser token.
+ *
+ * If BAKE_SECRET is set (Public / production capture mode):
+ *   key is ONLY returned when x-bake-secret (or ?secret=) matches.
+ *   Normal visitors and DevTools on `/` cannot obtain it.
+ *
+ * If BAKE_SECRET is unset (local private explorer):
+ *   same-origin only (no direct URL / curl).
  */
 export async function GET(request: Request) {
-  const site = request.headers.get("sec-fetch-site");
-  if (site !== "same-origin") {
-    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  const bakeSecret = process.env.BAKE_SECRET || "";
+  const url = new URL(request.url);
+  const provided =
+    request.headers.get("x-bake-secret") || url.searchParams.get("secret") || "";
+
+  if (bakeSecret) {
+    if (provided !== bakeSecret) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
+  } else {
+    const site = request.headers.get("sec-fetch-site");
+    if (site !== "same-origin") {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
   }
 
   const key = process.env.MAP || process.env.GOOGLE_MAPS_API_KEY || "";

@@ -200,7 +200,11 @@ export function BakeScene() {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__BAKE_FAILED__ = null;
 
-    fetch("/api/google-maps-key")
+    const secret =
+      new URLSearchParams(window.location.search).get("secret") || "";
+    fetch("/api/google-maps-key", {
+      headers: secret ? { "x-bake-secret": secret } : {},
+    })
       .then(async (res) => {
         const data = await res.json();
         if (!res.ok || !data.key) {
