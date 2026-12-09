@@ -5,8 +5,8 @@
 const ONE09 = 'w55895868', QFRONT = 'w136691386';
 /* Colours from Google Photorealistic bake (r6–r8/c5–c6): dark steel glass, cool silver. */
 const SILVER = '#c6c6c6', SILVER_DK = '#9aa3ae', RED109 = '#c8102e';
-const QGLASS = '#374b69', SCREEN = '#121820';
-const SQUARE = '#415573', PARCO = '#bababa', MAGNET = '#c24a3c', FUKURAS = '#4b5f7d';
+const QGLASS = '#8aa0ae', SCREEN = '#121820';
+const SQUARE = '#9aafbc', PARCO = '#bababa', MAGNET = '#c24a3c', FUKURAS = '#4b5f7d';
 
 function face4(q, col, ink = .4) {
   const n = vNewell(q);
@@ -78,8 +78,8 @@ function qFront() {
   const b = findBuilding(QFRONT); if (!b) return null;
   const ring = ccw(b.ring), { c, ax, L, W } = b.obb, WALL = b.h || 45.9;
   const body = block(ring, 0, WALL, {
-    facade: 'glass', wall: QGLASS, glass: ['#374b69', '#2d415f', '#415573'],
-    trim: '#c8d0d8', frame: '#2a323c', floor: 3.8, bay: 2.1, mullion: 0.08, spandrel: 0.26,
+    facade: 'office', wall: QGLASS, glass: ['#8aa0ae','#9aafbc','#a8b8c2'],
+    trim: '#c8d0d8', frame: '#2a323c', floor: 3.8, bay: 2.6, mullion: 0.08, spandrel: 0.26,
     shop: 'poi', top: '#34343c'
   });
   // LED board colours sampled as illustrated pops from scramble billboards
@@ -117,20 +117,20 @@ function scrambleSquare() {
   const baseH = Math.min(42, H * 0.18);
   const midH = Math.min(78, H * 0.34);
   const base = block(ring, 0, baseH, {
-    facade: 'glass', wall: '#415573', glass: ['#374b69', '#415573', '#556987'],
-    trim: '#c8d0d8', frame: '#2a323c', floor: 3.9, bay: 2.15, mullion: 0.08, spandrel: 0.28,
+    facade: 'office', wall: '#415573', glass: ['#374b69', '#415573', '#556987'],
+    trim: '#c8d0d8', frame: '#2a323c', floor: 3.9, bay: 2.65, mullion: 0.08, spandrel: 0.28,
     shop: 'poi', top: '#34343c'
   });
   const midRing = insetRing(ring, 0.08);
   const mid = block(midRing, baseH, midH, {
-    facade: 'glass', wall: SQUARE, glass: ['#2d415f', '#374b69', '#4b5f7d'],
-    trim: '#b8c0c8', frame: '#2a323c', floor: 3.9, bay: 2.05, mullion: 0.07, spandrel: 0.26,
+    facade: 'office', wall: SQUARE, glass: ['#7a94a4','#8aa0ae','#9aafbc'],
+    trim: '#b8c0c8', frame: '#2a323c', floor: 3.9, bay: 2.5, mullion: 0.07, spandrel: 0.26,
     shop: 'none', top: '#34343c'
   });
   const shaftRing = insetRing(ring, 0.16);
   const shaft = block(shaftRing, midH, H - 8, {
-    facade: 'glass', wall: '#4b5f7d', glass: ['#2d415f', '#374b69', '#556987'],
-    trim: '#aeb6be', frame: '#232d41', floor: 4.0, bay: 2.0, mullion: 0.07, spandrel: 0.24,
+    facade: 'office', wall: '#4b5f7d', glass: ['#8aa0ae','#9aafbc','#a8b8c2'],
+    trim: '#aeb6be', frame: '#232d41', floor: 4.0, bay: 2.5, mullion: 0.07, spandrel: 0.24,
     shop: 'none', top: '#2a323c'
   });
   const crownRing = insetRing(ring, 0.22);
@@ -159,14 +159,14 @@ function stepped(id, name, wall, podiumRatio = 0.22) {
       });
       const bodyRing = insetRing(ring, 0.06);
       const body = block(bodyRing, pod, mid, {
-        facade: 'glass', wall: mix(wall, '#415573', 0.45), glass: ['#374b69', '#415573', '#556987'],
-        trim: '#b8c0c8', frame: '#2a323c', floor: 3.8, bay: 2.15, mullion: 0.07, spandrel: 0.24,
+        facade: 'office', wall: mix(wall, '#415573', 0.45), glass: ['#374b69', '#415573', '#556987'],
+        trim: '#b8c0c8', frame: '#2a323c', floor: 3.8, bay: 2.65, mullion: 0.07, spandrel: 0.24,
         shop: 'none', top: '#34343c'
       });
       const topRing = insetRing(ring, 0.12);
       const tower = block(topRing, mid, H, {
-        facade: 'glass', wall: mix(wall, '#2d415f', 0.35), glass: ['#2d415f', '#374b69', '#4b5f7d'],
-        trim: '#aeb6be', frame: '#232d41', floor: 3.9, bay: 2.05, mullion: 0.07, spandrel: 0.24,
+        facade: 'office', wall: mix(wall, '#2d415f', 0.35), glass: ['#7a94a4','#8aa0ae','#9aafbc'],
+        trim: '#aeb6be', frame: '#232d41', floor: 3.9, bay: 2.5, mullion: 0.07, spandrel: 0.24,
         shop: 'none', top: '#2a323c'
       });
       return obj(ring, H + 1, () => planOrder([
