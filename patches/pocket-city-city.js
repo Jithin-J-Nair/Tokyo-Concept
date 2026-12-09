@@ -379,6 +379,18 @@ function flatRoof(b,st,wall,col){
     const gfp=rect(c[0],c[1],Math.min(5,Math.sqrt(b.area)*0.15),Math.min(4,Math.sqrt(b.area)*0.12));
     if(gfp.every(p=>inside(p,r)))parts.push({fp:gfp,z1:wall+0.15,draw:()=>shape(atZ(gfp,wall+0.12),'#5a7a52',.4)});
   }
+  // Google Maps 3D mid-rise: ~25–30% have one small stair/mech hut (not fan farms)
+  if(!b.cut&&b.area>90&&b.area<400&&h<70&&rnd(seed*13)>0.72){
+    const hx=c[0]+(rnd(seed*17)-.5)*Math.min(6,Math.sqrt(b.area)*.12);
+    const hy=c[1]+(rnd(seed*19)-.5)*Math.min(6,Math.sqrt(b.area)*.12);
+    const hut=rect(hx,hy,2.4,1.8);
+    if(hut.every(p=>inside(p,r))){
+      const hutH=1.6+rnd(seed*23)*.8;
+      const hutCol=rnd(seed*29)>.7?'#8a5a48':'#7a7e84';
+      parts.push({fp:hut,z1:wall+hutH,draw:()=>walls(hut,wall,wall+hutH,{st:makeStyle({facade:'plain',wall:hutCol,shop:'none'}),body:hutCol})()+shape(atZ(hut,wall+hutH),mix(hutCol,'#d0d2d4',.2),.5)});
+    }
+  }
+
   return ()=>{
     const roofC=SEASON.snow?snowy(gravel,.82):gravel;
     let s=shape(atZ(r,wall),roofC,.9);

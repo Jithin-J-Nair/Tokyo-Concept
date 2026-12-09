@@ -1,40 +1,36 @@
-# Defaults learned from Google Photorealistic bake of this plot
+# Defaults learned from Google Maps 3D (this plot)
 
-Source tiles (orthographic Google mesh captures of the Pocket Tokyo square):
+Study: [Google Maps roof study](bc-a8c05dfa-4f50-59b6-a79b-ca132d462374) + bake tiles `r006–r008/c005–c006`.  
+Crops: `pocket-tokyo/refs/google-3d/`.
 
-- `tokyo_r007_c005` scramble / 109  
-- `tokyo_r007_c006` east / MAGNET  
-- `tokyo_r006_c005` north / Parco  
-- `tokyo_r008_c005` south / Fukuras  
-- `tokyo_r006_c006`, `tokyo_r008_c006`
+## Shibuya 109 (critical)
 
-Sampled palette (tile medians): bright gravel/walls `#b8bcbf`, mid façades `#67748a`, deep shadow `#10213f`.
+- **Not** a full cylinder / cone.
+- **Fat wedge** following the Y-fork footprint (OSM ring).
+- **NE drum** (Bunkamura side): cylindrical, **open X-braced steel lattice** on top — no solid lid.
+- Smaller **SW round turret**.
+- Main roof: **dark gravel**, one **pale-white shed** (~¼ roof), 3–4 tiny rust edge boxes, pyramid billboard scaffold at NE.
+- Red **109** badge on drum face toward scramble.
 
-## Roofs (do / don’t)
+## Mid-rise roofs
 
-**Do**
+| Type | Share | Draw |
+|---|---|---|
+| Clean flat gravel + parapet | ~50–60% | default |
+| One small stair/mech hut | ~25–30% | single 2×2 m box |
+| Round fan / AC clusters | ~10% | rare; never identical cube grids |
+| Green patch / helipad | rare / tower-only | Scramble Square H only |
 
-- Flat **gravel lids** in `#5c6066`–`#8a8e92` with a dark inset field  
-- Low **parapet** (~0.7 m)  
-- On **large/tall only** (area ≳ 400 m² or h ≳ 70 m): **one** elevator/mechanical penthouse as a setback volume  
-- Scramble Square crown: green helipad disk  
-- Rare green roof patch on very large pods  
+## Scramble Square
 
-**Don’t**
-
-- Scatter identical AC cubes on every roof (user-rejected; not how Google 3D reads at city scale)
-
-## Buildings
-
-- 109: silver **tapered cylinder** on irregular podium, banded floors, red badge, clean gravel crown  
-- Towers: cool glass `#9aafbc` / `#a8b8c2`, stepped setbacks  
-- Mid-rise: warm concrete/cream, flat gravel  
+- Tan observation deck, rectangular **green turf + circled H**, east louvered mechanical strip, glass parapet cue.
 
 ## Ground
 
-- Asphalt `#5a5856`, pavement `#d4cdc2`, rail ballast `#6a5a4e`, darker rails `#3a3e44`  
-- Trees sparse; cluster near rails/plazas when mapped  
+- Asphalt dark grey, rails brown ballast, sparse trees.
 
-## Engine note
+## Don’t
 
-Pocket City remains illustrated SVG from OSM. These rules pull **look** from Google 3D of *this* plot — not mesh import.
+- Scatter identical AC cubes on every roof.
+- Helipads on ordinary mid-rises.
+- Make 109 a solid cylinder with a closed gravel crown only.

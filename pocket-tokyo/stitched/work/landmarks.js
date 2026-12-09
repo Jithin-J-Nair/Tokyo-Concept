@@ -24,73 +24,112 @@ function closedLid(ring, z, col) {
   return shape(atZ(ring, z), col, .45);
 }
 
-/** Shibuya 109 — Google 3D: silver cylindrical tower on irregular podium, banded floors,
-    flat gravel crown, red 109 badge toward scramble. Slight upward taper. */
+/** Shibuya 109 — from Google Maps 3D ([Google Maps roof study](bc-a8c05dfa-4f50-59b6-a79b-ca132d462374)):
+    fat wedge (OSM ring), NE cylindrical drum with OPEN X-lattice crown (no solid lid),
+    smaller SW turret, dark gravel roof + one pale shed, red badge on drum. Not a full cylinder. */
 function shibuya109() {
   const b = findBuilding(ONE09); if (!b) return null;
-  const ring = ccw(b.ring), { c } = b.obb;
+  const ring = ccw(b.ring), { c, ax, L, W } = b.obb;
   const WALL = b.h || 33.6;
-  const FLOORS = 8;
-  const floorH = (WALL - 2.8) / FLOORS;
-  const R0 = Math.min(radiusOf(ring, c) * 0.86, Math.min(b.obb.L, b.obb.W) * 0.45);
-  const drum = (r, n = 40) => polygon(c[0], c[1], r, n);
+  const ay = [-ax[1], ax[0]];
+  // NE drum ≈ east tip of OBB (toward scramble / Bunkamura); SW turret opposite
+  const ne = [c[0] + ax[0] * (L * 0.28) + ay[0] * (W * 0.12), c[1] + ax[1] * (L * 0.28) + ay[1] * (W * 0.12)];
+  const sw = [c[0] - ax[0] * (L * 0.32) - ay[0] * (W * 0.08), c[1] - ax[1] * (L * 0.32) - ay[1] * (W * 0.08)];
+  const Rne = Math.min(W, L) * 0.22;
+  const Rsw = Math.min(W, L) * 0.10;
+  const drumAt = (cx, cy, r, n = 36) => polygon(cx, cy, r, n);
 
-  return obj(ring, WALL + 2.5, () => {
+  return obj(ring, WALL + 6, () => {
     let s = '';
-    // Irregular retail podium = OSM footprint (Google: wider base under cylinder)
-    s += block(ring, 0, 2.8, {
-      facade: 'plain', wall: SILVER_DK, top: GRAVEL, shop: 'poi', floor: 3.2, bay: 3.4
+    // Main wedge body — silver banded retail mass on real OSM footprint
+    s += block(ring, 0, WALL, {
+      facade: 'modern', wall: [SILVER, SILVER_BAND], glass: ['#4a5560', '#3a4652'],
+      frame: '#6a7078', floor: WALL / 8, bay: 3.2, top: GRAVEL, shop: 'poi', parapet: 0.55
     }).draw();
-    s += closedLid(ring, 2.8, GRAVEL);
+    s += closedLid(ring, WALL, GRAVEL);
 
-    for (let i = 0; i < FLOORS; i++) {
-      const z0 = 2.8 + i * floorH;
-      const z1 = z0 + floorH - 0.06;
-      const r = R0 * (1 - i * 0.012); // gentle taper like real 109
-      const bot = drum(r);
-      const band = (i % 2 === 0) ? SILVER : SILVER_BAND;
+    // Pale-white shed ~1/4 of roof (Google: metal box, slight pitch)
+    const shedC = [c[0] - ax[0] * 4, c[1] - ax[1] * 4];
+    const shed = [
+      [shedC[0] + ax[0] * 9 + ay[0] * 5, shedC[1] + ax[1] * 9 + ay[1] * 5],
+      [shedC[0] - ax[0] * 9 + ay[0] * 5, shedC[1] - ax[1] * 9 + ay[1] * 5],
+      [shedC[0] - ax[0] * 9 - ay[0] * 5, shedC[1] - ax[1] * 9 - ay[1] * 5],
+      [shedC[0] + ax[0] * 9 - ay[0] * 5, shedC[1] + ax[1] * 9 - ay[1] * 5],
+    ];
+    if (shed.every(p => inside(p, ring))) {
+      s += block(shed, WALL, WALL + 3.2, {
+        facade: 'plain', wall: '#e8e6e0', top: '#d8d4cc', shop: 'none'
+      }).draw();
+      // gentle ridge
+      const ridge = [
+        [shedC[0] + ax[0] * 8, shedC[1] + ax[1] * 8, WALL + 3.8],
+        [shedC[0] - ax[0] * 8, shedC[1] - ax[1] * 8, WALL + 3.8],
+      ];
+      s += edge(ridge[0], ridge[1], '#c8c4bc', .2);
+    }
+
+    // A few tiny rust edge boxes (Google: 3–4 along NW edge) — not a grid
+    for (let i = 0; i < 3; i++) {
+      const t = -0.2 + i * 0.18;
+      const bx = c[0] + ax[0] * (L * t) + ay[0] * (W * 0.38);
+      const by = c[1] + ax[1] * (L * t) + ay[1] * (W * 0.38);
+      const hut = rect(bx, by, 2.2, 1.6);
+      if (hut.every(p => inside(p, ring))) {
+        s += block(hut, WALL, WALL + 1.4, { facade: 'plain', wall: '#8a5a48', top: '#6a4030', shop: 'none' }).draw();
+      }
+    }
+
+    // NE cylindrical drum — rises above main roof; OPEN lattice crown (no solid lid)
+    const drumH = WALL + 4.5;
+    const dRing = drumAt(ne[0], ne[1], Rne);
+    for (let i = 0; i < 8; i++) {
+      const z0 = i * (drumH / 8), z1 = (i + 1) * (drumH / 8) - 0.05;
+      const band = i % 2 ? SILVER : SILVER_BAND;
+      const bot = drumAt(ne[0], ne[1], Rne * (1 - i * 0.004));
       for (let k = 0; k < bot.length; k++) {
         const a = bot[k], q = bot[(k + 1) % bot.length];
-        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], band, .2);
-      }
-      s += closedLid(drum(r * 0.998), z1, mix(band, '#fff', .06));
-      if (UPX < 0.6) {
-        for (let k = 0; k < bot.length; k += 2) {
-          const a = bot[k], q = bot[(k + 1) % bot.length];
-          const m0 = z0 + floorH * 0.3, m1 = z0 + floorH * 0.75;
-          s += face4([[a[0], a[1], m0], [q[0], q[1], m0], [q[0], q[1], m1], [a[0], a[1], m1]], '#3a4652', .08);
-        }
+        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], band, .18);
       }
     }
-
-    // Crown: flat gravel + low parapet ring (Google: clean lid, not AC farm)
-    const crown = WALL + 0.45;
-    s += closedLid(drum(R0 * 0.97), WALL, SILVER_DK);
-    const rim = drum(R0 * 0.95);
-    for (let k = 0; k < rim.length; k++) {
-      const a = rim[k], q = rim[(k + 1) % rim.length];
-      s += face4([[a[0], a[1], WALL], [q[0], q[1], WALL], [q[0], q[1], crown], [a[0], a[1], crown]], SILVER_DK, .18);
+    // Open rim + X-braced steel lattice (Google: billboard/antenna cage)
+    const rimZ = drumH, topZ = drumH + 3.2;
+    const outer = drumAt(ne[0], ne[1], Rne * 0.98, 24);
+    const inner = drumAt(ne[0], ne[1], Rne * 0.72, 24);
+    for (let k = 0; k < outer.length; k++) {
+      const a = outer[k], q = outer[(k + 1) % outer.length];
+      s += edge([a[0], a[1], rimZ], [q[0], q[1], rimZ], '#4a5058', .14);
+      s += edge([a[0], a[1], topZ], [q[0], q[1], topZ], '#4a5058', .12);
+      s += edge([a[0], a[1], rimZ], [a[0], a[1], topZ], '#5a6068', .1);
     }
-    s += closedLid(drum(R0 * 0.95), crown, GRAVEL_LT);
-    // One real elevator overrun (small), not cube spam
-    s += closedLid(drum(R0 * 0.28), crown + 1.6, '#7a8088');
-    for (let k = 0; k < 16; k++) {
-      const a = drum(R0 * 0.28, 16)[k], q = drum(R0 * 0.28, 16)[(k + 1) % 16];
-      s += face4([[a[0], a[1], crown], [q[0], q[1], crown], [q[0], q[1], crown + 1.6], [a[0], a[1], crown + 1.6]], '#6a7078', .15);
+    for (let k = 0; k < 8; k++) {
+      const a = outer[k * 3], b2 = outer[(k * 3 + 6) % outer.length];
+      s += edge([a[0], a[1], rimZ + 0.2], [b2[0], b2[1], topZ - 0.2], '#3a4048', .09);
+      s += edge([a[0], a[1], topZ - 0.2], [b2[0], b2[1], rimZ + 0.2], '#3a4048', .09);
     }
+    // Pyramid billboard scaffold between main block and drum (Google NE edge)
+    const sc = [(c[0] + ne[0]) / 2, (c[1] + ne[1]) / 2];
+    s += edge([sc[0], sc[1], WALL], [sc[0], sc[1], WALL + 5], '#4a4e54', .12);
+    s += edge([sc[0] - 2, sc[1], WALL + 4.5], [sc[0] + 2, sc[1], WALL + 4.5], '#4a4e54', .1);
+    s += edge([sc[0], sc[1] - 2, WALL + 4.5], [sc[0], sc[1] + 2, WALL + 4.5], '#4a4e54', .1);
 
-    // Red 109 badge toward scramble (origin)
-    const toC = [-c[0], -c[1]], len = Math.hypot(toC[0], toC[1]) || 1;
-    const nx = [toC[0] / len, toC[1] / len], ny = [-nx[1], nx[0]];
-    const fx = c[0] + nx[0] * (R0 * 0.92), fy = c[1] + nx[1] * (R0 * 0.92);
+    // Smaller SW round turret
+    const swRing = drumAt(sw[0], sw[1], Rsw, 20);
+    for (let i = 0; i < 5; i++) {
+      const z0 = WALL * 0.55 + i * ((WALL * 0.45) / 5), z1 = z0 + (WALL * 0.45) / 5;
+      for (let k = 0; k < swRing.length; k++) {
+        const a = swRing[k], q = swRing[(k + 1) % swRing.length];
+        s += face4([[a[0], a[1], z0], [q[0], q[1], z0], [q[0], q[1], z1], [a[0], a[1], z1]], SILVER_DK, .16);
+      }
+    }
+    s += closedLid(drumAt(sw[0], sw[1], Rsw * 0.95, 20), WALL, GRAVEL);
+
+    // Red 109 badge on drum face toward scramble (origin)
+    const toO = [-ne[0], -ne[1]], len = Math.hypot(toO[0], toO[1]) || 1;
+    const nx = [toO[0] / len, toO[1] / len], ny = [-nx[1], nx[0]];
+    const fx = ne[0] + nx[0] * (Rne * 0.96), fy = ne[1] + nx[1] * (Rne * 0.96);
     const P = (v, z) => [fx + ny[0] * v, fy + ny[1] * v, z];
     if (vis([nx[0], nx[1], 0])) {
-      s += shape([P(-5.2, WALL - 8.5), P(5.2, WALL - 8.5), P(5.2, WALL - 2.6), P(-5.2, WALL - 2.6)], RED109, .42);
-      if (UPX < 0.5) {
-        for (const [u0, u1] of [[-4.1, -3.0], [-2.4, -1.3], [-0.4, 0.7], [1.2, 2.4], [3.0, 4.3]]) {
-          s += shape([P(u0, WALL - 7.4), P(u1, WALL - 7.4), P(u1, WALL - 3.4), P(u0, WALL - 3.4)], '#f7f2ea', .1);
-        }
-      }
+      s += shape([P(-4.5, WALL * 0.55), P(4.5, WALL * 0.55), P(4.5, WALL * 0.85), P(-4.5, WALL * 0.85)], RED109, .4);
     }
     return s;
   });
@@ -164,11 +203,24 @@ function scrambleSquare() {
       }).draw();
       s += closedLid(r, z1, GRAVEL);
     }
-    // Google: helipad on Scramble Square crown — green circle + H
-    const pad = topRing.map(p => [p[0] + (c[0] - p[0]) * 0.35, p[1] + (c[1] - p[1]) * 0.35]);
-    s += closedLid(pad, H + 0.05, '#4a7a4a');
-    const R = Math.min(b.obb.L, b.obb.W) * 0.12;
-    s += closedLid(polygon(c[0], c[1], R, 24), H + 0.12, '#5a8a5a');
+    // Google Maps 3D: tan observation deck + rectangular green turf with circled H; east mechanical strip
+    const deck = topRing.map(p => [p[0] + (c[0] - p[0]) * 0.08, p[1] + (c[1] - p[1]) * 0.08]);
+    s += closedLid(deck, H + 0.04, '#c4a882'); // terracotta / tan deck
+    const green = topRing.map(p => [p[0] + (c[0] - p[0]) * 0.42, p[1] + (c[1] - p[1]) * 0.42]);
+    s += closedLid(green, H + 0.1, '#4a8a4a');
+    const R = Math.min(b.obb.L, b.obb.W) * 0.09;
+    s += closedLid(polygon(c[0], c[1], R, 28), H + 0.16, '#5a9a5a');
+    s += closedLid(polygon(c[0], c[1], R * 0.55, 20), H + 0.2, '#e8ece8'); // H disk
+    // east mechanical louvers (one strip, not cube spam)
+    const ax = b.obb.ax, ay = [-ax[1], ax[0]];
+    const mx = c[0] + ay[0] * (b.obb.W * 0.28), my = c[1] + ay[1] * (b.obb.W * 0.28);
+    const mech = [
+      [mx + ax[0] * 8 + ay[0] * 2.5, my + ax[1] * 8 + ay[1] * 2.5],
+      [mx - ax[0] * 8 + ay[0] * 2.5, my - ax[1] * 8 + ay[1] * 2.5],
+      [mx - ax[0] * 8 - ay[0] * 2.5, my - ax[1] * 8 - ay[1] * 2.5],
+      [mx + ax[0] * 8 - ay[0] * 2.5, my + ax[1] * 8 - ay[1] * 2.5],
+    ];
+    s += block(mech, H, H + 2.2, { facade: 'plain', wall: '#5a6068', top: '#4a5058', shop: 'none' }).draw();
     return s;
   });
 }
