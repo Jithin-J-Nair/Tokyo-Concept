@@ -22,7 +22,7 @@ export const BAKE_BOUNDS = {
 
 /**
  * Small SF–style Tokyo bake grid.
- * Camera: orthographic isometric (45° azimuth, ~35.26° elevation).
+ * Camera: Small SF orthographic (45° azimuth, 45° pitch down, look SW).
  * Frame after ReorientationPlugin at Shibuya: +X west, +Y up, +Z north.
  *
  * Grid steps by (meters − overlapM) so adjacent captures share a seam strip.

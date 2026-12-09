@@ -1,30 +1,30 @@
 /**
- * True isometric camera (no perspective foreshortening).
+ * Small SF camera (from smallsf.com/about):
+ * orthographic, tilts down 45°, looks southwest (camera from the northeast).
  *
- * Azimuth 45°, elevation asin(1/√3) ≈ 35.264° (same as atan(1/√2)).
  * Local mesh frame after ReorientationPlugin: +X west, +Y up, +Z north.
- * Camera sits northeast of the look-at, looking southwest.
  */
 
 export const ISOMETRIC = {
   azimuthDeg: 45,
-  /** ≈ 35.264264… */
-  elevationDeg: (Math.asin(1 / Math.sqrt(3)) * 180) / Math.PI,
+  /** Small SF: "The view tilts down 45°" */
+  elevationDeg: 45,
 } as const;
 
-const SQRT3 = Math.sqrt(3);
-
 /**
- * Offset from look-at → camera for classic isometric.
- * Equal |east|, |north|, |up| components → elevation atan(1/√2).
+ * Offset from look-at → camera for Small SF 45° pitch.
+ * Equal east & north; up = east * √2 so elevation = 45°.
  * `distance` is along the view ray (camera to target).
  */
 export function isometricOffsetFromTarget(
   distance: number,
 ): [number, number, number] {
-  const s = distance / SQRT3;
-  // east=+s, north=+s, up=+s → local (-s, +s, +s)
-  return [-s, s, s];
+  // Direction from target to camera (NE + up): normalize (-1, √2, 1) in local x,y,z
+  // |v| = sqrt(1+2+1)=2 → unit = (-0.5, √2/2, 0.5)
+  const ux = -0.5;
+  const uy = Math.SQRT1_2; // √2/2
+  const uz = 0.5;
+  return [distance * ux, distance * uy, distance * uz];
 }
 
 export function isometricCameraPose(
@@ -45,17 +45,15 @@ export function isometricCameraPose(
 }
 
 /**
- * Orthographic half-extent (view-plane metres) so a ground square of
- * side `groundMeters` fills the frame under this isometric tilt,
- * plus room for tall buildings so rooftops are not clipped (Small SF).
+ * Orthographic half-extent for a ground square under 45° tilt,
+ * plus optional height pad so rooftops stay in frame.
  */
 export function isometricOrthoHalfExtent(
   groundMeters: number,
   maxBuildingM = 0,
 ) {
-  const elev = Math.atan(1 / Math.SQRT2);
+  const elev = Math.PI / 4; // 45°
   const groundHalf = (groundMeters / 2) * Math.cos(elev);
-  // Building height projects into the view plane under this elevation.
   const heightPad = maxBuildingM * Math.sin(elev);
   return groundHalf + heightPad;
 }
