@@ -36,6 +36,7 @@ const TILES_DIR = join(ROOT, "tiles");
 const BLUEPRINT_PATH = join(ROOT, "blueprint.json");
 const BASE = process.env.BAKE_URL || "http://127.0.0.1:3417/bake";
 const MAP_KEY = process.env.MAP || process.env.GOOGLE_MAPS_API_KEY || "";
+const remoteBake = /^https?:\/\//.test(BASE) && !/127\.0\.0\.1|localhost/.test(BASE);
 
 function argVal(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -43,11 +44,15 @@ function argVal(name: string): string | undefined {
 }
 
 async function main() {
-  if (!MAP_KEY) {
+  // Local bake needs MAP on this VM. Remote BAKE_URL (live app) uses the
+  // published app's secrets via same-origin /api/google-maps-key — no local MAP.
+  if (!MAP_KEY && !remoteBake) {
     console.error(
-      "Missing MAP / GOOGLE_MAPS_API_KEY.\n" +
-        "  MAP=... npm run dev &\n" +
-        "  MAP=... npm run bake:tokyo",
+      "Missing MAP on this VM (app-bound secrets do not reach agents).\n" +
+        "Fix one of:\n" +
+        "  1) Add secret MAP to the Cloud Agent / environment, then rerun\n" +
+        "  2) BAKE_URL=https://small-tokyo.apps.grok.bot/bake npm run bake:tokyo\n" +
+        "     (app must be Public / reachable without the private login gate)",
     );
     process.exit(1);
   }
@@ -96,13 +101,17 @@ async function main() {
     deviceScaleFactor: 1,
   });
 
-  await page.route("**/api/google-maps-key", async (route) => {
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      body: JSON.stringify({ key: MAP_KEY }),
+  if (MAP_KEY) {
+    await page.route("**/api/google-maps-key", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ key: MAP_KEY }),
+      });
     });
-  });
+  } else {
+    console.log(`using remote bake secrets via ${BASE}`);
+  }
 
   let captured = 0;
   let skipped = 0;
