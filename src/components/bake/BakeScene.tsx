@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrthographicCamera } from "@react-three/drei";
 import { TilesRenderer, TilesPlugin } from "3d-tiles-renderer/r3f";
@@ -15,10 +15,16 @@ import {
   DEFAULT_DOWNLOAD_QUEUE,
   DEFAULT_LRU_CACHE,
   DEFAULT_PARSE_QUEUE,
+  type TilesRenderer as TilesRendererImpl,
 } from "3d-tiles-renderer";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { ORIGIN } from "@/lib/tokyo";
-import { GRID_ORIGIN, TILE } from "@/lib/tileGrid";
+import {
+  BAKE,
+  GRID,
+  buildTileInfo,
+  smallSfCameraLocal,
+} from "@/lib/tokyoBakeGrid";
 
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath(
@@ -35,53 +41,81 @@ function tuneQueues() {
   DEFAULT_PARSE_QUEUE.maxJobs = 10;
 }
 
-function tileCenter(col: number, row: number) {
-  const east = GRID_ORIGIN.east + (col + 0.5) * TILE.meters;
-  const north = GRID_ORIGIN.north - (row + 0.5) * TILE.meters;
-  return { x: -east, z: north };
-}
-
 function CameraRig({ col, row }: { col: number; row: number }) {
-  const { camera, size } = useThree();
-  const center = tileCenter(col, row);
-  const dist = TILE.meters * 1.15;
+  const { camera } = useThree();
+  const tile = buildTileInfo(col, row);
+  const { position, target } = smallSfCameraLocal(tile.local.x, tile.local.z);
 
   useEffect(() => {
-    camera.position.set(center.x + dist, dist, center.z + dist);
-    camera.lookAt(center.x, 30, center.z);
     const cam = camera as import("three").OrthographicCamera;
-    const half = TILE.meters * 0.52;
-    const aspect = size.width / Math.max(size.height, 1);
-    cam.left = -half * aspect;
-    cam.right = half * aspect;
+    cam.position.set(...position);
+    cam.lookAt(...target);
+    // Orthographic frustum = exact ground tile (1:1 metres → pixels via viewport)
+    const half = BAKE.meters / 2;
+    cam.left = -half;
+    cam.right = half;
     cam.top = half;
     cam.bottom = -half;
     cam.zoom = 1;
-    cam.near = -5000;
-    cam.far = 20000;
+    cam.near = -8000;
+    cam.far = 30000;
     cam.updateProjectionMatrix();
-  }, [camera, center.x, center.z, dist, size.height, size.width]);
+  }, [camera, position, target]);
 
   return null;
 }
 
-function ReadySignal() {
+function ReadySignal({
+  tilesRef,
+}: {
+  tilesRef: RefObject<TilesRendererImpl | null>;
+}) {
   const { gl } = useThree();
-  const frames = useRef(0);
+  const stable = useRef(0);
+  const minFrames = useRef(0);
 
   useFrame(() => {
-    frames.current += 1;
-    if (frames.current > 150) {
+    minFrames.current += 1;
+    const tiles = tilesRef.current;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const stats = tiles ? (tiles as any).stats : null;
+    const downloading = stats?.downloading ?? 0;
+    const parsing = stats?.parsing ?? 0;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const visible = stats?.visible ?? (tiles as any)?.group?.children?.length ?? 0;
+
+    const quiet = downloading === 0 && parsing === 0 && visible > 0;
+    if (quiet) stable.current += 1;
+    else stable.current = 0;
+
+    // Need mesh present + queue quiet for ~2s at 60fps, or timeout fallback
+    if (
+      (stable.current > 90 && minFrames.current > 120) ||
+      minFrames.current > 600
+    ) {
       gl.domElement.dataset.bakeReady = "1";
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__BAKE_READY__ = true;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).__BAKE_META__ = {
+        downloading,
+        parsing,
+        visible,
+        frames: minFrames.current,
+      };
     }
   });
 
   return null;
 }
 
-function GoogleCityBake({ apiToken }: { apiToken: string }) {
+function GoogleCityBake({
+  apiToken,
+  tilesRef,
+}: {
+  apiToken: string;
+  tilesRef: RefObject<TilesRendererImpl | null>;
+}) {
   useEffect(() => {
     tuneQueues();
   }, []);
@@ -103,7 +137,7 @@ function GoogleCityBake({ apiToken }: { apiToken: string }) {
   const gltfArgs = useMemo(() => [{ dracoLoader }], []);
 
   return (
-    <TilesRenderer errorTarget={8}>
+    <TilesRenderer ref={tilesRef} errorTarget={6}>
       <TilesPlugin plugin={GoogleCloudAuthPlugin} args={googleArgs} />
       <TilesPlugin plugin={ReorientationPlugin} args={reorientArgs} />
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />
@@ -116,21 +150,30 @@ function GoogleCityBake({ apiToken }: { apiToken: string }) {
 function readTileCoord() {
   if (typeof window === "undefined") return { col: 0, row: 0 };
   const q = new URLSearchParams(window.location.search);
-  const col = Math.max(0, Math.min(3, Number(q.get("col") ?? 0) || 0));
-  const row = Math.max(0, Math.min(3, Number(q.get("row") ?? 0) || 0));
+  const col = Math.max(
+    0,
+    Math.min(GRID.cols - 1, Number(q.get("col") ?? 0) || 0),
+  );
+  const row = Math.max(
+    0,
+    Math.min(GRID.rows - 1, Number(q.get("row") ?? 0) || 0),
+  );
   return { col, row };
 }
 
 export function BakeScene() {
+  const tilesRef = useRef<TilesRendererImpl | null>(null);
   const [{ col, row }, setCoord] = useState({ col: 0, row: 0 });
   const [apiToken, setApiToken] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setCoord(readTileCoord());
-    document.documentElement.style.background = "#c5d4e0";
+    document.documentElement.style.background = "#b9c9d8";
     document.body.style.margin = "0";
     document.body.style.overflow = "hidden";
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__BAKE_READY__ = false;
 
     fetch("/api/google-maps-key")
       .then(async (res) => {
@@ -145,7 +188,7 @@ export function BakeScene() {
 
   if (error) {
     return (
-      <div style={{ padding: 24, fontFamily: "sans-serif" }}>
+      <div style={{ padding: 24, fontFamily: "sans-serif", color: "#300" }}>
         Bake needs Google Maps key: {error}
       </div>
     );
@@ -153,33 +196,40 @@ export function BakeScene() {
 
   if (!apiToken) {
     return (
-      <div style={{ padding: 24, fontFamily: "sans-serif" }}>Loading key…</div>
+      <div style={{ padding: 24, fontFamily: "sans-serif" }}>Loading MAP…</div>
     );
   }
 
+  const tile = buildTileInfo(col, row);
+
   return (
-    <div style={{ width: TILE.sizePx, height: TILE.sizePx }}>
+    <div
+      style={{ width: BAKE.sizePx, height: BAKE.sizePx }}
+      data-tile-id={tile.id}
+      data-tile-file={tile.filename}
+    >
       <Canvas
         orthographic
         dpr={1}
         gl={{ antialias: true, preserveDrawingBuffer: true }}
-        style={{ width: TILE.sizePx, height: TILE.sizePx }}
+        style={{ width: BAKE.sizePx, height: BAKE.sizePx }}
         onCreated={({ gl }) => {
-          gl.setClearColor("#c5d4e0");
+          gl.setClearColor("#b9c9d8");
           gl.domElement.dataset.bakeReady = "0";
         }}
       >
-        <color attach="background" args={["#c5d4e0"]} />
-        <ambientLight intensity={0.65} color="#f2ebe1" />
+        <color attach="background" args={["#b9c9d8"]} />
+        <ambientLight intensity={0.7} color="#f4f0e8" />
         <directionalLight
-          position={[420, 560, 240]}
-          intensity={0.7}
+          position={[-400, 600, 400]}
+          intensity={0.85}
           color="#fff4df"
         />
-        <OrthographicCamera makeDefault near={-5000} far={20000} />
+        <hemisphereLight intensity={0.35} color="#e8eef4" groundColor="#8a9188" />
+        <OrthographicCamera makeDefault near={-8000} far={30000} />
         <CameraRig col={col} row={row} />
-        <GoogleCityBake apiToken={apiToken} />
-        <ReadySignal />
+        <GoogleCityBake apiToken={apiToken} tilesRef={tilesRef} />
+        <ReadySignal tilesRef={tilesRef} />
       </Canvas>
     </div>
   );

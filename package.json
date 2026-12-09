@@ -8,7 +8,9 @@
     "start": "next start -H 127.0.0.1 -p 3417",
     "lint": "eslint",
     "generate:tiles": "tsx scripts/generate-illustrated-tiles.ts",
-    "bake:tiles": "tsx scripts/bake-orthographic-tiles.ts"
+    "bake:tiles": "tsx scripts/bake-orthographic-tiles.ts",
+    "blueprint:tokyo": "tsx scripts/generate-tokyo-blueprint.ts",
+    "bake:tokyo": "tsx scripts/bake-tokyo-tiles.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

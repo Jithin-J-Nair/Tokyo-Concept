@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Tokyo bake captures (keep blueprint; PNGs are huge)
+tokyo-bake/tiles/*.png
+tokyo-bake/illustrated/
+tokyo-bake/bake-progress.json
