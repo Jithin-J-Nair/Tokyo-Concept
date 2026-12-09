@@ -129,20 +129,40 @@ async function main() {
     console.log(`pan ${t.id} (r${t.row} c${t.col}) → ${t.filename}`);
     try {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 180_000 });
+      // Wait until mesh fully settled (ReadySignal), not a blank timeout frame
       await page.waitForFunction(
-        () =>
+        () => {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          (window as any).__BAKE_READY__ === true,
-        { timeout: 240_000 },
+          const w = window as any;
+          return w.__BAKE_READY__ === true || !!w.__BAKE_FAILED__;
+        },
+        { timeout: 300_000 },
       );
-      await page.waitForTimeout(3000);
+      const state = await page.evaluate(() => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const w = window as any;
+        return {
+          ready: w.__BAKE_READY__ === true,
+          failed: w.__BAKE_FAILED__,
+          meta: w.__BAKE_META__,
+        };
+      });
+      if (!state.ready) {
+        throw new Error(
+          `tile not fully rendered: ${JSON.stringify(state.failed || state)}`,
+        );
+      }
+      // Extra settle after quiet — late LODs / GPU upload
+      await page.waitForTimeout(5000);
       await page.locator("canvas").first().screenshot({
         path: dest,
         type: "png",
       });
       t.status = "captured";
       captured += 1;
-      console.log(`  ok ${dest}`);
+      console.log(
+        `  ok ${dest} visible=${state.meta?.visible ?? "?"} frames=${state.meta?.frames ?? "?"}`,
+      );
     } catch (err) {
       t.status = "failed";
       failed += 1;

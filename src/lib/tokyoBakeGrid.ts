@@ -34,13 +34,18 @@ export const BAKE = {
   sizePx: 2048,
   /** Slight overlap between neighbours for later seam / stitch (metres). */
   overlapM: 20,
+  /**
+   * Tallest building height we keep fully in-frame (metres).
+   * Expands the ortho frustum so rooftops are not cut off mid-tile.
+   */
+  maxBuildingM: 400,
   camera: {
     projection: "orthographic" as const,
     azimuthDeg: ISOMETRIC.azimuthDeg,
     elevationDeg: ISOMETRIC.elevationDeg,
     look: "southwest",
     from: "northeast",
-    distanceFactor: 2.5,
+    distanceFactor: 3.2,
   },
   origin: {
     name: "Shibuya Crossing",
@@ -202,5 +207,5 @@ export function smallSfCameraLocal(centerX: number, centerZ: number) {
 }
 
 export function bakeOrthoHalfExtent() {
-  return isometricOrthoHalfExtent(BAKE.meters);
+  return isometricOrthoHalfExtent(BAKE.meters, BAKE.maxBuildingM);
 }

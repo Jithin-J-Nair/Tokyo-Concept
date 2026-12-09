@@ -9,7 +9,6 @@ import {
   GoogleCloudAuthPlugin,
   ReorientationPlugin,
   TileCompressionPlugin,
-  TilesFadePlugin,
 } from "3d-tiles-renderer/plugins";
 import {
   DEFAULT_DOWNLOAD_QUEUE,
@@ -45,27 +44,33 @@ function tuneQueues() {
 function CameraRig({ col, row }: { col: number; row: number }) {
   const { camera } = useThree();
   const tile = buildTileInfo(col, row);
+  // Aim slightly above ground so tower mass sits in-frame with the height pad
   const { position, target } = smallSfCameraLocal(tile.local.x, tile.local.z);
+  const lookY = Math.min(80, BAKE.maxBuildingM * 0.12);
 
   useEffect(() => {
     const cam = camera as import("three").OrthographicCamera;
-    cam.position.set(...position);
-    cam.lookAt(...target);
-    // View-plane frustum sized for this isometric tilt + ground tile
+    cam.position.set(position[0], position[1], position[2]);
+    cam.lookAt(target[0], lookY, target[2]);
+    // Frustum includes ground tile + room for ~maxBuildingM rooftops
     const half = bakeOrthoHalfExtent();
     cam.left = -half;
     cam.right = half;
     cam.top = half;
     cam.bottom = -half;
     cam.zoom = 1;
-    cam.near = -8000;
-    cam.far = 30000;
+    cam.near = -12000;
+    cam.far = 40000;
     cam.updateProjectionMatrix();
-  }, [camera, position, target]);
+  }, [camera, lookY, position, target]);
 
   return null;
 }
 
+/**
+ * Ready only after Google mesh is present and download/parse queues stay
+ * quiet — never fire on the timeout alone with an empty frame.
+ */
 function ReadySignal({
   tilesRef,
 }: {
@@ -74,31 +79,47 @@ function ReadySignal({
   const { gl } = useThree();
   const stable = useRef(0);
   const minFrames = useRef(0);
+  const done = useRef(false);
 
   useFrame(() => {
+    if (done.current) return;
     minFrames.current += 1;
     const tiles = tilesRef.current;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const stats = tiles ? (tiles as any).stats : null;
-    const downloading = stats?.downloading ?? 0;
-    const parsing = stats?.parsing ?? 0;
+    const downloading = stats?.downloading ?? 1;
+    const parsing = stats?.parsing ?? 1;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const visible = stats?.visible ?? (tiles as any)?.group?.children?.length ?? 0;
+    const visible =
+      stats?.visible ?? (tiles as any)?.group?.children?.length ?? 0;
 
-    const quiet = downloading === 0 && parsing === 0 && visible > 0;
+    const quiet =
+      downloading === 0 && parsing === 0 && visible >= 3 && minFrames.current > 90;
     if (quiet) stable.current += 1;
     else stable.current = 0;
 
-    // Need mesh present + queue quiet for ~2s at 60fps, or timeout fallback
-    if (
-      (stable.current > 90 && minFrames.current > 120) ||
-      minFrames.current > 600
-    ) {
+    // ~4s of fully quiet refinement at 60fps before capture
+    if (stable.current > 240) {
+      done.current = true;
       gl.domElement.dataset.bakeReady = "1";
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__BAKE_READY__ = true;
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (window as any).__BAKE_META__ = {
+        downloading,
+        parsing,
+        visible,
+        frames: minFrames.current,
+        stable: stable.current,
+      };
+      return;
+    }
+
+    // Soft fail: mark incomplete after long wait (Playwright can retry)
+    if (minFrames.current > 2400 && !done.current) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).__BAKE_FAILED__ = {
+        reason: "tiles-not-settled",
         downloading,
         parsing,
         visible,
@@ -137,13 +158,14 @@ function GoogleCityBake({
   );
   const gltfArgs = useMemo(() => [{ dracoLoader }], []);
 
+  // Low errorTarget → finer mesh before we declare ready. No fade plugin
+  // so the final frame is fully opaque when queues go quiet.
   return (
-    <TilesRenderer ref={tilesRef} errorTarget={6}>
+    <TilesRenderer ref={tilesRef} errorTarget={2}>
       <TilesPlugin plugin={GoogleCloudAuthPlugin} args={googleArgs} />
       <TilesPlugin plugin={ReorientationPlugin} args={reorientArgs} />
       <TilesPlugin plugin={GLTFExtensionsPlugin} args={gltfArgs} />
       <TilesPlugin plugin={TileCompressionPlugin} />
-      <TilesPlugin plugin={TilesFadePlugin} />
     </TilesRenderer>
   );
 }
@@ -175,6 +197,8 @@ export function BakeScene() {
     document.body.style.overflow = "hidden";
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__BAKE_READY__ = false;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).__BAKE_FAILED__ = null;
 
     fetch("/api/google-maps-key")
       .then(async (res) => {
@@ -227,7 +251,7 @@ export function BakeScene() {
           color="#fff4df"
         />
         <hemisphereLight intensity={0.35} color="#e8eef4" groundColor="#8a9188" />
-        <OrthographicCamera makeDefault near={-8000} far={30000} />
+        <OrthographicCamera makeDefault near={-12000} far={40000} />
         <CameraRig col={col} row={row} />
         <GoogleCityBake apiToken={apiToken} tilesRef={tilesRef} />
         <ReadySignal tilesRef={tilesRef} />

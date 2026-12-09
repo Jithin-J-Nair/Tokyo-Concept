@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "createdAt": "2026-12-09T06:36:43.580Z",
+  "createdAt": "2026-12-09T06:54:32.509Z",
   "purpose": "Pan orthographic isometric camera across a strict geographic grid, capture overlapping high-res PNGs, illustrate offline, then stitch.",
   "region": "Shibuya → Tokyo Bay",
   "boundsWgs84": {
@@ -21,16 +21,18 @@
     "elevationDeg": 35.264389682754654,
     "look": "southwest",
     "from": "northeast",
-    "distanceFactor": 2.5,
+    "distanceFactor": 3.2,
     "note": "Orthographic isometric: 45° azimuth, ~35.26° elevation; NE of tile looking SW."
   },
   "tile": {
     "meters": 250,
     "sizePx": 2048,
     "overlapM": 20,
+    "maxBuildingM": 400,
     "stepM": 230,
     "pixelStride": 1884,
-    "naming": "tokyo_r{RRR}_c{CCC}.png  (row 0 = north, col 0 = west)"
+    "naming": "tokyo_r{RRR}_c{CCC}.png  (row 0 = north, col 0 = west)",
+    "captureNote": "Ortho frustum padded for ~maxBuildingM so tower tops stay in-frame; screenshot only after Google mesh queues stay quiet."
   },
   "grid": {
     "cols": 42,
@@ -49,10 +51,12 @@
     "illustrated": "tokyo-bake/illustrated/ — your illustrated PNGs, same filenames"
   },
   "stitchNotes": [
-    "Each capture covers 250 m; neighbours step by 230 m (20 m overlap).",
+    "Each capture covers 250 m ground; neighbours step by 230 m (20 m overlap).",
+    "Frustum also pads ~400 m building height so rooftops are not clipped (illustrate full PNG; blend seams).",
     "row increases south; col increases east (toward Tokyo Bay).",
-    "Paste tile (row,col) at mosaic pixel (col*1884, row*1884); blend the 20 m / overlap-pixel strip.",
-    "Full mosaic size ≈ 79292 × 45380 px."
+    "Paste illustrated tile (row,col) at mosaic pixel (col*1884, row*1884); blend the overlap strip.",
+    "Full mosaic size ≈ 79292 × 45380 px.",
+    "After you illustrate each PNG one-by-one (same filenames), put them in tokyo-bake/illustrated/ and hand that folder + blueprint back for stitching."
   ],
   "tiles": [
     {

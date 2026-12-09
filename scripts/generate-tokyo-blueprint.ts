@@ -38,9 +38,12 @@ function main() {
       meters: BAKE.meters,
       sizePx: BAKE.sizePx,
       overlapM: BAKE.overlapM,
+      maxBuildingM: BAKE.maxBuildingM,
       stepM,
       pixelStride,
       naming: "tokyo_r{RRR}_c{CCC}.png  (row 0 = north, col 0 = west)",
+      captureNote:
+        "Ortho frustum padded for ~maxBuildingM so tower tops stay in-frame; screenshot only after Google mesh queues stay quiet.",
     },
     grid: {
       cols: GRID.cols,
@@ -61,10 +64,12 @@ function main() {
         "tokyo-bake/illustrated/ — your illustrated PNGs, same filenames",
     },
     stitchNotes: [
-      `Each capture covers ${BAKE.meters} m; neighbours step by ${stepM} m (${BAKE.overlapM} m overlap).`,
+      `Each capture covers ${BAKE.meters} m ground; neighbours step by ${stepM} m (${BAKE.overlapM} m overlap).`,
+      `Frustum also pads ~${BAKE.maxBuildingM} m building height so rooftops are not clipped (illustrate full PNG; blend seams).`,
       "row increases south; col increases east (toward Tokyo Bay).",
-      `Paste tile (row,col) at mosaic pixel (col*${pixelStride}, row*${pixelStride}); blend the ${BAKE.overlapM} m / overlap-pixel strip.`,
-      `Full mosaic size ≈ ${ (GRID.cols - 1) * pixelStride + BAKE.sizePx } × ${ (GRID.rows - 1) * pixelStride + BAKE.sizePx } px.`,
+      `Paste illustrated tile (row,col) at mosaic pixel (col*${pixelStride}, row*${pixelStride}); blend the overlap strip.`,
+      `Full mosaic size ≈ ${(GRID.cols - 1) * pixelStride + BAKE.sizePx} × ${(GRID.rows - 1) * pixelStride + BAKE.sizePx} px.`,
+      "After you illustrate each PNG one-by-one (same filenames), put them in tokyo-bake/illustrated/ and hand that folder + blueprint back for stitching.",
     ],
     tiles,
   };

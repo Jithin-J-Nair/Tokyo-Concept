@@ -46,9 +46,16 @@ export function isometricCameraPose(
 
 /**
  * Orthographic half-extent (view-plane metres) so a ground square of
- * side `groundMeters` fills the frame under this isometric tilt.
+ * side `groundMeters` fills the frame under this isometric tilt,
+ * plus room for tall buildings so rooftops are not clipped (Small SF).
  */
-export function isometricOrthoHalfExtent(groundMeters: number) {
+export function isometricOrthoHalfExtent(
+  groundMeters: number,
+  maxBuildingM = 0,
+) {
   const elev = Math.atan(1 / Math.SQRT2);
-  return (groundMeters / 2) * Math.cos(elev);
+  const groundHalf = (groundMeters / 2) * Math.cos(elev);
+  // Building height projects into the view plane under this elevation.
+  const heightPad = maxBuildingM * Math.sin(elev);
+  return groundHalf + heightPad;
 }
