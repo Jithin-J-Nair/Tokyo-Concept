@@ -3,9 +3,10 @@
    Scramble Square steps, MAGNET red, Parco/Fukuras pale glass. Illustrated, not photoreal. */
 
 const ONE09 = 'w55895868', QFRONT = 'w136691386';
-const SILVER = '#cfd4da', SILVER_DK = '#9aa3ae', RED109 = '#c8102e';
-const QGLASS = '#6a8496', SCREEN = '#121820';
-const SQUARE = '#9eb4c4', PARCO = '#d8dde2', MAGNET = '#c24a3c', FUKURAS = '#8aa0b0';
+/* Colours from Google Photorealistic bake (r6–r8/c5–c6): dark steel glass, cool silver. */
+const SILVER = '#c6c6c6', SILVER_DK = '#9aa3ae', RED109 = '#c8102e';
+const QGLASS = '#374b69', SCREEN = '#121820';
+const SQUARE = '#415573', PARCO = '#bababa', MAGNET = '#c24a3c', FUKURAS = '#4b5f7d';
 
 function face4(q, col, ink = .4) {
   const n = vNewell(q);
@@ -77,7 +78,9 @@ function qFront() {
   const b = findBuilding(QFRONT); if (!b) return null;
   const ring = ccw(b.ring), { c, ax, L, W } = b.obb, WALL = b.h || 45.9;
   const body = block(ring, 0, WALL, {
-    facade: 'glass', wall: QGLASS, trim: '#d5e0e8', floor: 5.7, bay: 4.0, shop: 'poi', top: '#3a4550'
+    facade: 'glass', wall: QGLASS, glass: ['#374b69', '#2d415f', '#415573'],
+    trim: '#c8d0d8', frame: '#2a323c', floor: 3.8, bay: 2.1, mullion: 0.08, spandrel: 0.26,
+    shop: 'poi', top: '#34343c'
   });
   // LED board colours sampled as illustrated pops from scramble billboards
   const leds = ['#ff4d6a', '#4ecbff', '#ffe566', '#7cffb2', '#ff8a4c', '#c792ff', '#ffffff'];
@@ -114,15 +117,21 @@ function scrambleSquare() {
   const baseH = Math.min(42, H * 0.18);
   const midH = Math.min(78, H * 0.34);
   const base = block(ring, 0, baseH, {
-    facade: 'glass', wall: '#b8c8d4', trim: '#eef4f8', floor: 4.6, bay: 5.2, shop: 'poi', top: '#6a7580'
+    facade: 'glass', wall: '#415573', glass: ['#374b69', '#415573', '#556987'],
+    trim: '#c8d0d8', frame: '#2a323c', floor: 3.9, bay: 2.15, mullion: 0.08, spandrel: 0.28,
+    shop: 'poi', top: '#34343c'
   });
   const midRing = insetRing(ring, 0.08);
   const mid = block(midRing, baseH, midH, {
-    facade: 'glass', wall: SQUARE, trim: '#dce8f0', floor: 4.5, bay: 4.8, shop: 'none', top: '#5a6570'
+    facade: 'glass', wall: SQUARE, glass: ['#2d415f', '#374b69', '#4b5f7d'],
+    trim: '#b8c0c8', frame: '#2a323c', floor: 3.9, bay: 2.05, mullion: 0.07, spandrel: 0.26,
+    shop: 'none', top: '#34343c'
   });
   const shaftRing = insetRing(ring, 0.16);
   const shaft = block(shaftRing, midH, H - 8, {
-    facade: 'glass', wall: '#8aa6b8', trim: '#e4eef4', floor: 4.7, bay: 4.4, shop: 'none', top: '#4a5560'
+    facade: 'glass', wall: '#4b5f7d', glass: ['#2d415f', '#374b69', '#556987'],
+    trim: '#aeb6be', frame: '#232d41', floor: 4.0, bay: 2.0, mullion: 0.07, spandrel: 0.24,
+    shop: 'none', top: '#2a323c'
   });
   const crownRing = insetRing(ring, 0.22);
   return obj(ring, H + 2, () => planOrder([
@@ -145,15 +154,20 @@ function stepped(id, name, wall, podiumRatio = 0.22) {
       const pod = Math.max(8, Math.min(H * podiumRatio, 28));
       const mid = Math.max(pod + 6, Math.min(H * 0.55, H - 10));
       const podium = block(ring, 0, pod, {
-        facade: 'modern', wall, trim: '#f2eee6', floor: 3.8, bay: 4.4, shop: 'poi', top: '#6f7882'
+        facade: 'modern', wall, glass: ['#697387', '#a5afb9', '#738090'],
+        trim: '#d0d4d8', frame: '#3a4550', floor: 3.6, bay: 3.0, shop: 'poi', top: '#34343c'
       });
       const bodyRing = insetRing(ring, 0.06);
       const body = block(bodyRing, pod, mid, {
-        facade: 'glass', wall: mix(wall, '#c8d2da', 0.28), trim: '#e8eef2', floor: 4.0, bay: 4.2, shop: 'none', top: '#65707a'
+        facade: 'glass', wall: mix(wall, '#415573', 0.45), glass: ['#374b69', '#415573', '#556987'],
+        trim: '#b8c0c8', frame: '#2a323c', floor: 3.8, bay: 2.15, mullion: 0.07, spandrel: 0.24,
+        shop: 'none', top: '#34343c'
       });
       const topRing = insetRing(ring, 0.12);
       const tower = block(topRing, mid, H, {
-        facade: 'glass', wall: mix(wall, '#aeb8c2', 0.15), trim: '#e4ebf0', floor: 4.1, bay: 4.0, shop: 'none', top: '#555e66'
+        facade: 'glass', wall: mix(wall, '#2d415f', 0.35), glass: ['#2d415f', '#374b69', '#4b5f7d'],
+        trim: '#aeb6be', frame: '#232d41', floor: 3.9, bay: 2.05, mullion: 0.07, spandrel: 0.24,
+        shop: 'none', top: '#2a323c'
       });
       return obj(ring, H + 1, () => planOrder([
         { fp: ring, z1: pod, svg: podium.draw() },

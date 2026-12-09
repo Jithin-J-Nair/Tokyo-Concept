@@ -193,16 +193,35 @@ function paintSingaporeElevation(g,id){
   function win(x,y,w,d,i){   // one window: frame, glass with a glint, glazing bars
     box(x-.09,y-.09,w+.18,d+.18,frame);
     if(lit(i)){box(x,y,w,d,(i+F.seed)%3?'#ffd98a':'#ffe7a8')}
-    else{box(x,y,w,d,glass[(i+F.seed)%glass.length]);poly([[x,y],[x+w*.42,y],[x+w*.14,y+d],[x,y+d]],shade('#e2e8dc'))}
+    else{
+      const gc=glass[(i+F.seed)%glass.length];
+      box(x,y,w,d,gc);
+      // Tokyo photoreal glass: cool specular wedge + bottom reflection band
+      poly([[x,y],[x+w*.38,y],[x+w*.12,y+d],[x,y+d]],shade(mix(gc,'#d8e4ee',.55)));
+      if(d>0.9)box(x,y+d*.72,w,d*.18,shade(mix(gc,'#1a2430',.28)));
+    }
     if(st.bars!==false){box(x+w*.5-.03,y,.06,d,trim);if(d>1.2)box(x,y+d*.32,w,.05,trim)}
   }
   if(kind==='glass'){
-    for(let j=0;j<Math.max(1,Math.round(upper/3.6));j++)for(let i=0;i<cols;i++){const x=bw*i,y=j*3.6;
-      box(x,y,bw+.01,3.6,glass[(Math.floor(i/5)+Math.floor(j/3)+F.seed)%glass.length]);box(x,y,.08,3.6,frame);box(x,y+3.25,bw,.12,frame);
-      if((i+j+F.seed)%11===2)poly([[x,y+.3],[x+bw*.6,y+.3],[x+bw*.2,y+3.1],[x,y+3.1]],shade('#d4e2da'))}
+    // Curtain wall from Google Photorealistic: ~2 m mullions, dark steel glass, floor spandrels
+    const fh=st.floor||3.6, rows=Math.max(1,Math.round(upper/fh)), rhG=upper/rows;
+    const mull=st.mullion??.07, span=st.spandrel??.22;
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const x=bw*i,y=j*rhG,gc=glass[(Math.floor(i/3)+Math.floor(j/2)+F.seed)%glass.length];
+      const paneH=Math.max(.4,rhG-span);
+      box(x,y,bw+.01,paneH,gc);
+      // specular highlight (angled sky reflection)
+      if((i+j+F.seed)%5!==0)poly([[x+.04,y+.08],[x+bw*.55,y+.08],[x+bw*.22,y+paneH*.92],[x+.04,y+paneH*.92]],shade(mix(gc,'#c5d6e6',.42)));
+      if((i+j)%7===0)poly([[x+bw*.45,y+.1],[x+bw-.06,y+.1],[x+bw-.06,y+paneH*.5],[x+bw*.62,y+paneH*.5]],shade(mix(gc,'#e8f0f6',.35)));
+      box(x,y,mull,paneH,frame);                 // vertical mullion
+      box(x+bw-mull,y,mull,paneH,frame);
+      box(x,y+paneH,bw,span,shade(st.spandrelColour||mix(frame,'#3a4550',.35))); // floor spandrel
+    }
   }else if(kind==='office'){
-    for(let j=0;j<floors;j++){const y=j*rh;box(0,y+rh*.24,L,rh*.5,glass[(j+F.seed)%glass.length]);
-      for(let i=1;i<cols;i++)box(i*bw,y+rh*.24,.07,rh*.5,frame);box(0,y+rh*.74,L,.08,trim)}
+    for(let j=0;j<floors;j++){const y=j*rh;const gc=glass[(j+F.seed)%glass.length];
+      box(0,y+rh*.18,L,rh*.58,gc);
+      poly([[0,y+rh*.18],[L*.35,y+rh*.18],[L*.12,y+rh*.76],[0,y+rh*.76]],shade(mix(gc,'#d0dee8',.4)));
+      for(let i=1;i<cols;i++)box(i*bw,y+rh*.18,.07,rh*.58,frame);box(0,y+rh*.76,L,.1,trim)}
   }else if(kind==='timber'){   // Kyoto-style townhouse: plastered upper storey with slit windows over wooden lattice
     for(let j=0;j<floors;j++){const y=j*rh;
       if(j===floors-1&&!F.shop){   // ground floor without a shop: wooden lattice (koshi) across the front
