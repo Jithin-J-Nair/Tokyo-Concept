@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 
 /**
- * Same-origin Maps key for Photorealistic 3D Tiles.
+ * Same-origin only Maps key for Photorealistic 3D Tiles.
+ * Rejects missing Sec-Fetch-Site and "none" (direct URL / curl).
  * Restrict the key by HTTP referrer in Google Cloud Console.
- * Requires Sec-Fetch-Site (missing header → 403) so bare curl cannot mint it.
  */
 export async function GET(request: Request) {
   const site = request.headers.get("sec-fetch-site");
-  if (site !== "same-origin" && site !== "none") {
+  if (site !== "same-origin") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
 

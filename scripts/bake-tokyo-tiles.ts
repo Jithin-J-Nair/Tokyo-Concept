@@ -34,9 +34,18 @@ type Blueprint = {
 const ROOT = join(process.cwd(), "tokyo-bake");
 const TILES_DIR = join(ROOT, "tiles");
 const BLUEPRINT_PATH = join(ROOT, "blueprint.json");
-const BASE = process.env.BAKE_URL || "http://127.0.0.1:3417/bake";
+const BAKE_SECRET = process.env.BAKE_SECRET || "";
+const BASE_RAW = process.env.BAKE_URL || "http://127.0.0.1:3417/bake";
+function bakeUrl(col: number, row: number) {
+  const u = new URL(BASE_RAW);
+  u.searchParams.set("col", String(col));
+  u.searchParams.set("row", String(row));
+  if (BAKE_SECRET) u.searchParams.set("secret", BAKE_SECRET);
+  return u.toString();
+}
 const MAP_KEY = process.env.MAP || process.env.GOOGLE_MAPS_API_KEY || "";
-const remoteBake = /^https?:\/\//.test(BASE) && !/127\.0\.0\.1|localhost/.test(BASE);
+const remoteBake =
+  /^https?:\/\//.test(BASE_RAW) && !/127\.0\.0\.1|localhost/.test(BASE_RAW);
 
 function argVal(name: string): string | undefined {
   const i = process.argv.indexOf(name);
@@ -46,13 +55,19 @@ function argVal(name: string): string | undefined {
 async function main() {
   // Local bake needs MAP on this VM. Remote BAKE_URL (live app) uses the
   // published app's secrets via same-origin /api/google-maps-key — no local MAP.
+  if (remoteBake && !BAKE_SECRET) {
+    console.error(
+      "Remote bake requires BAKE_SECRET (same value as the public app secret).",
+    );
+    process.exit(1);
+  }
+
   if (!MAP_KEY && !remoteBake) {
     console.error(
-      "Missing MAP on this VM (app-bound secrets do not reach agents).\n" +
-        "Fix one of:\n" +
-        "  1) Add secret MAP to the Cloud Agent / environment, then rerun\n" +
-        "  2) BAKE_URL=https://small-tokyo.apps.grok.bot/bake npm run bake:tokyo\n" +
-        "     (app must be Public / reachable without the private login gate)",
+      "Missing MAP on this VM for local bake.\n" +
+        "Add MAP to the Cloud Agent / environment, then:\n" +
+        "  MAP=... BAKE_SECRET=... npm run dev &\n" +
+        "  MAP=... npm run bake:tokyo",
     );
     process.exit(1);
   }
@@ -125,7 +140,7 @@ async function main() {
       continue;
     }
 
-    const url = `${BASE}?col=${t.col}&row=${t.row}`;
+    const url = bakeUrl(t.col, t.row);
     console.log(`pan ${t.id} (r${t.row} c${t.col}) → ${t.filename}`);
     try {
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 180_000 });

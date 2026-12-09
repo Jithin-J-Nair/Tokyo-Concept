@@ -5,21 +5,30 @@ import {
   ILLUSTRATE_PROMPT,
 } from "@/lib/arena";
 
-/**
- * Paint/illustrate is off unless ILLUSTRATE_ENABLED=1.
- * Keeps paid Arena usage off while the app is briefly Public for tile bake.
- */
+/** Off unless ILLUSTRATE_ENABLED=1 — keep off while Public. */
 function illustrateEnabled() {
   return process.env.ILLUSTRATE_ENABLED === "1";
 }
 
 function forbidCrossSite(request: Request) {
   const site = request.headers.get("sec-fetch-site");
-  // Require the header (missing → reject). Only same-origin / none.
-  if (site !== "same-origin" && site !== "none") {
+  if (site !== "same-origin") {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   return null;
+}
+
+/** Tiny in-memory rate limit (per isolate): 3 posts / 10 minutes. */
+const buckets = new Map<string, { n: number; reset: number }>();
+function rateLimited(ip: string) {
+  const now = Date.now();
+  const slot = buckets.get(ip);
+  if (!slot || now > slot.reset) {
+    buckets.set(ip, { n: 1, reset: now + 10 * 60_000 });
+    return false;
+  }
+  slot.n += 1;
+  return slot.n > 3;
 }
 
 function arenaKey() {
@@ -36,7 +45,7 @@ export async function GET(request: Request) {
   if (!illustrateEnabled()) {
     return NextResponse.json({
       ready: false,
-      error: "Illustration disabled (set ILLUSTRATE_ENABLED=1 when Private again).",
+      error: "Illustration disabled (ILLUSTRATE_ENABLED≠1).",
     });
   }
   const key = arenaKey();
@@ -55,12 +64,16 @@ export async function POST(request: Request) {
 
   if (!illustrateEnabled()) {
     return NextResponse.json(
-      {
-        error:
-          "Illustration disabled while capturing tiles. Re-enable with ILLUSTRATE_ENABLED=1 after switching the app Private.",
-      },
+      { error: "Illustration disabled (ILLUSTRATE_ENABLED≠1)." },
       { status: 403 },
     );
+  }
+
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "unknown";
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: "rate limit" }, { status: 429 });
   }
 
   const key = arenaKey();
