@@ -412,23 +412,24 @@ for(const d of SCENE.decks||[]){
   }));
 }
 
-/* Parked / queued cars along car routes — street life vs empty Google contrast */
+/* Sparse cars on main routes only — keep the illustration readable */
 const CARCOLS=['#c8ccd0','#2a2e34','#d4dce4','#5a6470','#b8483b','#1f5c9e','#e8e4dc'];
 for(const r of SCENE.routes||[]){
   if(r.kind!=='car')continue;
   const L=measuredLane({p:r.p,junctions:[]});
-  for(let s=18,i=0;s<L.len-12;s+=22+((i*7)%9),i++){
+  if(L.len<80)continue;
+  for(let s=40,i=0;s<L.len-30;s+=55+((i*11)%17),i++){
+    if(i>2)break;   // at most a few cars per long route
     const {p,d}=tAt(L,s);const ang=Math.atan2(d[1],d[0]);
     const ca=Math.cos(ang),sa=Math.sin(ang),len=4.3,w=1.75;
     const at=(u,v)=>[p[0]+u*ca-v*sa,p[1]+u*sa+v*ca];
     const fp=[at(-len/2,-w/2),at(len/2,-w/2),at(len/2,w/2),at(-len/2,w/2)];
     if(SCENE.buildings.some(b=>inside(p,b.ring)))continue;
-    // plot coords are signed; JS % stays negative → must abs before indexing
     const col=CARCOLS[Math.abs(i+Math.round(p[0]*10))%CARCOLS.length];
     models.push(obj(fp,1.55,()=>{
       let g=walls(fp,0,1.15,{st:{facade:'plain',floor:4,shop:'none'},body:col})()+shape(atZ(fp,1.15),mix(col,'#1a1e24',.35),.4);
       const cab=[at(-.4,-w/2+.15),at(1.5,-w/2+.15),at(1.5,w/2-.15),at(-.4,w/2-.15)];
-      g+=walls(cab,1.15,1.55,{st:{facade:'plain',floor:4,shop:'none'},body:'#374b69'})()+shape(atZ(cab,1.55),'#2d415f',.3);
+      g+=walls(cab,1.15,1.55,{st:{facade:'plain',floor:4,shop:'none'},body:'#8aa0b0'})()+shape(atZ(cab,1.55),'#9eb0bc',.3);
       return g;
     }));
   }
