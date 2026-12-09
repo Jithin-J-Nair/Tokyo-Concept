@@ -195,6 +195,11 @@ export function BakeScene() {
     document.documentElement.style.background = "#b9c9d8";
     document.body.style.margin = "0";
     document.body.style.overflow = "hidden";
+    // Hide Next.js / Turbopack overlays so they are not in screenshots
+    const style = document.createElement("style");
+    style.textContent =
+      "nextjs-portal,[data-next-badge-root],[data-nextjs-toast],[data-nextjs-dev-overlay]{display:none!important}";
+    document.head.appendChild(style);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     (window as any).__BAKE_READY__ = false;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

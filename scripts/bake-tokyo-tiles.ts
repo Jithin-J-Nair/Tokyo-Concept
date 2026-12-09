@@ -115,6 +115,9 @@ async function main() {
     viewport: { width: BAKE.sizePx, height: BAKE.sizePx },
     deviceScaleFactor: 1,
   });
+  // Google Photorealistic first load can exceed 2 minutes
+  page.setDefaultTimeout(600_000);
+  page.setDefaultNavigationTimeout(180_000);
 
   if (MAP_KEY) {
     await page.route("**/api/google-maps-key", async (route) => {
@@ -151,7 +154,7 @@ async function main() {
           const w = window as any;
           return w.__BAKE_READY__ === true || !!w.__BAKE_FAILED__;
         },
-        { timeout: 300_000 },
+        { timeout: 600_000 },
       );
       const state = await page.evaluate(() => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
