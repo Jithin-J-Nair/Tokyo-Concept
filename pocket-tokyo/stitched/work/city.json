@@ -8373,8 +8373,8 @@
     },
     "w136730046": {
       "wall": [
-        "#a8a69f",
-        "#a8a69f"
+        "#9a9890",
+        "#8a8880"
       ],
       "facade": "modern",
       "glass": [
@@ -8383,7 +8383,7 @@
         "#9aadb8"
       ],
       "frame": "#5a6570",
-      "flatRoof": "#8a8680",
+      "flatRoof": "#3a6aaa",
       "bay": 2.8,
       "levels": 12.4,
       "balcony": "some",
@@ -11127,8 +11127,8 @@
     },
     "w1200029947": {
       "wall": [
-        "#d8dce0",
-        "#d8dce0"
+        "#f0ece4",
+        "#e4e0d8"
       ],
       "facade": "office",
       "glass": [
@@ -11137,7 +11137,7 @@
         "#7a94a4"
       ],
       "frame": "#5a6570",
-      "flatRoof": "#9a9690",
+      "flatRoof": "#6e7278",
       "bay": 2.6,
       "levels": 56.2,
       "balcony": false,
@@ -11235,14 +11235,13 @@
     },
     "w1246201081": {
       "wall": [
-        "#c8ccd0",
-        "#c8ccd0"
+        "#e6dfd2",
+        "#f0ebe2"
       ],
       "facade": "office",
       "glass": [
-        "#8aa0ae",
-        "#9aafbc",
-        "#7a94a4"
+        "#5a6a78",
+        "#6a7a88"
       ],
       "frame": "#5a6570",
       "flatRoof": "#9a9690",
@@ -11918,19 +11917,16 @@
       "rooftop": true
     },
     "w521438304": {
-      "wall": [
-        "#e4e8ec",
-        "#c8ccd0"
-      ],
-      "facade": "office",
+      "wall": "#c8d0d8",
+      "facade": "glass",
       "glass": [
-        "#8aa0ae",
-        "#9aafbc",
-        "#7a94a4"
+        "#c8d4dc",
+        "#a8b8c8",
+        "#d8e0e6"
       ],
       "frame": "#5a6570",
-      "flatRoof": "#9a9690",
-      "bay": 2.6,
+      "flatRoof": "#6e7278",
+      "bay": 2.3,
       "levels": 56.2,
       "balcony": false,
       "rooftop": true
@@ -11952,6 +11948,64 @@
       "levels": 3.0,
       "balcony": false,
       "rooftop": false
+    },
+    "w55441040": {
+      "facade": "office",
+      "wall": [
+        "#e6dfd2",
+        "#d0c8b8"
+      ],
+      "glass": [
+        "#6a7a88",
+        "#7a8a98"
+      ],
+      "flatRoof": "#6e7278",
+      "bay": 2.2,
+      "rooftop": true
+    },
+    "w680254745": {
+      "facade": "office",
+      "wall": [
+        "#f4f4f2",
+        "#e8e8e4"
+      ],
+      "glass": [
+        "#3a4a58",
+        "#4a5a68"
+      ],
+      "bay": 3.4,
+      "spandrel": 0.35
+    },
+    "w1493582798": {
+      "facade": "glass",
+      "wall": "#8a9aaa",
+      "glass": [
+        "#6a8aaa",
+        "#7a9aba"
+      ],
+      "frame": "#2a3848"
+    },
+    "w1243122188": {
+      "facade": "apartment",
+      "wall": [
+        "#f0ece6",
+        "#e4e0da"
+      ],
+      "flatRoof": "#5a9a4a"
+    },
+    "w209462774": {
+      "facade": "apartment",
+      "wall": [
+        "#e6dfd2",
+        "#f2eee6"
+      ],
+      "balcony": true
+    },
+    "w521569267": {
+      "height": 182.5,
+      "facade": "glass",
+      "wall": "#a8b8c2",
+      "levels": 48
     }
   },
   "palette": {

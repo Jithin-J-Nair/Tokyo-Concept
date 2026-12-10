@@ -390,6 +390,21 @@ function flatRoof(b,st,wall,col){
       parts.push({fp:hut,z1:wall+hutH,draw:()=>walls(hut,wall,wall+hutH,{st:makeStyle({facade:'plain',wall:hutCol,shop:'none'}),body:hutCol})()+shape(atZ(hut,wall+hutH),mix(hutCol,'#d0d2d4',.2),.5)});
     }
   }
+  // Google Earth Shibuya: rare thin steel billboard frames on corner mid-rises (not AC spam)
+  if(!b.cut&&b.street&&b.area>120&&b.area<500&&h>=20&&h<80&&rnd(seed*31)<0.08){
+    const ax=b.obb?b.obb.ax:[1,0], ay=[-ax[1],ax[0]];
+    const bx=c[0]+ax[0]*(b.obb?b.obb.L*0.35:4)+ay[0]*(b.obb?b.obb.W*0.35:3);
+    const by=c[1]+ax[1]*(b.obb?b.obb.L*0.35:4)+ay[1]*(b.obb?b.obb.W*0.35:3);
+    if(inside([bx,by],r)){
+      const fh=4+rnd(seed*37)*3;
+      parts.push({fp:[[bx,by]],z1:wall+fh,draw:()=>{
+        let t=edge([bx,by,wall],[bx,by,wall+fh],'#4a5058',.1);
+        t+=edge([bx-2.2,by,wall+fh*0.85],[bx+2.2,by,wall+fh*0.85],'#4a5058',.08);
+        t+=edge([bx-2.2,by,wall+fh*0.55],[bx+2.2,by,wall+fh],'#3a4048',.06);
+        t+=edge([bx+2.2,by,wall+fh*0.55],[bx-2.2,by,wall+fh],'#3a4048',.06);
+        return t}});
+    }
+  }
 
   return ()=>{
     const roofC=SEASON.snow?snowy(gravel,.82):gravel;
