@@ -90,8 +90,8 @@ function ReadySignal({
     const stats = tiles ? (tiles as any).stats : null;
     const downloading = stats?.downloading ?? 1;
     const parsing = stats?.parsing ?? 1;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const visible =
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       stats?.visible ?? (tiles as any)?.group?.children?.length ?? 0;
 
     const quiet =

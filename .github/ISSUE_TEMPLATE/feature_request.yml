@@ -1,0 +1,48 @@
+name: Feature request
+description: A focused change to the explorer, diorama, or bake tools.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this before you start a non-trivial pull request. Describe one change. Do not include secrets or personal data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is hard or missing today, in this repository?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The smallest change that would address it. Point at files or commands if you know them.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Explorer (Next.js app)
+        - Pocket Tokyo diorama
+        - Bake pipeline
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Other approaches you considered, if any.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This request contains no secrets, credentials, or personal data.
+          required: true
+        - label: I will not add a dependency unless a maintainer agrees on this issue first.
+          required: true
