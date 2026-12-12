@@ -1,0 +1,50 @@
+name: Bug report
+description: Something in the explorer, diorama, or bake tools does not match the documented behavior.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search open issues first. Do not include secrets, credentials, or personal data. Vulnerability reports go through **Report a vulnerability**, not this form.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Explorer (Next.js app)
+        - Pocket Tokyo diorama
+        - Bake pipeline
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`, if you have a checkout.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, and Node version when they matter.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This report contains no secrets, credentials, or personal data.
+          required: true
